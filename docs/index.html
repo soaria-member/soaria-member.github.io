@@ -1791,8 +1791,107 @@ let h=`
 <div class="group">${fld("email","メールアドレス",{type:"email",req:true,ph:"example@gmail.com",hint:editId==null?"登録の確認メール、編集用のリンク、名簿からの相談・メッセージが届くアドレスです。ほかのメンバーには表示されません。":"名簿からの相談・メッセージと、編集用のリンクが届くアドレスです。ほかのメンバーには表示されません。"})}</div>
 <h2 class="ghead">写真</h2>
 <div class="group"><div class="photo">${av(pv,true)}<div class="acts2">
-<label class="filebtn">写真を選ぶ<input type="file" accept="image
-
+<label class="filebtn">写真を選ぶ<input type="file" accept="image/\x2a" id="e_photo"></label>
+${d.photo?`<button type="button" class="linkbtn" data-photo-del>写真を削除</button>`:""}
+<p class="hint">顔写真やお店のロゴなど。真ん中を正方形に切り取って表示します。</p>${editErrs.photo?`<p class="ferr">${esc(editErrs.photo)}</p>`:""}</div></div></div>
+<h2 class="ghead">基本のプロフィール</h2>
+<div class="group">
+<div class="frow"><div class="two">
+<div style="display:grid;gap:6px"><label for="e_name">名前（フルネーム）<span class="req">必須</span></label><input id="e_name" type="text" data-f="name" placeholder="例：山田 花子" value="${esc(d.name)}"${editErrs.name?' aria-invalid="true"':""}>${editErrs.name?`<p class="ferr">${esc(editErrs.name)}</p>`:""}</div>
+<div style="display:grid;gap:6px"><label for="e_kana">ふりがな<span class="req">必須</span></label><input id="e_kana" type="text" data-f="kana" value="${esc(d.kana)}"${editErrs.kana?' aria-invalid="true"':""}>${editErrs.kana?`<p class="ferr">${esc(editErrs.kana)}</p>`:""}</div>
+</div></div>
+${fld("catch","ひとことキャッチ",{req:true,hint:"カードのいちばん目立つところに出ます。30文字くらいがおすすめです。",max:30})}
+<div class="frow"><div class="two">
+<div style="display:grid;gap:6px"><label for="e_pref">都道府県<span class="req">必須</span></label><select id="e_pref" data-f="pref">${ALLPREFS.map(p=>`<option ${d.pref===p?"selected":""}>${p}</option>`).join("")}</select></div>
+<div style="display:grid;gap:6px"><label for="e_city">市区町村</label><input id="e_city" type="text" data-f="city" value="${esc(d.city)}" placeholder="例：世田谷区"></div>
+</div><p class="hint">番地までは書かないでください。</p></div>
+${fld("about","どんな人？",{req:true,rows:4,hint:"いまの毎日、これまでのこと、SOARiAに入ったきっかけなど。"})}
+</div>
+<h2 class="ghead">つながるための情報</h2>
+<div class="group">
+${fld("want","これからやってみたいことは？",{rows:3,hint:"まだぼんやりしていても大丈夫です。詳細画面の上の方に出ます。"})}
+${fld("connect","どんな人とつながりたい？",{ph:"例：同じ地域のママ、これから開業する人"})}
+${fld("talk","気軽に話せること",{ph:"例：子連れで行けるカフェ、育休明けの働き方"})}
+${fld("fam","家族",{ph:"例：夫・娘（3歳）"})}
+<div class="frow"><span class="lab">趣味・好きなこと</span>
+<div class="pills">${hobOpts.map(o=>`<button type="button" class="pill" data-hob="${esc(o)}" aria-pressed="${d.hob.includes(o)}"><span class="ck" aria-hidden="true">✓ </span>${esc(o)}</button>`).join("")}</div>
+<input type="text" data-f="hobOther" value="${esc(d.hobOther)}" placeholder="ほかにあれば「、」で区切って入力" aria-label="ほかの趣味"></div>
+${sw("f2f","対面で会うのもOK","オフでお茶したり、対面でお仕事を受けられる人。「対面OK」と表示されます。")}
+</div>
+<h2 class="ghead">名簿に載せる項目</h2>
+<div class="group">
+${sw("showArea","市区町村を載せる")}
+${sw("showFam","家族を載せる")}
+${sw("showHob","趣味を載せる")}
+</div>
+<p class="gnote">オフにした項目は、ほかのメンバーには表示されず、共通点にも使われません。</p>
+<h2 class="ghead">お仕事・商品</h2>
+<div class="group">${sw("work","お仕事・商品・講座を紹介する","オフにすると「これから・模索中」として載ります。")}</div>`;
+if(d.work){
+h+=`
+<div class="group" style="margin-top:12px">
+<div class="frow"><span class="lab">いまの受付状態</span>
+<div class="seg" role="group" aria-label="受付状態">${[["open","お仕事受付中"],["talk","おしゃべり歓迎"],["pause","受付停止中"]].map(([v,l])=>`<button type="button" data-status="${v}" aria-pressed="${d.status===v}">${l}</button>`).join("")}</div>
+<p class="hint">写真の下にラベルで表示されます。</p></div>
+${fld("biz","屋号・お店の名前",{ph:"なければ空欄で大丈夫です"})}
+<div class="frow"><label for="e_cat">いちばん近い業種<span class="req">必須</span></label><select id="e_cat" data-f="cat"${editErrs.cat?' aria-invalid="true"':""}>${catOpts}</select>${editErrs.cat?`<p class="ferr">${esc(editErrs.cat)}</p>`:""}
+${d.cat==="__other"?`<input type="text" data-f="catOther" value="${esc(d.catOther||"")}" placeholder="例：イラスト、ペット、保険・お金" aria-label="業種を入力"${editErrs.catOther?' aria-invalid="true"':""}>${editErrs.catOther?`<p class="ferr">${esc(editErrs.catOther)}</p>`:""}`:""}
+<p class="hint">選択肢にないときは「その他」で自由に入力できます。入力した業種は、次からほかの人の選択肢と絞り込みにも並びます。</p></div>
+${fld("skillsText","できること（スキル）",{req:true,rows:3,hint:"いくつでも。「、」で区切って書いてください。キーワード検索に使われます。"})}
+<div class="frow" style="padding-top:0"><div class="tagprev" id="tagprev">${splitTags(d.skillsText).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
+</div>
+<h2 class="ghead">商品・サービス${d.items.length?` <span style="font-weight:400">（${d.items.length}件）</span>`:""}</h2>
+<div class="group">
+${d.items.length?"":`<p class="hint" style="padding:16px 0 4px">まず頼んでほしい「入り口」を載せる場所です。料金は単位まで書いてください。</p>`}
+${d.items.map((it,i)=>`<div class="icard" data-item="${i}">
+<div class="ihd">${i+1}件目<button type="button" class="del" data-del="${i}">削除</button></div>
+<div class="two"><select data-ik="t" aria-label="種類">${ITYPES.map(t=>`<option ${it.t===t?"selected":""}>${t}</option>`).join("")}</select>
+<input type="text" data-ik="p" value="${esc(it.p)}" placeholder="料金（例：1,500円 / 回）" aria-label="料金"${editErrs["item"+i+"p"]||(editErrs["item"+i]&&!it.p)?' aria-invalid="true"':""}></div>
+<input type="text" data-ik="n" value="${esc(it.n)}" placeholder="名前（例：オンライン離乳食講座）" aria-label="名前"${editErrs["item"+i+"n"]||(editErrs["item"+i]&&!it.n)?' aria-invalid="true"':""}>
+<input type="text" data-ik="d" value="${esc(it.d)}" placeholder="ひとこと説明（任意）" aria-label="ひとこと説明">
+${editErrs["item"+i]?`<p class="ferr">${esc(editErrs["item"+i])}</p>`:""}
+</div>`).join("")}
+<button type="button" class="addbtn" id="addItem">＋ 商品・サービスを追加</button>
+</div>`;
+}
+h+=`
+<h2 class="ghead">リンク${d.links.length?` <span style="font-weight:400">（${d.links.length}件）</span>`:""}</h2>
+<div class="group">
+${d.links.length?"":`<p class="hint" style="padding:16px 0 4px">Instagram、ホームページ、ブログ、note、Notion、YouTubeなど、載せたいものをいくつでも。</p>`}
+${d.links.map((l,i)=>`<div class="icard" data-link="${i}">
+<div class="ihd"><span class="lk">${LICON[linkKind(l.url).icon]}<b>${linkKind(l.url).label}</b></span><button type="button" class="del" data-ldel="${i}">削除</button></div>
+<input type="url" data-lk="url" value="${esc(l.url)}" placeholder="https:\/\/" aria-label="URL"${editErrs["link"+i]?' aria-invalid="true"':""}>
+<input type="text" data-lk="label" value="${esc(l.label)}" placeholder="表示名（空欄なら「${linkKind(l.url).label}」）" aria-label="表示名">
+${editErrs["link"+i]?`<p class="ferr">${esc(editErrs["link"+i])}</p>`:""}
+</div>`).join("")}
+<button type="button" class="addbtn" id="addLink">＋ リンクを追加</button>
+</div>`;
+if(editId==null)h+=`
+<h2 class="ghead">さいごに確認</h2>
+<div class="group">${sw("agree1","入力した内容を、SOARiAメンバー名簿に載せることに同意します")}${sw("agree2","SOARiAを退会したら、名簿から削除されることを了承します")}</div>
+${editErrs.agree?`<p class="gnote" style="color:var(--warn)">${esc(editErrs.agree)}</p>`:`<p class="gnote">登録すると、確認のメールが届きます。メールのリンクを開くと名簿に公開されます。</p>`}`;
+eb().innerHTML=h;
+eb().querySelectorAll("[data-counter]").forEach(updCounter);
+}
+function updCounter(c){const v=(eb().querySelector(`[data-f="${c.dataset.counter}"]`)||{}).value||"";const max=+c.dataset.max;c.textContent=`${v.length} / ${max}`;c.classList.toggle("over",v.length>max);}
+function readEdit(){
+if(!draft)return;
+eb().querySelectorAll("[data-f]").forEach(el=>{draft[el.dataset.f]=el.type==="checkbox"?el.checked:el.value;});
+draft.links=[...eb().querySelectorAll("[data-link]")].map(r=>({url:r.querySelector('[data-lk="url"]').value,label:r.querySelector('[data-lk="label"]').value}));
+if(draft.work)draft.items=[...eb().querySelectorAll("[data-item]")].map(r=>({t:r.querySelector('[data-ik="t"]').value,n:r.querySelector('[data-ik="n"]').value.trim(),p:r.querySelector('[data-ik="p"]').value.trim(),d:r.querySelector('[data-ik="d"]').value.trim()}));
+}
+const redraw=()=>{const y=window.scrollY;readEdit();drawEdit();window.scrollTo(0,y);};
+eb().addEventListener("click",e=>{
+const t=e.target;
+const hb=t.closest("[data-hob]");if(hb){readEdit();const v=hb.dataset.hob;draft.hob=draft.hob.includes(v)?draft.hob.filter(x=>x!==v):[...draft.hob,v];hb.setAttribute("aria-pressed",draft.hob.includes(v));return;}
+const sg=t.closest("[data-status]");if(sg){draft.status=sg.dataset.status;redraw();return;}
+if(t.closest("#addItem")){readEdit();draft.items.push({t:"サービス",n:"",p:"",d:""});drawEdit();const last=eb().querySelector(`[data-item="${draft.items.length-1}"] [data-ik="n"]`);if(last)last.focus();return;}
+if(t.closest("#addLink")){readEdit();draft.links.push({url:"",label:""});drawEdit();const last=eb().querySelector(`[data-link="${draft.links.length-1}"] [data-lk="url"]`);if(last)last.focus();return;}
+const ld=t.closest("[data-ldel]");if(ld){readEdit();draft.links.splice(+ld.dataset.ldel,1);const y=window.scrollY;drawEdit();window.scrollTo(0,y);return;}
+const del=t.closest("[data-del]");if(del){readEdit();draft.items.splice(+del.dataset.del,1);const y=window.scrollY;drawEdit();window.scrollTo(0,y);return;}
+if(t.closest("[data-photo-del]")){draft.photo="";redraw();return;}
+});
+/* 写真：真ん中を正方形に切り取り、名簿用の小さな画像にしてから送る */
 function shrinkPhoto(file){
 return new Promise((res,rej)=>{
 const url=URL.createObjectURL(file),img=new Image();
@@ -2002,18 +2101,18 @@ document.addEventListener("keydown",e=>{const m=/^bti-(.+)$/.exec(e.target.id||"
 async function bSendC(id){const i=$("bti-"+id),v=i.value.trim();if(!v){toast("コメントを入力してください");return;}i.disabled=true;
 try{await api("boardComment",device(),id,v);toast("コメントしました");bOpenT.add(id);await loadBoard();}catch(err){bErr(err);i.disabled=false;}}
 $("bLb").addEventListener("click",()=>$("bLb").close());
- 
+/* 投稿 */
 const BF={
 meet:[["title","タイトル","例：長野メンバー交流会",60],["date","日時","例：11月20日（金）20:00〜21:00",60],["place","場所","例：Zoom／安曇野市内のカフェ",80],["zoom","Zoomリンク（任意）","https:\/\/zoom.us/j/...",300,"url"],["body","内容（任意）","どんな会か、ひとことで",1000,"area"],["photo","画像（任意）","",0,"file"]],
 event:[["title","イベント名","例：親子パン教室 in 安曇野",60],["date","日時","例：11月29日（日）10:00〜12:00",60],["place","場所","例：安曇野市内の公民館",80],["link","詳しく・申し込みのURL（任意）","https:\/\/",300,"url"],["body","内容（任意）","どんなイベントか、ひとことで",1000,"area"],["photo","画像（任意）","",0,"file"]]
 };
 function bDrawFields(){
 document.querySelectorAll("#bTsel [data-bty]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.bty===bType)));
-$("bFields").innerHTML=BF[bType].map(([k,l,ph,max,kind])=>kind==="file"?`<div class="field">${l}<label class="bupl" for="bf_photo"><input type="file" id="bf_photo" accept="image/*"><span id="bUplTx">${BI.plus}画像を選ぶ</span><img id="bUplImg" alt="選んだ画像"${bPhoto?` src="${bPhoto}"`:" hidden"}></label><em class="bfhint">チラシや会場の写真など</em></div>`:kind==="area"?`<label class="field">${l}<textarea id="bf_${k}" rows="3" maxlength="${max}" placeholder="${esc(ph)}"></textarea></label>`:`<label class="field">${l}<input id="bf_${k}" maxlength="${max}" placeholder="${esc(ph)}"${kind==="url"?' inputmode="url"':""}></label>`).join("");
+$("bFields").innerHTML=BF[bType].map(([k,l,ph,max,kind])=>kind==="file"?`<div class="field">${l}<label class="bupl" for="bf_photo"><input type="file" id="bf_photo" accept="image/\x2a"><span id="bUplTx">${BI.plus}画像を選ぶ</span><img id="bUplImg" alt="選んだ画像"${bPhoto?` src="${bPhoto}"`:" hidden"}></label><em class="bfhint">チラシや会場の写真など</em></div>`:kind==="area"?`<label class="field">${l}<textarea id="bf_${k}" rows="3" maxlength="${max}" placeholder="${esc(ph)}"></textarea></label>`:`<label class="field">${l}<input id="bf_${k}" maxlength="${max}" placeholder="${esc(ph)}"${kind==="url"?' inputmode="url"':""}></label>`).join("");
 $("bf_photo").addEventListener("change",async()=>{const f=$("bf_photo").files[0];if(!f)return;if(!/^image[/]/.test(f.type)){$("bPErr").textContent="画像ファイルを選んでください";return;}
 try{bPhoto=await bShrink(f);$("bUplImg").src=bPhoto;$("bUplImg").hidden=false;$("bUplTx").innerHTML=`${BI.plus}画像を選び直す`;$("bPErr").textContent="";}catch(err){$("bPErr").textContent="この画像は読み込めませんでした";}});
 }
- 
+/* 画像は送る前に小さくする（長い辺 1200px まで・保存できる大きさになるまで画質を下げる） */
 function bShrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
 let w=im.width,h=im.height,max=1200,q=.8,out="";
 for(let k=0;k<8;k++){const s=Math.min(1,max/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);
@@ -2035,7 +2134,7 @@ const ok=$("bPOk");ok.disabled=true;ok.textContent="送っています…";
 try{await api("boardPost",device(),BCUR,v);$("bPostDlg").close();toast("投稿しました");await loadBoard(true);}
 catch(err){const m=String(err&&err.message||err);$("bPErr").textContent=/IMG/.test(m)?"画像が大きすぎます。別の画像を選んでください":/URL/.test(m)?"URLは https:\/\/ から入力してください":/INPUT/.test(m)?"タイトル・日時・場所を入力してください":"うまく送れませんでした。もう一度お試しください";if(!/IMG|URL|INPUT/.test(m))console.error(err);}
 finally{ok.disabled=false;ok.textContent="投稿する";}});
- 
+/* チャンネルの追加・リーダーの変更（運営だけ） */
 function bOpenAdd(){$("bATitle").textContent=bAddCat?`${bAddCat}に都道府県を追加`:"地域を追加";$("bANote").textContent=bAddCat?"メンバーがいる都道府県から作ってください。":"新しい地域と、最初の都道府県のチャンネルを作ります。";
 $("bACatF").hidden=!!bAddCat;["bACat","bAPref","bALead"].forEach(k=>$(k).value="");$("bAErr").textContent="";$("bAddDlg").showModal();}
 $("bACancel").addEventListener("click",()=>$("bAddDlg").close());
@@ -2046,7 +2145,7 @@ $("bLeadCancel").addEventListener("click",()=>$("bLeadDlg").close());
 $("bLeadOk").addEventListener("click",async()=>{try{await api("boardLeader",device(),BCUR,$("bLeadIn").value.trim());$("bLeadDlg").close();toast("リーダーを変更しました");loadBoard();}catch(err){bErr(err);}});
 
 let toastT;function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200);}
- 
+/* ===== 端末を覚える・編集用リンク ===== */
 function editEntry(){if(meFull)openEdit(meFull.id);else openLink("");}
 $("editMe").addEventListener("click",()=>{editEntry();});
 $("joinBtn").addEventListener("click",()=>openEdit(null));
@@ -2079,8 +2178,8 @@ $("linkClose").addEventListener("click",()=>linkDlg.close());
 $("editBack").addEventListener("click",closeEdit);
 $("editCancel").addEventListener("click",closeEdit);
 $("editSave").addEventListener("click",saveEdit);
- 
- 
+/* ===== ナビ ===== */
+/* 画面の切り替え：home（ホーム）／app（メンバー）／archive（アーカイブ）／edit（編集） */
 const VIEWS=["home","app","archive","board","edit","start"];
 const NAVKEY={start:"home",home:"home",app:"members",archive:"archive",board:"board",edit:"edit"};
 let view="home",lastView="home";
