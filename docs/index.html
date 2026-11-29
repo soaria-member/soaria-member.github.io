@@ -722,6 +722,331 @@ span.brx{cursor:default}
 .pushbox .pbtns{display:flex;gap:8px;flex-wrap:wrap}
 .pushbox .btn{background:#e8892b;border-color:#e8892b;color:#fff;justify-self:start}
 .pushbox .btn.sub{background:#fff;border-color:#f1dcb6;color:#9a5a10}
+ 
+#start{padding-bottom:48px}
+.obey{display:block;margin:0;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--navy)}
+.obhead{padding:28px 2px 4px}
+.obhead h1{margin:6px 0 0;font-size:26px;font-weight:700;letter-spacing:.01em;color:var(--fg)}
+.oblead p{margin:12px 0 0;font-size:14px;line-height:1.85;color:#3d4652}
+.obprog{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.obbar{flex:1;height:3px;border-radius:2px;background:#e6e8ec;overflow:hidden}
+.obbar i{display:block;height:100%;background:var(--navy);transition:width .5s ease}
+.obdone{margin:12px 0 0;font-size:13px;color:var(--navy)}
+.obsec{margin-top:48px}
+.obh2{display:flex;align-items:center;gap:10px;margin:0;font-size:18px;font-weight:700;color:var(--fg)}
+.obn{flex:none;display:grid;place-items:center;height:34px;padding:0 16px;border-radius:999px;background:var(--navy);color:#fff;font-size:17px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.obh2{flex-wrap:wrap;row-gap:10px}
+.obsub{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.obherotx p{margin:10px 0 0;line-height:1.85}
+.obsec>.oblist,.obsec>.obgrp,.obsec>.obsteps{margin-top:12px}
+.obtx p{margin:6px 0 0;font-size:14px;line-height:1.8}
+.obtx ul,.obtx ol{margin:6px 0 0;padding-left:1.3em;font-size:13.5px;line-height:1.8}
+.obsubtx p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.oblist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid #e6e8ec;border-radius:14px;overflow:hidden}
+.obrow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border:0;background:none;font:inherit;color:var(--fg);text-align:left;text-decoration:none;cursor:pointer}
+.oblist>.obrow+.obrow,.oblist>li+li{border-top:1px solid #eef0f3}
+.obrow:hover{background:#f7f8fa}
+.obrow.line{background:#06c755;color:#fff;font-weight:600}
+.obrow.line:hover{background:#05b34c}
+.obrow.line .obli,.obrow.line .obchev{color:#fff}
+.oblist>.obrow.line+.obrow,.oblist>.obrow+.obrow.line{border-top-color:transparent}
+.obrow.arc{background:#e9f4fb;color:#163c80;font-weight:600}
+.obrow.arc:hover{background:#dcedf8}
+.obrow.arc .obli{color:#1d4a9c}
+.obrow.arc .obchev{color:#6a8fc9}
+.obrt{flex:1;min-width:0;font-size:14px;line-height:1.5}
+.obchev{flex:none;width:16px;height:16px;color:#b5bac3}
+.obli{flex:none;display:grid;place-items:center;width:28px;height:28px;color:var(--navy)}
+.obli svg{width:20px;height:20px}
+.obth{position:relative;flex:none;width:84px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#eef0f3}
+.obth img{width:100%;height:100%;object-fit:cover;display:block}
+.obth i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.18)}
+.obth i svg{width:20px;height:20px}
+.obsoon{cursor:default;color:var(--muted)}
+.obsmall{display:inline-block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.obreg{color:var(--navy);font-weight:600}
+.obsteps{counter-reset:none}
+.obstep{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:16px 14px}
+.obsteps>li+li{border-top:0}
+.obstep:not(:last-child)::before{content:"";position:absolute;left:28px;top:44px;bottom:-14px;width:2px;border-radius:1px;background:#c9d0da}
+.obstep.on:not(:last-child)::before{background:var(--navy)}
+.obck{position:relative;z-index:1}
+.obck{display:grid;place-items:center;width:28px;height:28px;margin-top:-2px;border-radius:50%;border:1.5px solid #c9ced6;background:var(--surface);color:var(--muted);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0}
+.obck svg{width:15px;height:15px}
+.obck.on{border-color:var(--navy);background:var(--navy);color:#fff}
+span.obck{cursor:default}
+.obdonebtn{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:14px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.obgoalli{background:#fff}
+.obgoalli .obsc>b{font-size:16px;line-height:1.6}
+.obgs{display:block;margin-top:6px;font-size:14px;line-height:1.8;color:#4d5b6b}
+.obflag,.obstar{border-color:var(--navy);color:var(--navy);background:#fff}
+.obflag svg,.obstar svg{width:16px;height:16px}
+.obgoalli.reached .obflag{background:var(--navy);color:#fff}
+.obgoalli::before{background:repeating-linear-gradient(#b5c4da 0 5px,transparent 5px 10px) !important}
+.obstar{border-color:#c0262d;color:#c0262d}
+.obrec{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#fdeeee;color:#b3202a;font-size:12px;font-weight:700;font-style:normal;vertical-align:2px}
+.obgoal{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:18px 16px;border-radius:14px;background:linear-gradient(120deg,#dff0fb 0%,#e0f3ef 55%,#ebf5de 100%);border:1px solid #d3e6ee}
+.obgf{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy)}
+.obgf svg{width:20px;height:20px}
+.obgoal b{display:block;margin-top:2px;font-size:16px;line-height:1.6;color:var(--fg)}
+.obgoal span:not(.obgf){display:block;margin-top:4px;font-size:13.5px;color:#4d5b6b}
+.obgoal.on .obgf{background:var(--navy);color:#fff}
+.obdonebtn:hover{background:#f2f4f8}
+.obdonebtn svg{width:16px;height:16px}
+.obdonebtn.on{border-color:transparent;background:#f2f4f8;color:#6b7480;padding-left:14px}
+.obdonebtn.on span{font-weight:400;font-size:12.5px}
+.obstep.on .obdonebtn{opacity:1}
+.obdonebtn.pop{animation:obpop .4s ease}
+.obck.pop{animation:obpop .4s ease}
+@keyframes obpop{40%{transform:scale(1.15)}}
+.obsc>b{display:block;font-size:15px;line-height:1.5}
+.obstep.on .obsc>b{color:var(--muted)}
+.obstep.on .obtx p,.obstep.on .obtx li,.obstep.on .obss{color:#9aa1ab}
+.obstep.on .obrow{opacity:.6}
+.obstep.auto{padding-top:12px;padding-bottom:12px}
+.obstep.auto .obsc>b{font-size:15px}
+.obss{display:block;margin-top:2px;font-size:12.5px;color:var(--navy)}
+.obsc .oblist{margin-top:10px}
+.obsc .obrow{min-height:46px}
+.obnote{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f6f7f9}
+.obnote ol{margin:4px 0 0;padding-left:1.3em;font-size:13.5px;line-height:1.75;color:#3d4652}
+.obnote p,.obnote ul{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted)}
+.obgrp{background:var(--surface);border:1px solid #e6e8ec;border-radius:14px;overflow:hidden}
+.obacc+.obacc{border-top:1px solid #eef0f3}
+.obacc summary{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;list-style:none}
+.obacc summary::-webkit-details-marker{display:none}
+.obacc summary:hover{background:#f7f8fa}
+.obacc summary b{display:block;font-size:15px;line-height:1.45}
+.obacc summary small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.obacc[open] summary .obchev{transform:rotate(90deg)}
+.obchev{transition:transform .2s}
+.obtag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#e5f4e8;color:#1f6f35;font-size:11px;font-weight:700;font-style:normal;vertical-align:2px;white-space:nowrap}
+.obperkband{display:grid;gap:2px;margin-top:6px;padding:0;}
+@media (min-width:761px){.spbr{display:none}}
+.obbenhd{display:grid;gap:2px;margin:36px 0 12px}
+.obbenhd b{font-size:19px;font-weight:800;color:var(--fg)}
+.obbenhd span{font-size:14px;color:var(--muted)}
+.obperkband b{justify-self:start;font-size:24px;line-height:1.4;font-weight:800;margin:2px 0 4px;word-break:auto-phrase;background:linear-gradient(90deg,#1d4a9c 0%,#2f8fd6 40%,#3fa79c 70%,#6aae3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.obperkband>span:last-child{font-size:14px;line-height:1.8;color:#4d5b6b;margin-top:4px}
+.obh2+.obsub:has(.obperkband){margin-left:0}
+.obhead h1{font-size:24px;line-height:1.5}
+.obstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-radius:14px;overflow:hidden;background:linear-gradient(120deg,#dff0fb 0%,#e0f3ef 55%,#ebf5de 100%);border:1px solid #d3e6ee}
+.obstats>div{display:grid;justify-items:center;gap:2px;padding:16px 6px 14px;text-align:center}
+.obstats>div+div{border-left:1px solid rgba(29,74,156,.12)}
+.obstats b{font-size:26px;line-height:1.1;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.obstats span{font-size:11.5px;color:#4d5b6b}
+.obname{margin-top:14px;padding:22px 16px 20px;border:1px solid var(--hair);border-radius:14px;text-align:center}
+.obname>.obey{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.08em;background:linear-gradient(90deg,#1d4a9c 0%,#2f8fd6 40%,#3fa79c 70%,#6aae3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.obnl>i{color:#8fa6c4 !important}
+.obnl span{color:#4d5b6b !important}
+.obnl{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin-top:4px}
+.obnl>div{display:grid;justify-items:center;gap:4px;min-width:0}
+.obnl b{font-size:26px;line-height:1;font-weight:800;color:var(--navy);letter-spacing:.02em}
+.obnl span{font-size:11.5px;color:var(--muted);line-height:1.5;white-space:nowrap}
+.obnl>i{font-style:normal;color:#b5bac3;font-size:14px;margin-top:6px}
+.obnmsg p,.oblead p,.obhead h1{word-break:auto-phrase}
+.obnmsg p{text-wrap:balance;margin:28px 0 0;font-size:14.5px;line-height:1.8;font-weight:600;color:var(--fg)}
+.obhelp{margin-top:56px;padding:22px 18px 18px;border-radius:14px;border:1px solid var(--hair);text-align:center}
+.obhelp>b{display:block;margin-top:6px;font-size:18px;font-weight:800;color:var(--fg);word-break:auto-phrase}
+.obhelp>p:not(.obey){margin:8px 0 0;font-size:13.5px;line-height:1.8;color:#3d4652;text-align:left}
+.obhelp .oblist{margin-top:8px;text-align:left}
+.obhelp>p.obhelp2{margin-top:16px !important;font-size:13.5px !important;color:var(--muted) !important}
+.obhelp2 .obsmall{margin-top:0;margin-left:2px}
+.obprog2{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f2f4f8}
+.obprog2>span:first-child{font-size:12px;color:var(--muted);white-space:nowrap}
+.obprog2 .obbar{height:6px;background:#dfe4ec}
+.obprog2 b{font-size:13px;color:var(--navy);white-space:nowrap}
+.obtx li.obred{color:#c0262d;font-weight:700}
+.obimp{margin-top:12px;padding:12px 14px;border-radius:10px;background:#fdeeee;border:1px solid #f3c4c4}
+.obimp>b{display:flex;align-items:center;gap:6px;font-size:13px;color:#c0262d}
+.obimp>b::before{content:"!";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#c0262d;color:#fff;font-size:12px}
+.obimp .obtx ul{margin-top:6px}
+.obimp li{font-size:13px;line-height:1.75;color:#a3161e;font-weight:600}
+.obnum{width:34px;padding:0;font-size:18px}
+.obh2:has(.obnum){flex-wrap:nowrap}
+.obstepno{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--navy);margin-bottom:2px}
+.obstep.on .obstepno{color:#9aa1ab}
+.obask{margin-top:14px;padding:18px 16px;border:1px solid var(--hair);border-radius:14px}
+.obask h3{margin:0;font-size:17px;font-weight:800;color:var(--navy)}
+.obasklead{margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.7;color:var(--fg)}
+.obask .oblist{margin-top:14px}
+.obsvclead{font-size:14.5px !important;line-height:1.8;color:#3d4652 !important}
+.obcards{display:grid;gap:14px;margin-top:14px}
+.obcard{padding:20px 18px;border-radius:16px;border:1px solid var(--hair);background:#fff;position:relative;overflow:hidden}
+.obcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#1d4a9c 0%,#2f8fd6 40%,#3fa79c 70%,#6aae3a 100%)}
+.obcard header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.obcard header .obpi{width:48px;height:48px;border-radius:14px}
+.obcard header .obpi svg{width:26px;height:26px}
+.obcard header b{display:block;font-size:19px;font-weight:800;line-height:1.35}
+.obcard header small{display:block;margin-top:2px;font-size:13.5px;color:var(--navy);font-weight:600}
+.obcard .oblist{margin-top:14px}
+@media (min-width:761px){.obcards{grid-template-columns:1fr 1fr}}
+.obtx ul.obcl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.obclb{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--hair);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;color:var(--fg);text-align:left;cursor:pointer}
+.obclb:hover{background:#f7f8fa}
+.obclx{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:1.5px solid #c9ced6;background:#fff;color:#fff}
+.obclx svg{width:14px;height:14px}
+.obclb.on .obclx{background:var(--navy);border-color:var(--navy)}
+.obclb.on>span:last-child{color:#9aa1ab;text-decoration:line-through}
+.obclnote{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.obpsum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.obpsum>div{display:grid;justify-items:center;padding:10px 4px;border-radius:10px;background:#f2f4f8}
+.obpsum b{font-size:20px;color:var(--navy)}.obpsum span{font-size:12px;color:var(--muted)}
+.obprow{border-bottom:1px solid var(--hair2)}
+.obprow summary{display:flex;align-items:center;gap:10px;padding:12px 2px;cursor:pointer;list-style:none}
+.obprow summary::-webkit-details-marker{display:none}
+.obpn{flex:1;min-width:0}.obpn b{display:block;font-size:15px}.obpn small{font-size:12.5px;color:var(--muted)}
+.obpdots{display:flex;gap:3px}.obpdots i{width:8px;height:8px;border-radius:50%;background:#dfe4ec}.obpdots i.on{background:var(--navy)}
+.obpc{flex:none;min-width:48px;text-align:right;font-size:13.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.obpc.g{color:#1f6f35}
+.obpsteps{list-style:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#f7f8fa;display:grid;gap:4px}
+.obpsteps li{font-size:13.5px;color:var(--muted)}.obpsteps li.on{color:var(--fg)}
+.obpsteps li span{display:inline-block;width:18px;font-weight:700;color:#b5bac3}.obpsteps li.on span{color:var(--navy)}
+.obbandv{font-style:normal;font-size:22px;font-weight:800;color:var(--navy);margin:2px 0}
+.obval{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:0 0 8px;font-size:13px}
+.obval s{color:var(--muted)}
+.obval span{color:var(--muted)}
+.obval b{font-size:18px;color:#1f6f35}
+.obfin{position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:24px;background:rgba(255,255,255,.75);backdrop-filter:blur(4px);animation:obfade .3s ease}
+.obfin>div{display:grid;justify-items:center;gap:8px;max-width:320px;padding:28px 24px;border-radius:18px;text-align:center;background:linear-gradient(120deg,#dff0fb 0%,#e0f3ef 55%,#ebf5de 100%);border:1px solid #d3e6ee}
+.obfin b{font-size:30px;font-weight:800;color:var(--navy)}
+.obfin span{font-size:14px;line-height:1.8;color:var(--fg)}
+.obfinb{margin-top:8px;padding:10px 28px;border:0;border-radius:999px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+@keyframes obfade{from{opacity:0}}
+.obpi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#f2f4f8;color:var(--navy)}
+.obpi svg{width:20px;height:20px}
+.obaccb{padding:0 14px 16px 62px}
+.obaccb>.obtx>p:first-child{margin-top:0}
+.obaccb .oblist{margin-top:12px}
+.obwel{margin:14px 0 0}
+.obwin{display:grid;gap:6px;width:100%;padding:16px 16px 14px;border:1px solid #e6e8ec;border-radius:14px;background:var(--surface);font:inherit;color:var(--fg);text-align:left;cursor:pointer}
+.obwin:hover{border-color:#c9ced6}
+.obwin>b{font-size:17px;font-weight:700}
+.obwin .obprog{margin-top:4px}
+.obwin small{font-size:12.5px;color:var(--muted)}
+.obwgo{display:flex;align-items:center;gap:2px;margin-top:4px;font-size:13px;font-weight:600;color:var(--navy)}
+.obwgo .obchev{color:var(--navy)}
+.ytdlg{width:min(860px,94vw);padding:0;border:0;border-radius:14px;background:#111;color:#fff}
+.ytdlg::backdrop{background:rgba(0,0,0,.72)}
+.ythd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 10px 16px}
+.ythd b{font-size:14px;font-weight:600}
+.ythd .pclose{color:#fff;background:rgba(255,255,255,.14)}
+.ytbox{aspect-ratio:16/9;background:#000}
+.ytbox iframe{width:100%;height:100%;border:0;display:block}
+.ytfoot{margin:0;padding:10px 16px;font-size:13px}.ytfoot a{color:#9fd3ff}
+.obconf{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.obconf i{position:absolute;top:-20px;width:7px;height:12px;border-radius:2px;animation:obfall linear forwards}
+@keyframes obfall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r));opacity:.9}}
+@media (prefers-reduced-motion:reduce){.obconf{display:none}.obbar i,.obchev{transition:none}.obck.pop{animation:none}}
+@media (min-width:761px){#start{max-width:680px}}
+ 
+:root{--bg:#ffffff;--hair:#e6e8ec;--hair2:#eef0f3;--card-sh:0 0 0 1px var(--hair);--shadow-card:0 0 0 1px var(--hair);--sky-soft:#f2f4f8;--teal-soft:#f2f4f8;--leaf-soft:#f2f4f8;--ink:#1d4a9c}
+body{background:#fff}
+.brand{background:#fff;border:1px solid var(--hair);border-radius:16px;padding:22px 20px 20px;margin-top:16px}
+.brand .bleaf,.bleaf{display:none}
+.brand h1{font-size:26px;color:var(--fg);font-weight:700}
+.brand h1 .bsoaria{color:var(--navy)}
+.bmeta{color:var(--muted)}
+.bmeta b{color:var(--fg);font-size:16px}
+.joinbtn{background:var(--navy);color:#fff;box-shadow:none;font-weight:600}
+.joinbtn:hover{background:#163c80}
+.sechead h2,.view .sechead h2,.nmhd h2{font-size:24px;font-weight:700;color:var(--fg)}
+@media (max-width:760px){.sechead h2,.view .sechead h2,.nmhd h2{font-size:20px}}
+.itile,.nitem,.acard,.agcard,.bpost,.bnew,.card,.nm2,.nmbox .nm2,.a2hs,.search,.ftoggle,.iconbtn,.tlinks{box-shadow:0 0 0 1px var(--hair)}
+.itile,.nitem,.acard,.agcard,.bpost,.bnew,.nm2,.a2hs{border-radius:14px}
+.card{border-radius:16px}
+.card.mine{box-shadow:0 0 0 1.5px var(--navy)}
+.itile:hover,.agcard:hover,.card:hover,.nm2:hover{box-shadow:0 0 0 1px #c9ced6;transform:none}
+.itile>svg,.agcard>svg,.agcard.ray>svg,.agcard.brf>svg,.agcard.reg>svg{background:#f2f4f8;color:var(--navy)}
+.itile>svg{border-radius:10px}
+.agcard>svg{width:44px;height:44px;padding:10px;border-radius:12px}
+.agcard .agn,.agcard.ray .agn,.agcard.brf .agn,.agcard.reg .agn{color:var(--navy)}
+.addsm{background:#f2f4f8;color:var(--navy)}
+.newb,.nmnew,.nmeyebrow{background:var(--navy)}
+.limb,.recrow .gtag{background:#f2f4f8;color:var(--navy)}
+.btn.mailbtn{background:var(--navy)}
+.btn.mailbtn:hover{background:#163c80}
+.chip2 .ci{background:#f2f4f8;color:var(--navy)}
+.cs-open,.cs-talk{background:#f2f4f8;color:var(--navy)}
+.tag{background:#f2f4f8;color:var(--fg)}
+.cnote,.devnote,.brnote{background:#f6f7f9;color:var(--fg)}
+.tile{box-shadow:0 0 0 1px var(--hair)}
+.t1,.t2,.t3,.t4{background:#fff}
+.bapp{box-shadow:0 0 0 1px var(--hair);border-radius:16px}
+.bside{background:#f7f8fa}
+.bch:hover,.bcadd:hover{background:#eef0f3}
+.bch[aria-current="true"]{background:#e8edf6;color:var(--navy)}
+.bch2{background:#f2f4f8;color:var(--navy)}
+.bjban{background:#f6f7f9}
+.btf button{background:var(--navy)}
+.brx.mine{background:#e8edf6;border-color:#c3d0e6}
+.btsel button[aria-pressed="true"]{border-color:var(--navy);background:#f2f4f8}
+.bem{background:#f6f7f9}
+.a2steps li::before{background:#f2f4f8;color:var(--navy)}
+.tabbar{box-shadow:0 0 0 1px var(--hair),0 6px 20px rgba(20,30,50,.06)}
+.tlinks button.on,.tabbar button.on{background:var(--navy)}
+.tabbar .plus{box-shadow:none}
+.switch:checked{background:var(--navy)}
+.toast{box-shadow:none}
+.admbox{border-radius:14px}
+.abhd>svg{border-radius:10px}
+@media (prefers-reduced-motion:no-preference){.card:hover{transform:none}}
+.nmsub b{color:var(--navy)}
+ 
+.obey{font-size:12px}
+.obtx p,.oblead p{font-size:15px}
+.obtx ul,.obtx ol{font-size:14.5px}
+.obsub,.obss,.obsubtx p,.obsmall,.obacc summary small{font-size:13.5px}
+.obnote p,.obnote ul,.obtx li.obred{font-size:13.5px}
+.obrt{font-size:15px}
+.obsc>b,.obacc summary b{font-size:16px}
+.obck{font-size:13px}
+.obtag{font-size:12px}
+.obnl span{font-size:12.5px}
+.obprog,.obprog2>span:first-child{font-size:13px}
+.obprog2 b{font-size:14px}
+.obval{font-size:14px}
+.obhelp>p:not(.obey){font-size:15px}
+.obnmsg p{font-size:15.5px}
+.obwin small{font-size:13.5px}
+.obwgo{font-size:14px}
+.itile small{font-size:13px}
+.acard .adate,.adate{font-size:13px}
+a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
+.obwin .obprog{font-size:13.5px}
+.nhead>span{font-size:13px}
+#home .nm2 small,#home .nmcard small{font-size:13px}
+.nmintro{font-size:14px}
+.nmsub{font-size:14px}
+.adate{font-size:13px}
+.linkbtn{font-size:14px}
+.pushbox small,.admbox small{font-size:13px}
+#home .brand{border:0;background:none;padding:36px 2px 10px;margin-top:4px}
+#home .brand h1{font-size:22px;line-height:1.3;font-weight:600;color:var(--fg)}
+#home .brand h1 .bsoaria{display:block;width:fit-content;font-size:52px;line-height:1.05;font-weight:800;letter-spacing:.02em;margin-bottom:6px;background:linear-gradient(90deg,#1d4a9c 0%,#2f8fd6 40%,#3fa79c 70%,#6aae3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#home .bmeta{margin-top:12px;font-size:14px}
+#home .bmeta b{font-size:20px;color:var(--navy)}
+#home .bjoin{margin-top:16px}
+.obwin{background:linear-gradient(120deg,#dff0fb 0%,#e0f3ef 55%,#ebf5de 100%);border:1px solid #d3e6ee;color:var(--fg);padding:20px 18px 18px}
+.obwin:hover{border-color:#b9d6e4}
+.obwin .obey{color:var(--navy)}
+.obwin>b{font-size:20px;color:var(--fg)}
+.obwin .obwlead{font-size:14px;font-weight:700;color:var(--navy)}
+.obwin small{color:#4d5b6b}
+.obwin .obprog{color:#4d5b6b}
+.obwin .obbar{background:rgba(255,255,255,.8)}
+.obwin .obbar i{background:var(--navy)}
+.obwgo{justify-self:start;margin-top:8px;padding:9px 16px;border-radius:999px;background:var(--navy);color:#fff}
+.obwin .obwgo .obchev{color:#fff}
+.itile:not(.hl){text-align:center;align-items:center}
+.itile:not(.hl)>span:not(.ubd){display:grid;justify-items:center;width:100%;text-align:center}
+.itile:not(.hl) small{word-break:auto-phrase}
+.itile.hl{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;padding:18px;background:linear-gradient(120deg,#dff0fb 0%,#e0f3ef 55%,#ebf5de 100%);box-shadow:0 0 0 1px #d3e6ee;color:var(--fg)}
+.itile.hl>svg{background:#fff;color:var(--navy)}
+.itile.hl small{color:var(--navy);font-weight:600}
+.itile.hl b{font-size:17px;color:var(--fg)}
+.itile.hl::after{content:"›";margin-left:auto;font-size:22px;color:var(--navy)}
+.itile.hl:hover{box-shadow:0 0 0 1px #b9d6e4}
 </style>
 </head>
 <body>
@@ -751,17 +1076,18 @@ span.brx{cursor:default}
 <p class="bmeta">いま <b id="hTotal"></b> 名が名簿に登録しています</p>
 <p class="bjoin" id="hJoin"><span>名簿にまだ載っていない方は</span><button type="button" class="joinbtn" id="joinBtnH">メンバー登録する ›</button></p>
 </section>
+<section class="obwel" id="obWel" hidden aria-label="はじめての方へ"></section>
 <section class="admbox pushbox" id="pushBox" hidden aria-labelledby="pushT">
 <div class="abhd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 4.5 1.6 6 2.2 6.6H3.8C4.4 16 6 14.5 6 10z" stroke-linejoin="round"/><path d="M10 19.5a2.1 2.1 0 0 0 4 0" stroke-linecap="round"/></svg><div><b id="pushT">スマホに通知を届ける</b><small>新着をスマホにお知らせします</small></div></div>
 <div id="pushBody"></div>
 </section>
 <section class="admbox" id="admBox" hidden aria-labelledby="admBoxT">
 <div class="abhd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="admBoxT">運営メニュー</b><small>運営の人にだけ表示されています</small></div></div>
-<div class="abacts"><a class="btn" id="opsLink" target="_blank" rel="noopener" hidden>運営ノート（Notion）を開く</a><button type="button" class="btn sub" id="admNews">＋ お知らせ</button><button type="button" class="btn sub" id="admArch">＋ アーカイブ</button><button type="button" class="btn sub" id="admRec" hidden>受け取り記録</button></div>
+<div class="abacts"><a class="btn" id="opsLink" target="_blank" rel="noopener" hidden>運営ノート（Notion）を開く</a><button type="button" class="btn sub" id="admNews">＋ お知らせ</button><button type="button" class="btn sub" id="admArch">＋ アーカイブ</button><button type="button" class="btn sub" id="admRec" hidden>受け取り記録</button><button type="button" class="btn sub" id="admOb" hidden>はじめての方への進み具合</button></div>
 </section>
 <div class="a2hs" id="a2hsBar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6" stroke-linecap="round"/></svg><p><b>ホーム画面に追加しよう</b><span>次からアプリのようにすぐ開けます</span></p><button type="button" class="btn sub" id="a2hsOpen">やり方</button><button type="button" class="a2x" id="a2hsX" aria-label="この案内を閉じる">×</button></div>
 <div class="tiles">
-<button class="itile" type="button" id="guideBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z" stroke-linejoin="round"/></svg><span><b>スタートガイド</b><small>はじめての方はこちら</small></span></button>
+<button class="itile" type="button" id="guideBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z" stroke-linejoin="round"/></svg><span><b>はじめての方へ</b><small id="obTileSub">最初の流れ・メンバー特典</small></span></button>
 <a class="itile" id="schedBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke-linecap="round"/><circle cx="8.5" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/></svg><span><b>スケジュール</b><small>TimeTreeで見る・参加</small></span></a>
 <button class="itile" type="button" data-go="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.9-3.2 3.2-4.9 6-4.9s5.1 1.7 6 4.9" stroke-linecap="round"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M17.5 14.9c1.7.6 2.9 2.1 3.5 4.6" stroke-linecap="round"/></svg><span><b>メンバー名簿</b><small><span id="tMembers"></span></small></span></button>
 <button class="itile" type="button" data-board><svg data-x viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg><span><b>地域別 交流掲示板</b><small>交流会・イベントの告知</small></span></button>
@@ -780,6 +1106,7 @@ span.brx{cursor:default}
 <div class="alist" id="homeArch"></div>
 <p class="foot"><button type="button" class="linkbtn" id="a2hsLink">ホーム画面にSOARiAを追加する方法</button></p>
 </main>
+<main class="wrap view" id="start" hidden><div id="obRoot"></div></main>
 <main class="wrap view" id="archive" hidden>
 <div class="sechead first"><h2>アーカイブ</h2><button type="button" class="addsm" id="archAdd" hidden>＋ アーカイブを追加</button></div>
 <div id="aTop">
@@ -907,6 +1234,7 @@ span.brx{cursor:default}
 <div class="gframe"><iframe id="guideFrame" title="SOARiA スタートガイド" allowfullscreen allow="fullscreen"></iframe></div>
 <p class="gfoot">左右の矢印でページをめくれます。<a id="guideOpen" target="_blank" rel="noopener">Canvaで大きく見る</a></p>
 </dialog>
+<dialog id="ytDlg" class="ytdlg" aria-label="動画"><div class="ythd"><b id="ytT"></b><button type="button" class="pclose" id="ytClose" aria-label="閉じる">×</button></div><div class="ytbox"><iframe id="ytF" title="動画" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p class="ytfoot"><a id="ytOpen" target="_blank" rel="noopener">YouTubeで開く</a></p></dialog>
 <dialog id="a2hsDlg" aria-labelledby="a2hsTitle">
 <div class="mbody a2d">
 <h2 id="a2hsTitle">ホーム画面に追加する方法</h2>
@@ -927,6 +1255,14 @@ span.brx{cursor:default}
 </ol>
 <div class="mact"><button type="button" class="btn" id="a2hsDone">閉じる</button></div>
 </div>
+</dialog>
+<dialog id="obpDlg" class="recdlg" aria-labelledby="obpTitle">
+<div class="rechd"><h2 id="obpTitle">はじめての方への進み具合</h2><button type="button" class="pclose" id="obpClose" aria-label="閉じる">×</button></div>
+<p class="recnote">各メンバーが「はじめての方へ」のステップを、どこまで完了にしたかの一覧です。運営にだけ表示されます。</p>
+<div class="obpsum" id="obpSum"></div>
+<div class="seg recseg" role="group" aria-label="しぼりこみ"><button type="button" data-obf="all" aria-pressed="true">すべて</button><button type="button" data-obf="todo" aria-pressed="false">進行中</button><button type="button" data-obf="none" aria-pressed="false">未着手</button><button type="button" data-obf="done" aria-pressed="false">GOAL</button></div>
+<input type="search" class="search recq" id="obpQ" placeholder="名前・地域でさがす" aria-label="名前・地域でさがす">
+<div class="reclist" id="obpList"></div>
 </dialog>
 <dialog id="recDlg" class="recdlg" aria-labelledby="recTitle">
 <div class="rechd"><h2 id="recTitle">受け取り記録</h2><button type="button" class="pclose" id="recClose" aria-label="閉じる">×</button></div>
@@ -1228,19 +1564,148 @@ function canvaEmbed(u){const m=String(u||"").match(/^https:\/\/www\.canva\.com\/
 function drawInfo(info){
 INFO=info||INFO;
 const g=/^https?:[/][/]/.test(INFO.guide),sc=/^https?:[/][/]/.test(INFO.schedule);
-$("guideBtn").hidden=!g;$("schedBtn").hidden=!sc;
+$("schedBtn").hidden=!sc;
 if(sc)$("schedBtn").href=INFO.schedule;
 }
-$("guideBtn").addEventListener("click",()=>{
+$("guideBtn").addEventListener("click",()=>go("start"));
+function openGuide(){
 const em=canvaEmbed(INFO.guide);
 if(!em){window.open(INFO.guide,"_blank","noopener");return;}
 const f=$("guideFrame");if(f.src!==em)f.src=em;
 $("guideOpen").href=INFO.guide;
 $("guideDlg").showModal();
-});
+}
 $("guideClose").addEventListener("click",()=>$("guideDlg").close());
-$("guideDlg").addEventListener("click",e=>{if(e.target===$("guideDlg"))$("guideDlg").close();});
  
+const SL="/"+"/";
+const OBI={
+check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 12.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+play:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10l8.5-5z" fill="currentColor"/></svg>`,
+chev:`<svg class="obchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9.5 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ext:`<svg class="obchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14v4a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 5 18V8.5A1.5 1.5 0 0 1 6.5 7H10" stroke-linecap="round"/></svg>`,
+line:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4C7 4 3.5 7.1 3.5 10.8c0 3.3 2.9 6 6.8 6.6l-.3 2.6 3.4-2.5c4.3-.4 7.1-3.2 7.1-6.7C20.5 7.1 17 4 12 4z" stroke-linejoin="round"/></svg>`,
+yt:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" stroke="none"/></svg>`,
+link:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" stroke-linecap="round"/></svg>`,
+cal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke-linecap="round"/></svg>`
+};
+const OB_PERK_IC={m4:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5L5.5 5h13L20 9.5M4 9.5h16M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.9 20 9.5M5.5 12v7.5h13V12" stroke-linejoin="round"/></svg>`,
+p1:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="3.5" width="13" height="17" rx="2"/><path d="M8.5 7.5h7M9 11h1M12 11h1M15 11h0M9 14.5h1M12 14.5h1M9 18h6" stroke-linecap="round"/></svg>`,
+p2:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.2C19.5 15.4 12 20 12 20z" stroke-linejoin="round"/><path d="M12 10.5v5M9.5 13h5" stroke-linecap="round"/></svg>`,
+p3:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9.5L12 5l9 4.5-9 4.5z" stroke-linejoin="round"/><path d="M7 11.5V16c1.4 1.4 3.2 2.2 5 2.2s3.6-.8 5-2.2v-4.5M21 9.5v5" stroke-linecap="round"/></svg>`,
+p4:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.5 18h3" stroke-linecap="round"/></svg>`,
+p5:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 9.5L5.5 5h13L20 9.5M4 9.5h16M4 9.5c0 1.4 1.1 2.5 2.7 2.5s2.6-1.1 2.6-2.5c0 1.4 1.2 2.5 2.7 2.5s2.7-1.1 2.7-2.5c0 1.4 1.1 2.5 2.6 2.5S20 10.9 20 9.5M5.5 12v7.5h13V12" stroke-linejoin="round"/></svg>`,
+def:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 15.8l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z" stroke-linejoin="round"/></svg>`
+};
+function ytId(u){const m=String(u||"").match(/(?:youtu\.be[/]|youtube\.com[/](?:watch\?(?:[^#]*&)?v=|embed[/]|shorts[/]|live[/]))([\w-]{11})/);return m?m[1]:"";}
+function obLinks(s){return String(s||"").split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(.*?)[|｜]\s*(https?:\S+)$/);return m?{label:m[1].trim()||m[2],url:m[2]}:{label:x,url:x};}).filter(l=>/^https?:/.test(l.url));}
+function obText(s,cls,sid){let ci=0;const od=(CONTENT&&CONTENT.onboard&&CONTENT.onboard.done)||[];
+const L=String(s||"").split(/\n/);let h="",mode="";
+const close=()=>{if(mode)h+=mode==="ol"?"</ol>":"</ul>";mode="";};
+L.forEach(l=>{const t=l.trim();let m;
+if(!t){close();return;}
+if(sid&&(m=t.match(/^[□☐]\s*(.+)/))){if(mode!=="ck"){close();h+='<ul class="obcl">';mode="ck";}const k=sid+":"+(ci++),on=od.includes(k);h+=`<li><button type="button" class="obclb${on?" on":""}" data-obsub="${esc(k)}"${/[（(]任意[）)]/.test(m[1])?" data-opt=1":""} aria-pressed="${on}"><span class="obclx">${on?OBI.check:""}</span><span>${esc(m[1])}</span></button></li>`;return;}
+if((m=t.match(/^([!！]?)\s*[・•●]\s*(.+)/))){if(mode!=="ul"){close();h+="<ul>";mode="ul";}h+=`<li${m[1]?' class="obred"':""}>${esc(m[2])}</li>`;return;}
+if((m=t.match(/^[0-9０-９]+[.．、)）]\s*(.+)/))){if(mode!=="ol"){close();h+="<ol>";mode="ol";}h+=`<li>${esc(m[1])}</li>`;return;}
+close();h+=`<p>${esc(t)}</p>`;});
+close();return h?`<div class="obtx${cls?" "+cls:""}">${h}</div>`:"";
+}
+const obThumb=id=>(window.OB_THUMB&&OB_THUMB[id])||("https:"+SL+"i.ytimg.com/vi/"+id+"/mqdefault.jpg");
+function obVidRow(l){const id=ytId(l.url);return `<button type="button" class="obrow obvr" data-yt="${id}" data-ytt="${esc(l.label)}"><span class="obth"><img src="${obThumb(id)}" alt="" loading="lazy"><i>${OBI.play}</i></span><span class="obrt">${esc(l.label)}</span>${OBI.chev}</button>`;}
+function obLinkRow(l){const line=/(line\.me|lin\.ee)[/]/.test(l.url),yt=/youtube\.com[/]/.test(l.url),arc=!line&&(yt||/動画|アーカイブ|notion\.site/.test(l.label+" "+l.url));return `<a class="obrow obln${line?" line":arc?" arc":""}" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="obli">${line?OBI.line:arc?OBI.yt:OBI.link}</span><span class="obrt">${esc(l.label)}</span>${OBI.ext}</a>`;}
+function obMedia(s){const ls=obLinks(s),isSm=l=>/^[+＋]/.test(l.label),rest=ls.filter(l=>!isSm(l)),sm=ls.filter(isSm);
+const rows=rest.map(l=>ytId(l.url)?obVidRow(l):obLinkRow(l)).join("");
+return (rows?`<div class="oblist">${rows}</div>`:"")+sm.map(l=>`<a class="obsmall" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label.replace(/^[+＋]\s*/,""))}</a>`).join("");}
+const obReg=()=>!!(device()&&meFull);
+const OB_AUTO=[];
+function obState(){const o=(CONTENT&&CONTENT.onboard)||{items:[],done:[],joined:"",days:30};const steps=o.items.filter(i=>i.section==="step");const isDone=s=>OB_AUTO.includes(s.id)||o.done.includes(s.id);const done=steps.filter(isDone).length;return {o,steps,done,isDone};}
+function obNote(t){t=String(t||"");if(!t)return "";const imp=/^[!！]/.test(t);t=t.replace(/^[!！]\s*/,"");return imp?`<div class="obimp"><b>申し込みの前に必ず確認</b>${obText(t)}</div>`:obText(t,"obnote");}
+function obDays(j){const t=new Date(String(j).slice(0,10)+"T00:00:00+09:00").getTime();return isNaN(t)?999:Math.floor((Date.now()+(window.__obShift||0)*864e5-t)/864e5);}
+const obName=()=>meFull&&meFull.name?String(meFull.name):"";
+function renderStart(){
+const R=$("obRoot");if(!R)return;
+if(!contentLoaded){R.innerHTML=`<div class="empty2" style="margin-top:20px">読み込んでいます…</div>`;return;}
+const {o,steps,done,isDone}=obState(),n=steps.length,pct=n?Math.round(done/n*100):0;
+const by=k=>o.items.filter(i=>i.section===k);let sn=0;const H2=t=>`<h2 class="obh2"><span class="obn obnum">${++sn}</span>${t}</h2>`;
+const intro=by("intro")[0],hero=by("hero")[0],perks=by("perk"),cal=by("cal")[0],more=by("more"),stats=by("stat"),band=by("band")[0],names=by("name");
+let h=`<header class="obhead"><p class="obey">はじめての方へ</p><h1>${obName()?`ようこそ、${esc(obName())}さん。`:"ようこそ、SOARiAへ。"}${intro&&intro.title?"<br>"+esc(intro.title):""}</h1>`;
+const ibl=intro?String(intro.body||"").split(/\n/):[];if(intro)h+=obText((names.length?ibl.slice(1):ibl).join("\n"),"oblead");
+if(stats.length)h+=`<div class="obstats">`+stats.map(x=>`<div><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></div>`).join("")+`</div>`;
+if(intro){const bl=ibl;if(names.length)h+=`</header><section class="obsec"><h2 class="obh2"><span class="obn">プロローグ</span>${esc(intro.sub||"SOARiAに込めた想い")}</h2><div class="obname"><div class="obnl">`+names.map(x=>`<div><b>${esc(x.title)}</b><span>${String(x.sub||"").split(/\s*[・＝=]\s*/).map(esc).join("<br>")}</span></div>`).join(`<i aria-hidden="true">＋</i>`)+`</div>${bl[0]?`<div class="obtx obnmsg"><p>${esc(bl[0]).replace(/。(?=.)/g,"。<br>")}</p></div>`:""}</div></section>`;}
+
+if(!(intro&&names.length))h+=`</header>`;
+
+if(hero){const v=obLinks(hero.links);h+=`<section class="obsec">${H2(esc(hero.title))}${hero.sub?`<p class="obsub">${esc(hero.sub)}</p>`:""}${hero.body?`<div class="obtx obherotx"><p>${String(hero.body).split(/\n/).map(esc).join("")}</p></div>`:""}${v.length?obMedia(hero.links):`<div class="oblist"><div class="obrow obsoon"><span class="obli">${OBI.yt}</span><span class="obrt">動画はもうすぐ公開します</span></div></div>`}</section>`;}
+if(n){h+=`<section class="obsec">${H2("これからの流れ")}<p class="obsub">終わったら、各ステップの「完了にする」を押しましょう</p><div class="obprog obprog2"><span>進み具合</span><span class="obbar"><i style="width:${pct}%"></i></span><b>${done===n?"GOAL達成！":`${done} / ${n} 完了`}</b></div>${done===n?`<p class="obdone">すべてのステップが完了して、GOALに到着しました！</p>`:""}<ol class="oblist obsteps">`+steps.map((s,i)=>{const on=isDone(s),reg=OB_AUTO.includes(s.id);
+const ck=`<span class="obck${on?" on":""}" aria-hidden="true">${on?OBI.check:""}</span>`;const done_btn=(reg||/(^|\n)\s*[□☐]/.test(s.body))?(/(^|\n)\s*[□☐]/.test(s.body)?`<p class="obclnote">${on?"すべて完了しました！":"すべてにチェックを付けると、完了になります"}</p>`:""):`<button type="button" class="obdonebtn${on?" on":""}" data-obstep="${esc(s.id)}" aria-pressed="${on}">${on?`${OBI.check}完了しました<span>（取り消す）</span>`:"完了にする"}</button>`;
+return `<li class="obstep${on?" on":""}${reg?" auto":""}">${ck}<div class="obsc"><span class="obstepno">Step ${i+1}</span><b>${esc(s.title)}${s.tag?`<em class="obrec">${esc(s.tag)}</em>`:""}</b>${reg?`<small class="obss">完了しています</small>`:`${s.sub?`<small class="obss">${esc(s.sub)}</small>`:""}${obText(s.body,"",s.id)}${obMedia(s.links)}${obNote(s.note)}${done_btn}`}</div></li>`;}).join("")+``+(()=>{const g=by("goal")[0],rec=by("rec");let x="";
+if(g)x+=`<li class="obstep obgoalli${done===n?" reached":""}"><span class="obck obflag" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 21V4M6 4h11l-2 4 2 4H6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="obsc"><p class="obey">GOAL</p><b>${esc(g.title)}</b>${g.sub?`<small class="obgs">${String(g.sub).split(/\n/).map(esc).join("<br>")}</small>`:""}${obText(g.body)}${obMedia(g.links)}${obNote(g.note)}</div></li>`;
+rec.forEach(r=>{x+=`<li class="obstep obrecli"><span class="obck obstar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 15.8l-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z" stroke-linejoin="round"/></svg></span><div class="obsc"><b>${esc(r.title)}<em class="obrec">毎月・参加必須</em></b>${r.sub?`<small class="obss">${esc(r.sub)}</small>`:""}${obText(r.body)}${obMedia(r.links)}${obNote(r.note)}</div></li>`;});
+return x;})()+`</ol></section>`;}
+const acc=(list,ic)=>`<div class="obgrp">`+list.map(p=>`<details class="obacc"><summary><span class="obpi">${ic?(OB_PERK_IC[p.id]||OB_PERK_IC.def):OBI.link}</span><span class="obrt"><b>${esc(p.title)}${p.tag?`<em class="obtag">${esc(p.tag)}</em>`:""}</b>${p.sub?`<small>${esc(p.sub)}</small>`:""}</span>${OBI.chev}</summary><div class="obaccb">${p.value?`<p class="obval"><s>通常 ${esc(p.value)}</s><span>→</span><b>${esc(p.tag||"メンバー特典")}</b></p>`:""}${obText(p.body)}${/^[!！]/.test(p.note)?obNote(p.note):""}${obMedia(p.links)}${/^[!！]/.test(p.note)?"":obNote(p.note)}</div></details>`).join("")+`</div>`;
+const group=(title,sub,list,ic)=>`<section class="obsec">${H2(title)}${sub?`<p class="obsub">${sub}</p>`:""}${acc(list,ic)}</section>`;
+const bens=by("benefit");
+{const asks=by("ask");if(asks.length)h+=`<section class="obsec">${H2("ネオファミリーのみんなへお願い🤲")}`+asks.map(a=>`<div class="obask"><h3>${esc(a.title)}</h3>${a.sub?`<p class="obasklead">${esc(a.sub)}</p>`:""}${obText(a.body)}${obMedia(a.links)}${obNote(a.note)}</div>`).join("")+`</section>`;}
+if(perks.length||bens.length){const all=perks.concat(bens);h+=`<section class="obsec">${H2("ネオファミリー会員の特別プラン")}<p class="obsub obsvclead">確定申告や、病気のときのセカンドオピニオンなど、ネオファミリー会員向けに特別プランでご提供いただいています。それぞれ加入は任意ですので、必要に応じてご活用ください！</p><div class="obcards">`+all.map(p=>`<article class="obcard"><header><span class="obpi">${OB_PERK_IC[p.id]||OB_PERK_IC.def}</span><div><b>${esc(p.title)}</b>${p.sub?`<small>${esc(p.sub)}</small>`:""}</div></header>${obText(p.body)}${obMedia(p.links)}${obNote(p.note)}</article>`).join("")+`</div></section>`;}
+if(cal){const u=(obLinks(cal.links)[0]||{}).url||(/^https?:/.test(INFO.schedule)?INFO.schedule:"");
+h+=`<section class="obsec">${H2(esc(cal.title))}${obText(cal.body,"obsubtx")}${u?`<div class="oblist"><a class="obrow obln" href="${esc(u)}" target="_blank" rel="noopener"><span class="obli">${OBI.cal}</span><span class="obrt">カレンダーを開く（TimeTree）</span>${OBI.ext}</a></div>`:""}</section>`;}
+if(more.length)h+=group("もっと知りたい方へ","",more,false);
+if(intro&&intro.links)h+=`<section class="obsec obhelp"><p class="obey">CONTACT</p><b>困ったときは、いつでも相談してください</b><p>わからないことや不安なこと、ちょっとした迷いごとでも大丈夫。ひとりで抱え込まずに、まずは藤田萌理事長に個別LINEで気軽に声をかけてくださいね。</p><p class="obhelp2">その他のお問い合わせ：${obMedia(intro.links)}</p></section>`;
+R.innerHTML=h;
+}
+function renderObWel(){
+const el=$("obWel");if(!el)return;
+const {o,steps,done}=obState();
+const show=contentLoaded&&!!o.joined&&steps.length>0&&done<steps.length;
+el.hidden=!show;{const g=$("guideBtn");if(g)g.classList.toggle("hl",!show&&!o.joined);}if(!show){el.innerHTML="";return;}
+const {isDone}=obState(),next=steps.find(s=>!isDone(s)),pct=Math.round(done/steps.length*100);
+el.innerHTML=`<button type="button" class="obwin" data-go="start"><span class="obey">WELCOME</span><b>${obName()?"ようこそ、"+esc(obName())+"さん":"ようこそ"}</b><span class="obwlead">まずはここを確認してね</span><span class="obprog"><span class="obbar"><i style="width:${pct}%"></i></span><span>${done} / ${steps.length}</span></span>${next?`<small>次は「${esc(next.title)}」</small>`:""}<span class="obwgo">はじめての方へ${OBI.chev}</span></button>`;
+}
+function obTile(){const t=$("obTileSub");if(!t)return;const {o,steps,done}=obState();const hl=$("guideBtn")&&$("guideBtn").classList.contains("hl");t.textContent=hl?"まずはここを確認してね":(contentLoaded&&o.joined&&steps.length)?`${done} / ${steps.length} ステップ完了`:"最初の流れ・メンバー特典";}
+function obFinish(){const d=document.createElement("div");d.className="obfin";d.innerHTML=`<div><p class="obey">CONGRATULATIONS</p><b>GOAL！</b><span>ネオファミリーへようこそ。<br>ここから、たくさんの仲間と一緒に楽しみましょう。</span><button type="button" class="obfinb">はじめる</button></div>`;document.body.appendChild(d);const x=()=>d.remove();d.addEventListener("click",x);setTimeout(x,6000);}
+function obCelebrate(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const w=document.createElement("div");w.className="obconf";const C=["#1d4a9c","#3aaee6","#9db8e0","#c9d6ea"];
+for(let i=0;i<50;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=C[i%C.length];p.style.setProperty("--dx",(Math.random()*160-80)+"px");p.style.setProperty("--r",(Math.random()*720-360)+"deg");p.style.animationDuration=(1.6+Math.random()*1.4)+"s";p.style.animationDelay=(Math.random()*.4)+"s";w.appendChild(p);}
+document.body.appendChild(w);setTimeout(()=>w.remove(),3600);
+}
+document.addEventListener("click",async e=>{
+const b=e.target.closest("[data-obstep]");if(!b)return;
+if(!device()){toast("メンバー登録してログインすると、チェックを付けられます");return;}
+const o=CONTENT.onboard,id=b.dataset.obstep,on=!o.done.includes(id);
+const redraw=()=>{renderStart();renderObWel();obTile();};
+o.done=on?[...o.done,id]:o.done.filter(x=>x!==id);redraw();
+const nb=document.querySelector(`[data-obstep="${CSS.escape(id)}"]`);if(nb&&on)nb.classList.add("pop");
+if(on){const s=obState();if(s.done===s.steps.length){obCelebrate();obFinish();}else{const r=s.steps.length-s.done;toast(r<=2?`GOALまであと${r}つ！`:`できました！ GOALまであと${r}つ`);}}
+try{await api("setOnboardStep",device(),id,on);}catch(err){o.done=on?o.done.filter(x=>x!==id):[...o.done,id];redraw();failed(err);}
+});
+document.addEventListener("click",async e=>{
+const b=e.target.closest("[data-obsub]");if(!b)return;
+if(!device()){toast("メンバー登録してログインすると、チェックを付けられます");return;}
+const o=CONTENT.onboard,k=b.dataset.obsub,sid=k.split(":")[0],on=!o.done.includes(k);
+const subs=[...document.querySelectorAll(`[data-obsub^="${CSS.escape(sid)}:"]:not([data-opt])`)].map(x=>x.dataset.obsub);
+const before=o.done.slice();
+o.done=on?[...o.done,k]:o.done.filter(x=>x!==k);
+const all=subs.every(x=>o.done.includes(x)),stepOn=o.done.includes(sid);
+const calls=[["setOnboardStep",k,on]];
+if(all&&!stepOn){o.done.push(sid);calls.push(["setOnboardStep",sid,true]);}
+if(!all&&stepOn){o.done=o.done.filter(x=>x!==sid);calls.push(["setOnboardStep",sid,false]);}
+renderStart();renderObWel();obTile();
+if(all&&!stepOn){const st=obState();if(st.done===st.steps.length){obCelebrate();obFinish();}else toast("各種登録がすべて完了しました！");}
+try{for(const c of calls)await api(c[0],device(),c[1],c[2]);}catch(err){o.done=before;renderStart();renderObWel();obTile();failed(err);}
+});
+document.addEventListener("click",e=>{if(e.target.closest("#obRegBtn")){go("home");setTimeout(()=>{const j=$("joinBtnH");if(j)j.click();},50);}});
+document.addEventListener("click",e=>{
+const b=e.target.closest("[data-yt]");if(!b||!b.dataset.yt)return;
+$("ytT").textContent=b.dataset.ytt||"";
+$("ytF").src=`https:${SL}www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+$("ytOpen").href=`https:${SL}youtu.be/${b.dataset.yt}`;
+$("ytDlg").showModal();
+});
+$("ytClose").addEventListener("click",()=>$("ytDlg").close());
+$("ytDlg").addEventListener("click",e=>{if(e.target===$("ytDlg"))$("ytDlg").close();});
+$("ytDlg").addEventListener("close",()=>{$("ytF").src="about:blank";});
+$("guideDlg").addEventListener("click",e=>{if(e.target===$("guideDlg"))$("guideDlg").close();});
+/* ===== プロフィール・相談 ===== */
 const dlg=$("dlg");
 const setPH=()=>{$("fMsg").placeholder=PH[$("fType").value]};
 $("fType").addEventListener("change",setPH);
@@ -1250,7 +1715,7 @@ const openProf=id=>{cur=M.find(x=>x.id===id);if(cur)$("profBody").innerHTML=prof
 $("grid").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o)return;
 openProf(Number(o.dataset.open));prof.showModal();$("profBody").querySelector(".pscroll").scrollTop=0;});
 prof.addEventListener("click",e=>{if(e.target===prof||e.target.closest("[data-x]"))prof.close();});
- 
+/* 詳細画面の「名簿に載せる項目」スイッチ：その場で保存 */
 $("profBody").addEventListener("change",async e=>{const v=e.target.closest("[data-vis]");if(!v||!cur||!meFull)return;
 const f=v.dataset.vis;const hide=meFull.hide.filter(x=>x!==f);if(!v.checked)hide.push(f);
 v.disabled=true;
@@ -1282,7 +1747,7 @@ finally{btn.disabled=false;btn.textContent="送る";}
 });
 $("cancel").addEventListener("click",()=>dlg.close());
 $("close").addEventListener("click",()=>dlg.close());
- 
+/* ===== 自分のページを編集・新規登録 ===== */
 const HOBBY_OPTS=["カフェめぐり","キャンプ","読書","ヨガ","パン作り","料理","手芸","旅行","写真","音楽","映画・ドラマ","ガーデニング"];
 const ITYPES=["商品","サービス","講座","モニター募集"];
 let draft=null,editErrs={},origPhoto="";
@@ -1326,107 +1791,8 @@ let h=`
 <div class="group">${fld("email","メールアドレス",{type:"email",req:true,ph:"example@gmail.com",hint:editId==null?"登録の確認メール、編集用のリンク、名簿からの相談・メッセージが届くアドレスです。ほかのメンバーには表示されません。":"名簿からの相談・メッセージと、編集用のリンクが届くアドレスです。ほかのメンバーには表示されません。"})}</div>
 <h2 class="ghead">写真</h2>
 <div class="group"><div class="photo">${av(pv,true)}<div class="acts2">
-<label class="filebtn">写真を選ぶ<input type="file" accept="image/*" id="e_photo"></label>
-${d.photo?`<button type="button" class="linkbtn" data-photo-del>写真を削除</button>`:""}
-<p class="hint">顔写真やお店のロゴなど。真ん中を正方形に切り取って表示します。</p>${editErrs.photo?`<p class="ferr">${esc(editErrs.photo)}</p>`:""}</div></div></div>
-<h2 class="ghead">基本のプロフィール</h2>
-<div class="group">
-<div class="frow"><div class="two">
-<div style="display:grid;gap:6px"><label for="e_name">名前（フルネーム）<span class="req">必須</span></label><input id="e_name" type="text" data-f="name" placeholder="例：山田 花子" value="${esc(d.name)}"${editErrs.name?' aria-invalid="true"':""}>${editErrs.name?`<p class="ferr">${esc(editErrs.name)}</p>`:""}</div>
-<div style="display:grid;gap:6px"><label for="e_kana">ふりがな<span class="req">必須</span></label><input id="e_kana" type="text" data-f="kana" value="${esc(d.kana)}"${editErrs.kana?' aria-invalid="true"':""}>${editErrs.kana?`<p class="ferr">${esc(editErrs.kana)}</p>`:""}</div>
-</div></div>
-${fld("catch","ひとことキャッチ",{req:true,hint:"カードのいちばん目立つところに出ます。30文字くらいがおすすめです。",max:30})}
-<div class="frow"><div class="two">
-<div style="display:grid;gap:6px"><label for="e_pref">都道府県<span class="req">必須</span></label><select id="e_pref" data-f="pref">${ALLPREFS.map(p=>`<option ${d.pref===p?"selected":""}>${p}</option>`).join("")}</select></div>
-<div style="display:grid;gap:6px"><label for="e_city">市区町村</label><input id="e_city" type="text" data-f="city" value="${esc(d.city)}" placeholder="例：世田谷区"></div>
-</div><p class="hint">番地までは書かないでください。</p></div>
-${fld("about","どんな人？",{req:true,rows:4,hint:"いまの毎日、これまでのこと、SOARiAに入ったきっかけなど。"})}
-</div>
-<h2 class="ghead">つながるための情報</h2>
-<div class="group">
-${fld("want","これからやってみたいことは？",{rows:3,hint:"まだぼんやりしていても大丈夫です。詳細画面の上の方に出ます。"})}
-${fld("connect","どんな人とつながりたい？",{ph:"例：同じ地域のママ、これから開業する人"})}
-${fld("talk","気軽に話せること",{ph:"例：子連れで行けるカフェ、育休明けの働き方"})}
-${fld("fam","家族",{ph:"例：夫・娘（3歳）"})}
-<div class="frow"><span class="lab">趣味・好きなこと</span>
-<div class="pills">${hobOpts.map(o=>`<button type="button" class="pill" data-hob="${esc(o)}" aria-pressed="${d.hob.includes(o)}"><span class="ck" aria-hidden="true">✓ </span>${esc(o)}</button>`).join("")}</div>
-<input type="text" data-f="hobOther" value="${esc(d.hobOther)}" placeholder="ほかにあれば「、」で区切って入力" aria-label="ほかの趣味"></div>
-${sw("f2f","対面で会うのもOK","オフでお茶したり、対面でお仕事を受けられる人。「対面OK」と表示されます。")}
-</div>
-<h2 class="ghead">名簿に載せる項目</h2>
-<div class="group">
-${sw("showArea","市区町村を載せる")}
-${sw("showFam","家族を載せる")}
-${sw("showHob","趣味を載せる")}
-</div>
-<p class="gnote">オフにした項目は、ほかのメンバーには表示されず、共通点にも使われません。</p>
-<h2 class="ghead">お仕事・商品</h2>
-<div class="group">${sw("work","お仕事・商品・講座を紹介する","オフにすると「これから・模索中」として載ります。")}</div>`;
-if(d.work){
-h+=`
-<div class="group" style="margin-top:12px">
-<div class="frow"><span class="lab">いまの受付状態</span>
-<div class="seg" role="group" aria-label="受付状態">${[["open","お仕事受付中"],["talk","おしゃべり歓迎"],["pause","受付停止中"]].map(([v,l])=>`<button type="button" data-status="${v}" aria-pressed="${d.status===v}">${l}</button>`).join("")}</div>
-<p class="hint">写真の下にラベルで表示されます。</p></div>
-${fld("biz","屋号・お店の名前",{ph:"なければ空欄で大丈夫です"})}
-<div class="frow"><label for="e_cat">いちばん近い業種<span class="req">必須</span></label><select id="e_cat" data-f="cat"${editErrs.cat?' aria-invalid="true"':""}>${catOpts}</select>${editErrs.cat?`<p class="ferr">${esc(editErrs.cat)}</p>`:""}
-${d.cat==="__other"?`<input type="text" data-f="catOther" value="${esc(d.catOther||"")}" placeholder="例：イラスト、ペット、保険・お金" aria-label="業種を入力"${editErrs.catOther?' aria-invalid="true"':""}>${editErrs.catOther?`<p class="ferr">${esc(editErrs.catOther)}</p>`:""}`:""}
-<p class="hint">選択肢にないときは「その他」で自由に入力できます。入力した業種は、次からほかの人の選択肢と絞り込みにも並びます。</p></div>
-${fld("skillsText","できること（スキル）",{req:true,rows:3,hint:"いくつでも。「、」で区切って書いてください。キーワード検索に使われます。"})}
-<div class="frow" style="padding-top:0"><div class="tagprev" id="tagprev">${splitTags(d.skillsText).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div>
-</div>
-<h2 class="ghead">商品・サービス${d.items.length?` <span style="font-weight:400">（${d.items.length}件）</span>`:""}</h2>
-<div class="group">
-${d.items.length?"":`<p class="hint" style="padding:16px 0 4px">まず頼んでほしい「入り口」を載せる場所です。料金は単位まで書いてください。</p>`}
-${d.items.map((it,i)=>`<div class="icard" data-item="${i}">
-<div class="ihd">${i+1}件目<button type="button" class="del" data-del="${i}">削除</button></div>
-<div class="two"><select data-ik="t" aria-label="種類">${ITYPES.map(t=>`<option ${it.t===t?"selected":""}>${t}</option>`).join("")}</select>
-<input type="text" data-ik="p" value="${esc(it.p)}" placeholder="料金（例：1,500円 / 回）" aria-label="料金"${editErrs["item"+i+"p"]||(editErrs["item"+i]&&!it.p)?' aria-invalid="true"':""}></div>
-<input type="text" data-ik="n" value="${esc(it.n)}" placeholder="名前（例：オンライン離乳食講座）" aria-label="名前"${editErrs["item"+i+"n"]||(editErrs["item"+i]&&!it.n)?' aria-invalid="true"':""}>
-<input type="text" data-ik="d" value="${esc(it.d)}" placeholder="ひとこと説明（任意）" aria-label="ひとこと説明">
-${editErrs["item"+i]?`<p class="ferr">${esc(editErrs["item"+i])}</p>`:""}
-</div>`).join("")}
-<button type="button" class="addbtn" id="addItem">＋ 商品・サービスを追加</button>
-</div>`;
-}
-h+=`
-<h2 class="ghead">リンク${d.links.length?` <span style="font-weight:400">（${d.links.length}件）</span>`:""}</h2>
-<div class="group">
-${d.links.length?"":`<p class="hint" style="padding:16px 0 4px">Instagram、ホームページ、ブログ、note、Notion、YouTubeなど、載せたいものをいくつでも。</p>`}
-${d.links.map((l,i)=>`<div class="icard" data-link="${i}">
-<div class="ihd"><span class="lk">${LICON[linkKind(l.url).icon]}<b>${linkKind(l.url).label}</b></span><button type="button" class="del" data-ldel="${i}">削除</button></div>
-<input type="url" data-lk="url" value="${esc(l.url)}" placeholder="https:\/\/" aria-label="URL"${editErrs["link"+i]?' aria-invalid="true"':""}>
-<input type="text" data-lk="label" value="${esc(l.label)}" placeholder="表示名（空欄なら「${linkKind(l.url).label}」）" aria-label="表示名">
-${editErrs["link"+i]?`<p class="ferr">${esc(editErrs["link"+i])}</p>`:""}
-</div>`).join("")}
-<button type="button" class="addbtn" id="addLink">＋ リンクを追加</button>
-</div>`;
-if(editId==null)h+=`
-<h2 class="ghead">さいごに確認</h2>
-<div class="group">${sw("agree1","入力した内容を、SOARiAメンバー名簿に載せることに同意します")}${sw("agree2","SOARiAを退会したら、名簿から削除されることを了承します")}</div>
-${editErrs.agree?`<p class="gnote" style="color:var(--warn)">${esc(editErrs.agree)}</p>`:`<p class="gnote">登録すると、確認のメールが届きます。メールのリンクを開くと名簿に公開されます。</p>`}`;
-eb().innerHTML=h;
-eb().querySelectorAll("[data-counter]").forEach(updCounter);
-}
-function updCounter(c){const v=(eb().querySelector(`[data-f="${c.dataset.counter}"]`)||{}).value||"";const max=+c.dataset.max;c.textContent=`${v.length} / ${max}`;c.classList.toggle("over",v.length>max);}
-function readEdit(){
-if(!draft)return;
-eb().querySelectorAll("[data-f]").forEach(el=>{draft[el.dataset.f]=el.type==="checkbox"?el.checked:el.value;});
-draft.links=[...eb().querySelectorAll("[data-link]")].map(r=>({url:r.querySelector('[data-lk="url"]').value,label:r.querySelector('[data-lk="label"]').value}));
-if(draft.work)draft.items=[...eb().querySelectorAll("[data-item]")].map(r=>({t:r.querySelector('[data-ik="t"]').value,n:r.querySelector('[data-ik="n"]').value.trim(),p:r.querySelector('[data-ik="p"]').value.trim(),d:r.querySelector('[data-ik="d"]').value.trim()}));
-}
-const redraw=()=>{const y=window.scrollY;readEdit();drawEdit();window.scrollTo(0,y);};
-eb().addEventListener("click",e=>{
-const t=e.target;
-const hb=t.closest("[data-hob]");if(hb){readEdit();const v=hb.dataset.hob;draft.hob=draft.hob.includes(v)?draft.hob.filter(x=>x!==v):[...draft.hob,v];hb.setAttribute("aria-pressed",draft.hob.includes(v));return;}
-const sg=t.closest("[data-status]");if(sg){draft.status=sg.dataset.status;redraw();return;}
-if(t.closest("#addItem")){readEdit();draft.items.push({t:"サービス",n:"",p:"",d:""});drawEdit();const last=eb().querySelector(`[data-item="${draft.items.length-1}"] [data-ik="n"]`);if(last)last.focus();return;}
-if(t.closest("#addLink")){readEdit();draft.links.push({url:"",label:""});drawEdit();const last=eb().querySelector(`[data-link="${draft.links.length-1}"] [data-lk="url"]`);if(last)last.focus();return;}
-const ld=t.closest("[data-ldel]");if(ld){readEdit();draft.links.splice(+ld.dataset.ldel,1);const y=window.scrollY;drawEdit();window.scrollTo(0,y);return;}
-const del=t.closest("[data-del]");if(del){readEdit();draft.items.splice(+del.dataset.del,1);const y=window.scrollY;drawEdit();window.scrollTo(0,y);return;}
-if(t.closest("[data-photo-del]")){draft.photo="";redraw();return;}
-});
-/* 写真：真ん中を正方形に切り取り、名簿用の小さな画像にしてから送る */
+<label class="filebtn">写真を選ぶ<input type="file" accept="image
+
 function shrinkPhoto(file){
 return new Promise((res,rej)=>{
 const url=URL.createObjectURL(file),img=new Image();
@@ -1715,8 +2081,8 @@ $("editCancel").addEventListener("click",closeEdit);
 $("editSave").addEventListener("click",saveEdit);
  
  
-const VIEWS=["home","app","archive","board","edit"];
-const NAVKEY={home:"home",app:"members",archive:"archive",board:"board",edit:"edit"};
+const VIEWS=["home","app","archive","board","edit","start"];
+const NAVKEY={start:"home",home:"home",app:"members",archive:"archive",board:"board",edit:"edit"};
 let view="home",lastView="home";
 function go(v){
 if(v!=="edit"&&!$("edit").hidden&&draft)draft=null;
@@ -1726,6 +2092,7 @@ VIEWS.forEach(x=>$(x).hidden=x!==v);
 $("savebar").hidden=v!=="edit";
 window.scrollTo(0,0);setNav(NAVKEY[v]);
 if(v==="archive"){AG="";$("aq").value="";renderArchive();}
+if(v==="start")renderStart();
 if(v!=="board"){$("board").classList.remove("inch");document.body.classList.remove("bin");}
 if(v==="board"){if(matchMedia("(min-width:761px)").matches)$("board").classList.add("inch");renderBoard(true);loadBoard(true);}
 }
@@ -1797,11 +2164,11 @@ var newsAll=false;
 /* 掲示板の新着：参加中のチャンネルの投稿から新しい順に3件（サーバーで選ぶ） */
 function renderHomeBoard(){const L=(CONTENT.boardNew||[]);$("homeBoard").innerHTML=L.length?L.map(b=>`<button type="button" class="bpost ${b.type==="event"?"event":"meet"}" data-board data-bopen="${esc(b.channel)}"><span class="bch2">#${esc(b.ch)}</span><b>${esc(b.title)}</b><small><em>${b.type==="event"?"イベント":"交流会"}</em>${esc(b.date)}・${esc(b.name)}</small></button>`).join(""):`<div class="empty2">${contentLoaded?"参加中のチャンネルに、まだ投稿はありません。":"読み込み中…"}</div>`;}
 function renderHome(){
-renderHomeBoard();
+renderHomeBoard();renderObWel();obTile();if(view==="start")renderStart();
 $("hTotal").textContent=loaded?M.length:"…";
 $("tMembers").textContent=loaded?`${M.length}名が登録`:"読み込み中";
 $("tArchive").textContent=contentLoaded?`録画 ${CONTENT.archives.filter(isSoa).length}本`:"読み込み中";
-$("newsAdd").hidden=!ADMIN;$("archAdd").hidden=!ADMIN;$("admRec").hidden=!(contentLoaded&&CONTENT.deliveries);
+$("newsAdd").hidden=!ADMIN;$("archAdd").hidden=!ADMIN;$("admRec").hidden=!(contentLoaded&&CONTENT.deliveries);$("admOb").hidden=!(contentLoaded&&CONTENT.obProgress);
 const ops=ADMIN&&/^https?:[/][/]/.test(CONTENT.ops||"");
 $("admBox").hidden=!ADMIN;$("opsLink").hidden=!ops;if(ops)$("opsLink").href=CONTENT.ops;
 if(contentLoaded){
@@ -1865,6 +2232,22 @@ const lines=list.map(r=>`<li><span>${recView==="person"?`${A_TITLE[r.group]?`<sp
 return `<article class="recrow"><b>${esc(h)}<small>${list.length}${recView==="person"?"本":"人"}</small></b><ul>${lines}</ul></article>`;
 }).join("");
 }
+let obpF="all";
+function renderObp(){
+const P=CONTENT&&CONTENT.obProgress;const L=$("obpList");if(!P){L.innerHTML="";return;}
+const n=P.steps.length,q=$("obpQ").value.trim().toLowerCase();
+const rows=P.members.map(m=>({...m,c:P.steps.filter(st=>m.done.includes(st.id)).length})).sort((a,b)=>(a.c===n)-(b.c===n)||b.c-a.c||String(a.name).localeCompare(b.name,"ja"));
+const goal=rows.filter(r=>r.c===n).length,none=rows.filter(r=>r.c===0).length;
+$("obpSum").innerHTML=`<div><b>${rows.length}</b><span>メンバー</span></div><div><b>${goal}</b><span>GOAL</span></div><div><b>${rows.length-goal-none}</b><span>進行中</span></div><div><b>${none}</b><span>未着手</span></div>`;
+const f=rows.filter(r=>(obpF==="all"||(obpF==="done"&&r.c===n)||(obpF==="none"&&r.c===0)||(obpF==="todo"&&r.c>0&&r.c<n))&&(!q||(r.name+r.pref).toLowerCase().includes(q)));
+const ds=t=>{if(!t)return "";const d=new Date(t);return isNaN(d)?"":`${d.getMonth()+1}/${d.getDate()}`;};
+L.innerHTML=f.length?f.map(r=>`<details class="obprow"><summary><span class="obpn"><b>${esc(r.name)}</b><small>${esc(r.pref)}${r.last?` ・ 最終 ${ds(r.last)}`:""}</small></span><span class="obpdots" aria-hidden="true">${P.steps.map(st=>`<i class="${r.done.includes(st.id)?"on":""}"></i>`).join("")}</span><span class="obpc${r.c===n?" g":""}">${r.c===n?"GOAL":`${r.c} / ${n}`}</span></summary><ol class="obpsteps">${P.steps.map((st,i)=>`<li class="${r.done.includes(st.id)?"on":""}"><span>${r.done.includes(st.id)?"✓":"–"}</span>Step ${i+1}　${esc(st.title)}</li>`).join("")}</ol></details>`).join(""):`<p class="recnote">あてはまるメンバーはいません</p>`;
+$("obpDlg").querySelectorAll("[data-obf]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.obf===obpF)));
+}
+$("admOb").addEventListener("click",()=>{obpF="all";$("obpQ").value="";renderObp();$("obpDlg").showModal();});
+$("obpClose").addEventListener("click",()=>$("obpDlg").close());
+$("obpDlg").addEventListener("click",e=>{if(e.target===$("obpDlg"))$("obpDlg").close();const b=e.target.closest("[data-obf]");if(b){obpF=b.dataset.obf;renderObp();}});
+$("obpQ").addEventListener("input",renderObp);
 $("admRec").addEventListener("click",()=>{recView="person";$("recQ").value="";renderRec();$("recDlg").showModal();});
 $("recClose").addEventListener("click",()=>$("recDlg").close());
 $("recDlg").addEventListener("click",e=>{if(e.target===$("recDlg"))$("recDlg").close();const b=e.target.closest("[data-rv]");if(b){recView=b.dataset.rv;renderRec();}});
