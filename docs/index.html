@@ -1611,7 +1611,7 @@ close();return h?`<div class="obtx${cls?" "+cls:""}">${h}</div>`:"";
 }
 const obThumb=id=>(window.OB_THUMB&&OB_THUMB[id])||("https:"+SL+"i.ytimg.com/vi/"+id+"/mqdefault.jpg");
 function obVidRow(l){const id=ytId(l.url);return `<button type="button" class="obrow obvr" data-yt="${id}" data-ytt="${esc(l.label)}"><span class="obth"><img src="${obThumb(id)}" alt="" loading="lazy"><i>${OBI.play}</i></span><span class="obrt">${esc(l.label)}</span>${OBI.chev}</button>`;}
-function obLinkRow(l){const line=/(line\.me|lin\.ee)[/]/.test(l.url),yt=/youtube\.com[/]/.test(l.url),arc=!line&&(yt||/動画|アーカイブ|notion\.site/.test(l.label+" "+l.url));return `<a class="obrow obln${line?" line":arc?" arc":""}" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="obli">${line?OBI.line:arc?OBI.yt:OBI.link}</span><span class="obrt">${esc(l.label)}</span>${OBI.ext}</a>`;}
+function obLinkRow(l){const line=/(line\.me|lin\.ee)[/]/.test(l.url),yt=/youtube\.com[/](playlist|watch|live)/.test(l.url),arc=!line&&(yt||/動画|アーカイブ|notion\.site/.test(l.label+" "+l.url));return `<a class="obrow obln${line?" line":arc?" arc":""}" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="obli">${line?OBI.line:arc?OBI.yt:OBI.link}</span><span class="obrt">${esc(l.label)}</span>${OBI.ext}</a>`;}
 function obMedia(s){const ls=obLinks(s),isSm=l=>/^[+＋]/.test(l.label),rest=ls.filter(l=>!isSm(l)),sm=ls.filter(isSm);
 const rows=rest.map(l=>ytId(l.url)?obVidRow(l):obLinkRow(l)).join("");
 return (rows?`<div class="oblist">${rows}</div>`:"")+sm.map(l=>`<a class="obsmall" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label.replace(/^[+＋]\s*/,""))}</a>`).join("");}
