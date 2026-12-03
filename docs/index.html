@@ -366,6 +366,7 @@ body:has(#edit:not([hidden])) .tabbar{display:none}
 .tlinks{display:flex;gap:4px;background:var(--surface);border-radius:14px;padding:4px;box-shadow:var(--card-sh)}
 .tlinks button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:10px;padding:8px 14px;font-size:14px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tlinks button svg{width:18px;height:18px}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}.plater{margin:8px 0 0;text-align:right}
 .prevlink{margin:-4px 0 14px}.prevlink .tlink{border:0;background:none;padding:0;color:var(--navy,#1d3a6e);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .tlinks button:hover{color:var(--ink);background:var(--surface-2)}
 .tlinks button.on{background:var(--ink);color:#fff}
@@ -1105,7 +1106,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <div class="blist" id="homeBoard" hidden></div>
 <div class="sechead mt"><h2>SOARiAチームのアーカイブ</h2><button type="button" class="linkbtn" data-go="archive">すべて見る ›</button></div>
 <div class="alist" id="homeArch"></div>
-<p class="foot"><button type="button" class="linkbtn" id="a2hsLink">ホーム画面にSOARiAを追加する方法</button></p>
+<p class="foot"><button type="button" class="linkbtn" id="a2hsLink">ホーム画面にSOARiAを追加する方法</button><button type="button" class="linkbtn" id="pushLink" hidden>スマホに通知を届ける</button></p>
 </main>
 <main class="wrap view" id="start" hidden><div id="obRoot"></div></main>
 <main class="wrap view" id="archive" hidden>
@@ -1536,6 +1537,7 @@ async function load(){
 loaded=false;render();
 try{
 const dev=device();
+if(dev&&!meFull){try{const cw=JSON.parse(ls.get("soaria-me:"+dev)||"null");if(cw&&cw.data){ADMIN=!!cw.admin;setMe(cw.data);renderHome();drawPush();}}catch(e){}}
 loadContent();
 const [list,who,pend]=await Promise.all([
 api("listMembers",session()),
@@ -1546,6 +1548,7 @@ M=(list||[]).map(norm);
 if(dev&&!who)ls.del(K.device);
 devExp=who?who.exp:0;
 ADMIN=!!(who&&who.admin);
+try{if(who)ls.set("soaria-me:"+dev,JSON.stringify({data:who.data,admin:!!who.admin}));else if(dev)ls.del("soaria-me:"+dev);}catch(e){}
 setMe(who?who.data:null);
 sent.clear();(pend||[]).forEach(id=>sent.add(String(id)));
 loaded=true;refreshOpts();drawPills();render();
@@ -2526,7 +2529,8 @@ drawPush();openFromHash();
 async function drawPush(){
 const box=$("pushBox");if(!box)return;
 const show=!!meFull&&(PUSH_OPEN||ADMIN);
-if(!show){box.hidden=true;return;}
+const pl=$("pushLink");if(pl)pl.hidden=!show;
+if(!show||(ls.get("soaria-push-asked")&&!window.__pushForce)){box.hidden=true;return;}
 box.hidden=false;
 let st="",sub=null;
 if(!PUSH_OK){st=IS_IOS&&!STANDALONE?"ios":"none";}
@@ -2538,10 +2542,13 @@ on:`<p>この端末で通知を受け取っています。</p><div class="pbtns"
 denied:`<p>この端末では通知がブロックされています。スマホの「設定」で、このサイト（またはSOARiAのアイコン）の通知を許可してください。</p>`,
 ios:`<p>iPhoneは、<b>ホーム画面に追加したSOARiAのアイコンから開く</b>と、通知をオンにできます。</p><button type="button" class="btn sub" id="pushA2hs">ホーム画面に追加する方法</button>`,
 none:`<p>この端末・ブラウザは通知に対応していません。iPhoneはSafari、AndroidはChromeでお試しください。</p>`}[st];
-$("pushBody").innerHTML=msg;
+$("pushBody").innerHTML=msg+(st==="on"?"":'<p class="plater"><button type="button" class="linkbtn" id="pushLater">今はしない</button></p>');
 }
 document.addEventListener("click",async e=>{
+if(e.target.closest("#pushLink")){window.__pushForce=true;await drawPush();const b=$("pushBox");if(b&&!b.hidden){b.scrollIntoView({behavior:"smooth",block:"center"});}else toast("この端末では、すでに通知を受け取っています");return;}
+if(e.target.closest("#pushLater")){ls.set("soaria-push-asked","1");window.__pushForce=false;drawPush();toast("ホームのいちばん下から、いつでも設定できます");return;}
 const t=e.target.closest("#pushOn,#pushOff,#pushTest,#pushA2hs");if(!t)return;
+if(t.id==="pushOn")ls.set("soaria-push-asked","1");
 if(t.id==="pushA2hs"){const o=$("a2hsOpen");if(o)o.click();return;}
 t.disabled=true;
 try{
