@@ -1553,6 +1553,7 @@ setMe(who?who.data:null);
 sent.clear();(pend||[]).forEach(id=>sent.add(String(id)));
 loaded=true;refreshOpts();drawPills();render();
 loadPhotos();
+setTimeout(()=>{if(view!=="board")loadBoard();},1500);
 }catch(e){loaded=true;render();failed(e);}
 }
 async function loadPhotos(){
@@ -2028,7 +2029,9 @@ const bJoined=id=>!!(BD&&BD.joined&&(id in BD.joined));
 function bAv(id,name){const m=M.find(x=>String(x.id)===String(id));if(m)return av(m);const n=[...String(name||"？").replace(/^運営\s*/,"")][0]||"？";return `<div class="avw"><div class="av" style="--c:${AVC[(Number(id)||0)%AVC.length]}" aria-hidden="true">${esc(n)}</div></div>`;}
 async function loadBoard(scroll){
 if(bLoading)return;bLoading=true;
-try{BD=await api("boardGet",session(),device());if(BCUR!=="rules"&&!bCh(BCUR))BCUR="rules";renderBoard(scroll);loadBoardImgs();}
+const bdKey="soaria-bd:"+(device()||"guest");
+if(!BD){try{const raw=ls.get(bdKey);if(raw){BD=JSON.parse(raw);if(BCUR!=="rules"&&!bCh(BCUR))BCUR="rules";renderBoard(scroll);}}catch(e){BD=null;}}
+try{BD=await api("boardGet",session(),device());try{ls.set(bdKey,JSON.stringify(BD));}catch(e){}if(BCUR!=="rules"&&!bCh(BCUR))BCUR="rules";renderBoard(scroll);loadBoardImgs();}
 catch(e){failed(e);}
 finally{bLoading=false;}
 }
