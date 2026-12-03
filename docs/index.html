@@ -1363,6 +1363,9 @@ if(!KEY)return false;
 try{const r=await api("checkPass",KEY);if(r.ok){ls.set(K.session,r.session);return true;}}catch(e){}
 return false;
 }
+let OBQ=Promise.resolve();
+function obSave(id,on){const run=async()=>{let er;for(let i=0;i<4;i++){try{return await api("setOnboardStep",device(),id,on);}catch(e){er=e;if(isSessionErr(e)||/LOGIN/.test(String(e&&e.message||e)))break;await new Promise(r=>setTimeout(r,800*(i+1)));}}throw er;};const p=OBQ.then(run,run);OBQ=p.catch(()=>{});return p;}
+function obFail(e){if(isSessionErr(e))return failed(e);toast("保存できなかった項目があります。少し待ってから、もう一度押してください。");console.error(e);}
 function failed(e){
 if(isSessionErr(e)){ls.del(K.session);
 tryKey().then(ok=>{if(ok)load();else showGate("しばらく時間がたったので、もう一度合言葉を入れてください。");});return;}
@@ -1663,7 +1666,7 @@ const {isDone}=obState(),next=steps.find(s=>!isDone(s)),pct=Math.round(done/step
 el.innerHTML=`<button type="button" class="obwin" data-go="start"><span class="obey">WELCOME</span><b>${obName()?"ようこそ、"+esc(obName())+"さん":"ようこそ"}</b><span class="obwlead">まずはここを確認してね</span><span class="obprog"><span class="obbar"><i style="width:${pct}%"></i></span><span>${done} / ${steps.length}</span></span>${next?`<small>次は「${esc(next.title)}」</small>`:""}<span class="obwgo">はじめての方へ${OBI.chev}</span></button>`;
 }
 function obTile(){const t=$("obTileSub");if(!t)return;const {o,steps,done}=obState();const hl=$("guideBtn")&&$("guideBtn").classList.contains("hl");t.textContent=hl?"まずはここを確認してね":(contentLoaded&&o.joined&&steps.length)?`${done} / ${steps.length} ステップ完了`:"最初の流れ・メンバー特典";}
-function obFinish(){const d=document.createElement("div");d.className="obfin";d.innerHTML=`<div><p class="obey">CONGRATULATIONS</p><b>GOAL！</b><span>ネオファミリーへようこそ。<br>ここから、たくさんの仲間と一緒に楽しみましょう。</span><button type="button" class="obfinb">はじめる</button></div>`;document.body.appendChild(d);const x=()=>d.remove();d.addEventListener("click",x);setTimeout(x,6000);}
+function obFinish(){const d=document.createElement("div");d.className="obfin";d.innerHTML=`<div><p class="obey">CONGRATULATIONS</p><b>GOAL！</b><span>SOARiAへようこそ。<br>ネオファミリーのたくさんの仲間と一緒に、楽しみましょう。</span><button type="button" class="obfinb">はじめる</button></div>`;document.body.appendChild(d);const x=()=>d.remove();d.addEventListener("click",x);setTimeout(x,6000);}
 function obCelebrate(){
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const w=document.createElement("div");w.className="obconf";const C=["#1d4a9c","#3aaee6","#9db8e0","#c9d6ea"];
@@ -1678,14 +1681,13 @@ const redraw=()=>{renderStart();renderObWel();obTile();};
 o.done=on?[...o.done,id]:o.done.filter(x=>x!==id);redraw();
 const nb=document.querySelector(`[data-obstep="${CSS.escape(id)}"]`);if(nb&&on)nb.classList.add("pop");
 if(on){const s=obState();if(s.done===s.steps.length){obCelebrate();obFinish();}else{const r=s.steps.length-s.done;toast(r<=2?`GOALまであと${r}つ！`:`できました！ GOALまであと${r}つ`);}}
-try{await api("setOnboardStep",device(),id,on);}catch(err){o.done=on?o.done.filter(x=>x!==id):[...o.done,id];redraw();failed(err);}
+try{await obSave(id,on);}catch(err){o.done=on?o.done.filter(x=>x!==id):[...o.done,id];redraw();obFail(err);}
 });
 document.addEventListener("click",async e=>{
 const b=e.target.closest("[data-obsub]");if(!b)return;
 if(!device()){toast("メンバー登録してログインすると、チェックを付けられます");return;}
 const o=CONTENT.onboard,k=b.dataset.obsub,sid=k.split(":")[0],on=!o.done.includes(k);
 const subs=[...document.querySelectorAll(`[data-obsub^="${CSS.escape(sid)}:"]:not([data-opt])`)].map(x=>x.dataset.obsub);
-const before=o.done.slice();
 o.done=on?[...o.done,k]:o.done.filter(x=>x!==k);
 const all=subs.every(x=>o.done.includes(x)),stepOn=o.done.includes(sid);
 const calls=[["setOnboardStep",k,on]];
@@ -1693,7 +1695,7 @@ if(all&&!stepOn){o.done.push(sid);calls.push(["setOnboardStep",sid,true]);}
 if(!all&&stepOn){o.done=o.done.filter(x=>x!==sid);calls.push(["setOnboardStep",sid,false]);}
 renderStart();renderObWel();obTile();
 if(all&&!stepOn){const st=obState();if(st.done===st.steps.length){obCelebrate();obFinish();}else toast("各種登録がすべて完了しました！");}
-try{for(const c of calls)await api(c[0],device(),c[1],c[2]);}catch(err){o.done=before;renderStart();renderObWel();obTile();failed(err);}
+for(const c of calls){try{await obSave(c[1],c[2]);}catch(err){o.done=c[2]?o.done.filter(x=>x!==c[1]):[...o.done,c[1]];renderStart();renderObWel();obTile();obFail(err);break;}}
 });
 document.addEventListener("click",e=>{if(e.target.closest("#obRegBtn")){go("home");setTimeout(()=>{const j=$("joinBtnH");if(j)j.click();},50);}});
 document.addEventListener("click",e=>{
