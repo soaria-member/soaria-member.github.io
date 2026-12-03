@@ -1364,7 +1364,7 @@ try{const r=await api("checkPass",KEY);if(r.ok){ls.set(K.session,r.session);retu
 return false;
 }
 let OBQ=Promise.resolve();
-function obSave(id,on){const run=async()=>{let er;for(let i=0;i<4;i++){try{return await api("setOnboardStep",device(),id,on);}catch(e){er=e;if(isSessionErr(e)||/LOGIN/.test(String(e&&e.message||e)))break;await new Promise(r=>setTimeout(r,800*(i+1)));}}throw er;};const p=OBQ.then(run,run);OBQ=p.catch(()=>{});return p;}
+function obSave(id,on){const run=async()=>{let er;for(let i=0;i<4;i++){try{const r=await api("setOnboardStep",device(),id,on);try{ls.set(ccKey(),JSON.stringify(CONTENT));}catch(_){}return r;}catch(e){er=e;if(isSessionErr(e)||/LOGIN/.test(String(e&&e.message||e)))break;await new Promise(r=>setTimeout(r,800*(i+1)));}}throw er;};const p=OBQ.then(run,run);OBQ=p.catch(()=>{});return p;}
 function obFail(e){if(isSessionErr(e))return failed(e);toast("保存できなかった項目があります。少し待ってから、もう一度押してください。");console.error(e);}
 function failed(e){
 if(isSessionErr(e)){ls.del(K.session);
@@ -1666,7 +1666,7 @@ const {isDone}=obState(),next=steps.find(s=>!isDone(s)),pct=Math.round(done/step
 el.innerHTML=`<button type="button" class="obwin" data-go="start"><span class="obey">WELCOME</span><b>${obName()?"ようこそ、"+esc(obName())+"さん":"ようこそ"}</b><span class="obwlead">まずはここを確認してね</span><span class="obprog"><span class="obbar"><i style="width:${pct}%"></i></span><span>${done} / ${steps.length}</span></span>${next?`<small>次は「${esc(next.title)}」</small>`:""}<span class="obwgo">はじめての方へ${OBI.chev}</span></button>`;
 }
 function obTile(){const t=$("obTileSub");if(!t)return;const {o,steps,done}=obState();const hl=$("guideBtn")&&$("guideBtn").classList.contains("hl");t.textContent=hl?"まずはここを確認してね":(contentLoaded&&o.joined&&steps.length)?`${done} / ${steps.length} ステップ完了`:"最初の流れ・メンバー特典";}
-function obFinish(){const d=document.createElement("div");d.className="obfin";d.innerHTML=`<div><p class="obey">CONGRATULATIONS</p><b>GOAL！</b><span>SOARiAへようこそ。<br>ネオファミリーのたくさんの仲間と一緒に、楽しみましょう。</span><button type="button" class="obfinb">はじめる</button></div>`;document.body.appendChild(d);const x=()=>d.remove();d.addEventListener("click",x);setTimeout(x,6000);}
+function obFinish(){const d=document.createElement("div");d.className="obfin";d.innerHTML=`<div><p class="obey">CONGRATULATIONS</p><b>GOAL！</b><span>SOARiAへようこそ。<br>たくさんの仲間と一緒に、楽しみましょう。</span><button type="button" class="obfinb">はじめる</button></div>`;document.body.appendChild(d);const x=()=>d.remove();d.addEventListener("click",x);setTimeout(x,6000);}
 function obCelebrate(){
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 const w=document.createElement("div");w.className="obconf";const C=["#1d4a9c","#3aaee6","#9db8e0","#c9d6ea"];
@@ -2219,8 +2219,10 @@ prof.addEventListener("close",()=>setNav(curNav()));
 linkDlg.addEventListener("close",()=>setNav(curNav()));
 /* ===== ホーム・アーカイブ・お知らせ ===== */
 let CONTENT={news:[],archives:[]},ADMIN=false,contentLoaded=false;
+const ccKey=()=>"soaria-cc:"+(device()||"guest");
 async function loadContent(){
-try{const c=await api("getContent",session(),device());CONTENT=c;contentLoaded=true;drawInfo(c);renderHome();renderArchive();}
+if(!contentLoaded){try{const raw=ls.get(ccKey());if(raw){const c=JSON.parse(raw);if(c&&c.news){CONTENT=c;contentLoaded=true;drawInfo(c);renderHome();renderArchive();}}}catch(e){}}
+try{const c=await api("getContent",session(),device());CONTENT=c;contentLoaded=true;try{ls.set(ccKey(),JSON.stringify(c));}catch(e){}drawInfo(c);renderHome();renderArchive();}
 catch(e){if(isSessionErr(e))failed(e);}
 }
 const fmtDate=d=>{const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return esc(d);const w="日月火水木金土"[new Date(+m[1],+m[2]-1,+m[3]).getDay()];return `${+m[1]}年${+m[2]}月${+m[3]}日（${w}）`;};
