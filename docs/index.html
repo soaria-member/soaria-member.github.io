@@ -2531,7 +2531,8 @@ drawPush();openFromHash();
 }
 async function drawPush(){
 const box=$("pushBox");if(!box)return;
-const show=!!meFull&&(PUSH_OPEN||ADMIN);
+const IS_MOB=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
+const show=!!meFull&&(PUSH_OPEN||ADMIN)&&IS_MOB;
 const pl=$("pushLink");if(pl)pl.hidden=!show;
 if(!show||(ls.get("soaria-push-asked")&&!window.__pushForce)){box.hidden=true;return;}
 box.hidden=false;
