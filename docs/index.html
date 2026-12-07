@@ -1381,7 +1381,6 @@ const isSessionErr=e=>/SESSION/.test(String(e&&e.message||e));
 const KEY=(QS.get("k")||"").trim();
  
 async function tryKey(){
-if(!KEY)return false;
 try{const r=await api("checkPass",KEY);if(r.ok){ls.set(K.session,r.session);return true;}}catch(e){}
 return false;
 }
@@ -1390,7 +1389,7 @@ function obSave(id,on){const run=async()=>{let er;for(let i=0;i<4;i++){try{const
 function obFail(e){if(isSessionErr(e))return failed(e);toast("保存できなかった項目があります。少し待ってから、もう一度押してください。");console.error(e);}
 function failed(e){
 if(isSessionErr(e)){ls.del(K.session);
-tryKey().then(ok=>{if(ok)load();else showGate("しばらく時間がたったので、もう一度合言葉を入れてください。");});return;}
+tryKey().then(ok=>{if(ok)load();else showGate("うまくつながりませんでした。電波のよいところで、もう一度開いてください。");});return;}
 toast("うまくいきませんでした。通信状況を確認して、もう一度お試しください。");
 console.error(e);
 }
@@ -2492,8 +2491,9 @@ toast(r.message);
 }
 if(session()){gate.hidden=true;load();a2hsInit();return;}
 if(KEY){gate.hidden=true;if(await tryKey()){load();a2hsInit();return;}
-showGate("リンクが古くなっているようです。オープンチャットに貼ってある、最新のメンバーサイトのリンクから開き直してください。");return;}
-showGate("");
+showGate("うまくつながりませんでした。電波のよいところで、もう一度開いてください。");return;}
+gate.hidden=true;if(await tryKey()){load();a2hsInit();return;}
+showGate("うまくつながりませんでした。電波のよいところで、もう一度開いてください。");
 }
 /* ===== ホーム画面に追加の案内 ===== */
 const UA=navigator.userAgent;
