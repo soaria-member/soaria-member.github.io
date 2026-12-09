@@ -1096,7 +1096,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <svg class="bleaf" viewBox="0 0 220 140" aria-hidden="true"><g><ellipse cx="150" cy="40" rx="16" ry="34" transform="rotate(38 150 40)" fill="#8cc85a" opacity=".55"/><ellipse cx="190" cy="78" rx="12" ry="26" transform="rotate(-30 190 78)" fill="#5cc3b8" opacity=".55"/><ellipse cx="118" cy="98" rx="10" ry="22" transform="rotate(62 118 98)" fill="#3aaee6" opacity=".45"/><ellipse cx="205" cy="18" rx="8" ry="17" transform="rotate(20 205 18)" fill="#5aa632" opacity=".5"/></g></svg>
 
 <h1 id="homeTitle"><span class="bsoaria nw">SOARiA</span> <span class="nw">メンバーサイト</span></h1>
-<p class="bmeta">いま <b id="hTotal"></b> 名が名簿に登録しています</p>
+<p class="bmeta" id="hMeta" hidden>いま <b id="hTotal"></b> 名が名簿に登録しています</p>
 <p class="bjoin" id="hJoin"><span>名簿にまだ載っていない方は</span><button type="button" class="joinbtn" id="joinBtnH">メンバー登録する ›</button></p>
 </section>
 <section class="obwel" id="obWel" hidden aria-label="はじめての方へ"></section>
@@ -2311,7 +2311,7 @@ $("tMembers").textContent=loaded?`${M.length}名が登録`:"読み込み中";
 $("tArchive").textContent=contentLoaded?`録画 ${CONTENT.archives.filter(isSoa).length}本`:"読み込み中";
 $("newsAdd").hidden=!ADMIN;$("archAdd").hidden=!ADMIN;$("admRec").hidden=!(contentLoaded&&CONTENT.deliveries);$("admOb").hidden=!(contentLoaded&&CONTENT.obProgress);
 const ops=ADMIN&&/^https?:[/][/]/.test(CONTENT.ops||"");
-$("admBox").hidden=!ADMIN;$("opsLink").hidden=!ops;if(ops)$("opsLink").href=CONTENT.ops;
+$("admBox").hidden=!ADMIN;$("hMeta").hidden=!ADMIN;$("opsLink").hidden=!ops;if(ops)$("opsLink").href=CONTENT.ops;
 if(contentLoaded){
 const nl=CONTENT.news,nRest=nl.length-3;
 $("newsList").innerHTML=nl.length?nl.slice(0,newsAll?nl.length:3).map(newsItem).join("")+(nRest>0?`<button type="button" class="btn sub newsmore" id="newsMore" aria-expanded="${newsAll}">${newsAll?"閉じる":`もっと見る（あと${nRest}件）`}</button>`:""):`<div class="empty2">いまはお知らせはありません。</div>`;
