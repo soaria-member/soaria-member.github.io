@@ -1138,6 +1138,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <button type="button" class="agcard ray" data-ag="raytus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M10 8.5v5l4.5-2.5z" stroke-linejoin="round"/><path d="M8 21h8" stroke-linecap="round"/></svg><span><b>はじめに見たい動画</b><small>EEDAやIyasaka宮の使い方や、ネオファミリーについてなど知りたい方はこちら</small><em class="agn" id="agnR"></em></span><i class="chev" aria-hidden="true">›</i></button>
 <button type="button" class="agcard brf" data-ag="briefing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 12.5l3-3 2.5 2 4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16v4M8.5 20.5h7" stroke-linecap="round"/></svg><span><b>事業説明会のアーカイブ</b><small>希望者のみ。「メールで受け取る」を押すと、録画のリンクが届きます</small><em class="agn" id="agnB"></em></span><i class="chev" aria-hidden="true">›</i></button>
 <button type="button" class="agcard reg" data-ag="regular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"/><path d="M8.5 14.5l2.3 2.2 4.7-4.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>定例会のアーカイブ</b><small>希望者のみ。「メールで受け取る」を押すと、録画のリンクが届きます</small><em class="agn" id="agnG"></em></span><i class="chev" aria-hidden="true">›</i></button>
+<button type="button" class="agcard lec" data-ag="lecture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 9L12 4.5 21.5 9 12 13.5z" stroke-linejoin="round"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>講座・勉強会のアーカイブ</b><small>希望者のみ。「メールで受け取る」を押すと、録画のリンクが届きます</small><em class="agn" id="agnL"></em></span><i class="chev" aria-hidden="true">›</i></button>
 </div>
 <div class="sechead mt"><h2>最近の録画</h2></div>
 <div class="alist" id="aLatest"></div>
@@ -1299,7 +1300,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <form class="mbody" id="admForm" novalidate>
 <h2 id="admTitle"></h2>
 <p class="admnote">運営の人にだけ表示されている画面です。</p>
-<label class="field" data-only="archives">種類<select id="admGroup"><option value="soaria">SOARiAチームのアーカイブ（新しい順に並ぶ）</option><option value="raytus">はじめに見たい動画（テーマごとに並ぶ）</option><option value="briefing">事業説明会のアーカイブ（希望者のみ・メールで届ける）</option><option value="regular">定例会のアーカイブ（希望者のみ・メールで届ける）</option></select></label>
+<label class="field" data-only="archives">種類<select id="admGroup"><option value="soaria">SOARiAチームのアーカイブ（新しい順に並ぶ）</option><option value="raytus">はじめに見たい動画（テーマごとに並ぶ）</option><option value="briefing">事業説明会のアーカイブ（希望者のみ・メールで届ける）</option><option value="regular">定例会のアーカイブ（希望者のみ・メールで届ける）</option><option value="lecture">講座・勉強会のアーカイブ（希望者のみ・メールで届ける）</option></select></label>
 <label class="field" id="admTopicF">テーマ<input type="text" id="admTopic" maxlength="40" list="admTopics" placeholder="例：ネオファミリーについて"></label>
 <datalist id="admTopics"></datalist>
 <p class="ferr" data-aerr="topic"></p>
@@ -1308,7 +1309,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <label class="field">タイトル<input type="text" id="admTitleIn" maxlength="100"></label>
 <p class="ferr" data-aerr="title"></p>
 <label class="field" data-only="news">本文<textarea id="admBody" rows="5" maxlength="3000"></textarea></label>
-<label class="field" data-only="news">アーカイブへのボタン（任意）<select id="admNLink"><option value="">つけない</option><option value="soaria">SOARiAチームのアーカイブ</option><option value="raytus">はじめに見たい動画</option><option value="briefing">事業説明会のアーカイブ</option><option value="regular">定例会のアーカイブ</option></select></label>
+<label class="field" data-only="news">アーカイブへのボタン（任意）<select id="admNLink"><option value="">つけない</option><option value="soaria">SOARiAチームのアーカイブ</option><option value="raytus">はじめに見たい動画</option><option value="briefing">事業説明会のアーカイブ</option><option value="regular">定例会のアーカイブ</option><option value="lecture">講座・勉強会のアーカイブ</option></select></label>
 <label class="field"><span id="admUrlLabel">URL</span><input type="url" id="admUrl" placeholder="https://"></label>
 <p class="ferr" data-aerr="url"></p>
 <p class="limnote" id="admLimF">希望者のみのアーカイブは、URLを表示しません。見たい人が「メールで受け取る」を押すと、登録メールに届きます。保存すると、お知らせにも自動で載ります。</p>
@@ -2255,7 +2256,8 @@ const fmtDate=d=>{const m=String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)
 const isNew=d=>{const t=new Date(String(d)+"T00:00:00").getTime();return t&&Date.now()-t<7*864e5;};
 const VIDEO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z" stroke-linejoin="round"/></svg>';
 const isRay=a=>a.group==="raytus";
-const LIMG=["briefing","regular"];
+const LIMG=["briefing","regular","lecture"];
+const isLec=a=>a.group==="lecture";
 const isBrf=a=>a.group==="briefing";
 const isReg=a=>a.group==="regular";
 const isLimG=a=>LIMG.includes(a.group);
@@ -2288,7 +2290,7 @@ const md=(()=>{const d=new Date(a.date);return isNaN(d)?"":`${d.getMonth()+1}/${
 const acts=device()?`<div class="aacts"><button type="button" class="btn mailbtn" data-getarch="${esc(a.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6" stroke-linejoin="round"/></svg>メールで受け取る</button></div>`:`<p class="limnote">名簿に登録すると、メールで受け取れます。</p>`;
 return `<details class="brow"><summary><span class="bname"><b>${esc(brand||biz)}</b>${brand?`<small>${esc(biz)}</small>`:""}</span><span class="bdate">${isNew(a.date)?'<span class="newb">NEW</span>':""}${md}</span><svg class="bchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="bbody">${a.memo?`<p class="amemo">${esc(a.memo)}</p>`:""}${acts}${ADMIN?`<button type="button" class="aedit" data-aedit="archives" data-id="${esc(a.id)}">編集</button>`:""}${REC?`<details class="arcv"><summary>受け取った人 ${got.length}人（限られた運営だけに表示）</summary><p>${got.length?got.map(g=>esc(g.name)).join("、"):"まだいません"}</p></details>`:""}</div></details>`;
 }
-const A_TITLE={soaria:"SOARiAチームのアーカイブ",raytus:"はじめに見たい動画",briefing:"事業説明会のアーカイブ",regular:"定例会のアーカイブ"};
+const A_TITLE={soaria:"SOARiAチームのアーカイブ",raytus:"はじめに見たい動画",briefing:"事業説明会のアーカイブ",regular:"定例会のアーカイブ",lecture:"講座・勉強会のアーカイブ"};
 function newsItem(n,i){
 const long=String(n.body||"").length>90||String(n.body||"").split("\n").length>3;
 return `<article class="nitem">
@@ -2322,7 +2324,7 @@ const nm=[...M].sort((a,b)=>String(b.joined).localeCompare(String(a.joined))||b.
 $("newMembers").innerHTML=loaded?(nm.length?nm.map(m=>{const nw=isNewMember(m.joined),tx=m.summary||m.about||m.catch||"";return `<button type="button" class="nm2" data-open="${m.id}"><span class="nmav">${av(m)}${nw?`<em class="nmnew">NEW</em>`:""}</span><span class="nmtx"><b>${esc(m.name)}</b><small>${esc([m.pref,m.cat].filter(Boolean).join("・"))}</small></span>${tx?`<p class="nmintro">${esc(tx)}</p>`:""}</button>`}).join(""):`<div class="empty2" style="flex:1">まだ登録しているメンバーがいません。最初の1人になりませんか？</div>`):"";
 }
 let AG="";
-const A_LEAD={soaria:"SOARiAミーティングの録画です。「録画を見る」を押すとZoomが開きます。パスコードを聞かれたら、コピーして貼り付けてください。",raytus:"はじめに見ておきたい事業説明・基本の動画です。いつでも見返せるよう、テーマごとにまとめています。",briefing:"事業説明会の録画です。見たい回の「メールで受け取る」を押すと、名簿に登録したメールアドレスに録画のリンクとパスコードが届きます。",regular:"定例会の録画です。見たい回の「メールで受け取る」を押すと、名簿に登録したメールアドレスに録画のリンクとパスコードが届きます。"};
+const A_LEAD={soaria:"SOARiAミーティングの録画です。「録画を見る」を押すとZoomが開きます。パスコードを聞かれたら、コピーして貼り付けてください。",raytus:"はじめに見ておきたい事業説明・基本の動画です。いつでも見返せるよう、テーマごとにまとめています。",briefing:"事業説明会の録画です。見たい回の「メールで受け取る」を押すと、名簿に登録したメールアドレスに録画のリンクとパスコードが届きます。",regular:"定例会の録画です。見たい回の「メールで受け取る」を押すと、名簿に登録したメールアドレスに録画のリンクとパスコードが届きます。",lecture:"講座や勉強会の録画です。見たい回の「メールで受け取る」を押すと、名簿に登録したメールアドレスに録画のリンクとパスコードが届きます。"};
 function renderArchive(){
 $("aTop").hidden=!!AG;$("aSub").hidden=!AG;
 if(!AG){
@@ -2330,6 +2332,7 @@ $("agnS").textContent=contentLoaded?`${CONTENT.archives.filter(isSoa).length}本
 $("agnR").textContent=contentLoaded?`${CONTENT.archives.filter(isRay).length}本`:"";
 $("agnB").textContent=contentLoaded?`${CONTENT.archives.filter(isBrf).length}本`:"";
 $("agnG").textContent=contentLoaded?`${CONTENT.archives.filter(isReg).length}本`:"";
+$("agnL").textContent=contentLoaded?`${CONTENT.archives.filter(isLec).length}本`:"";
 const sa=contentLoaded?CONTENT.archives.filter(isSoa):[];
 $("aLatest").innerHTML=!contentLoaded?`<div class="empty2">読み込んでいます…</div>`:(sa.length?sa.slice(0,3).map(archCard).join(""):`<div class="empty2">まだ録画はありません。</div>`);
 return;
@@ -2338,7 +2341,7 @@ $("aSubT").textContent=A_TITLE[AG];
 $("aLead").textContent=A_LEAD[AG];
 if(!contentLoaded){$("archList").innerHTML=`<div class="empty2">読み込んでいます…</div>`;return;}
 const q=$("aq").value.trim().toLowerCase();
-const list=CONTENT.archives.filter(AG==="raytus"?isRay:AG==="briefing"?isBrf:AG==="regular"?isReg:isSoa).filter(a=>!q||(a.title+" "+a.memo+" "+a.date+" "+(a.topic||"")).toLowerCase().includes(q));
+const list=CONTENT.archives.filter(AG==="raytus"?isRay:AG==="briefing"?isBrf:AG==="regular"?isReg:AG==="lecture"?isLec:isSoa).filter(a=>!q||(a.title+" "+a.memo+" "+a.date+" "+(a.topic||"")).toLowerCase().includes(q));
 const none=`<div class="empty2">${q?"見つかりませんでした。":(AG==="raytus"?"まだ動画はありません。":"まだ録画はありません。")}</div>`;
 if(!list.length){$("archList").innerHTML=none;return;}
 if(AG==="briefing"){$("archList").innerHTML=`<div class="blist">${[...list].sort((x,y)=>String(y.date).localeCompare(String(x.date))).map(briefRow).join("")}</div>`;return;}
