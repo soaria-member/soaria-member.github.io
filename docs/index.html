@@ -1215,7 +1215,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 </section>
 <div class="savebar" id="savebar" hidden><div class="in"><span class="note">変更はまだ保存されていません</span><button type="button" class="btn sub" id="editCancel">キャンセル</button><button type="button" class="btn" id="editSave">保存する</button></div></div>
 <dialog id="bPostDlg" aria-labelledby="bPTitle"><div class="mbody">
-<h2 id="bPTitle">お知らせを投稿</h2>
+<h2 id="bPTitle">投稿する</h2>
 <p class="plead" id="bPNote"></p>
 <div class="btsel" id="bTsel" role="group" aria-label="投稿の種類"></div>
 <div id="bFields" style="display:grid;gap:12px"></div>
@@ -2040,9 +2040,9 @@ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0" stroke-linejoin="round"/></svg>'
 };
 const B_RSVP=["参加","不参加","未定"],B_EMO=["👍","❤️","😊","🙏","🎉"];
-const B_TYPES={meet:{label:"交流会のお知らせ",icon:"users",hint:"地域の交流会の日時・場所やZoomリンク"},event:{label:"地域のイベント",icon:"cal",hint:"その地域で行う個人のイベントなどの告知"}};
-const B_RULES=`<ul class="brules"><li>この<b>「地域別 交流掲示板」</b>は、<b>地域ごとの交流会や、地域で行う個人のイベントなどの告知</b>に使います。<b>地域 ＞ 都道府県のチャンネル</b>に投稿してください。</li><li><b>投稿できるのは、各チャンネルのリーダーに聞いて許可をもらった人だけです。</b>勝手に投稿しないでください。リーダーはチャンネルの上に表示されています。<b>リーダーが決まるまでは、藤田萌理事長に許可をもらってください。</b></li><li>返信は、基本的に<b>スタンプ</b>（参加・不参加・未定など）でお願いします。質問がある場合などに限り、コメントできます。</li><li><b>地域に関係ない全体の交流会や、個人の宣伝などは、LINEのオープンチャット</b>への投稿をお願いします。投稿したい方は、<b>藤田萌理事長</b>までお知らせください。</li><li>自由な雑談は控えてください。</li><li>都道府県のチャンネルは運営が作ります。ほしい地域があれば運営に伝えてください。</li></ul><p class="brnote">個別につながりたいときは、<b>藤田萌理事長</b>に連絡して、LINEなどでつながってください。メンバー名簿のSNSからつながることもできます。</p>`;
-let BD=null,BCUR="rules",bLoading=false,bOpenT=new Set(),bCatClosed=new Set(),bType="meet",bPhoto="",bAddCat=null;
+const B_TYPES={free:{label:"自由に投稿",icon:"chat",hint:"雑談・自己紹介・商品の宣伝・モニター募集など、なんでもOK"},meet:{label:"交流会のお知らせ",icon:"users",hint:"地域の交流会の日時・場所やZoomリンク"},event:{label:"地域のイベント",icon:"cal",hint:"その地域で行う個人のイベントなどの告知"}};
+const B_RULES=`<ul class="brules"><li>この<b>「交流掲示板」</b>は、メンバー同士の交流の場です。<b>許可はいりません。だれでも自由にトピックを立てて投稿できます。</b></li><li><b>話題は自由です。</b>自己紹介や日常の話題、交流会やイベントの告知、<b>自分の商品・サービスの宣伝や、モニター募集</b>などもOKです。</li><li>投稿は<b>地域 ＞ 都道府県のチャンネル</b>からどうぞ。お住まいの地域や、つながりたい地域のチャンネルに投稿してください。</li><li>ほかの方の投稿には、スタンプやコメントで気軽に反応してくださいね。</li><li>ほかの方が不快になる投稿や、しつこい勧誘はご遠慮ください。運営の判断で削除することがあります。</li><li>都道府県のチャンネルは運営が作ります。ほしい地域があれば運営に伝えてください。</li></ul><p class="brnote">個別につながりたいときは、<b>藤田萌理事長</b>に連絡して、LINEなどでつながってください。メンバー名簿のSNSからつながることもできます。</p>`;
+let BD=null,BCUR="rules",bLoading=false,bOpenT=new Set(),bCatClosed=new Set(),bType="free",bPhoto="",bAddCat=null;
 const BIMG={};
 const bWhen=t=>{const d=new Date(t);return isNaN(d)?"":`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`;};
 const bCh=id=>(BD&&BD.channels.find(c=>c.id===id))||null;
@@ -2074,10 +2074,10 @@ $("bSide").innerHTML=h;
 $("bJnote").hidden=!BD.me;
 }
 const bRxBtn=(p,k)=>{const n=p.rx[k]||0,mine=p.mine.includes(k),st=B_RSVP.indexOf(k);return `<button type="button" class="brx${st>=0?" rsv r"+st:""}${mine?" mine":""}${n?"":" zero"}" data-brx="${esc(k)}" data-bp="${esc(p.id)}" aria-pressed="${mine}">${k}${n?` <b>${n}</b>`:""}</button>`;};
-function bRxHtml(p){const has=B_EMO.filter(k=>p.rx[k]||p.showAll);return B_RSVP.map(k=>bRxBtn(p,k)).join("")+`<span class="brxsep" aria-hidden="true"></span>`+has.map(k=>bRxBtn(p,k)).join("")+(has.length<B_EMO.length?`<button type="button" class="brx zero" data-bmore="${esc(p.id)}" aria-label="ほかのスタンプ">＋</button>`:"");}
+function bRxHtml(p){const has=B_EMO.filter(k=>p.rx[k]||p.showAll);return (p.type==="free"?"":B_RSVP.map(k=>bRxBtn(p,k)).join("")+`<span class="brxsep" aria-hidden="true"></span>`)+has.map(k=>bRxBtn(p,k)).join("")+(has.length<B_EMO.length?`<button type="button" class="brx zero" data-bmore="${esc(p.id)}" aria-label="ほかのスタンプ">＋</button>`:"");}
 function bMsg(p){
 const T=B_TYPES[p.type]||B_TYPES.meet,mineP=BD.me&&BD.me.id===p.memberId,open=bOpenT.has(p.id);
-const em=`<div class="bem ${p.type==="event"?"event":"meet"}"><span class="btype">${BI[T.icon]}${T.label}</span><h4>${esc(p.title)}</h4><div class="bfacts"><div>${BI.clock}<span>${esc(p.date)}</span></div><div>${BI.pin}<span>${esc(p.place)}</span></div></div>${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${p.body?`<p class="btxt">${esc(p.body)}</p>`:""}${p.zoom||p.link?`<div class="blinks">${p.zoom?`<a class="blbtn zoom" href="${esc(safeUrl(p.zoom))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:""}${p.link?`<a class="blbtn" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.link}詳しく・申し込み</a>`:""}</div>`:""}</div>`;
+const em=`<div class="bem ${p.type==="event"?"event":"meet"}"><span class="btype">${BI[T.icon]}${T.label}</span><h4>${esc(p.title)}</h4>${p.date||p.place?`<div class="bfacts">${p.date?`<div>${BI.clock}<span>${esc(p.date)}</span></div>`:""}${p.place?`<div>${BI.pin}<span>${esc(p.place)}</span></div>`:""}</div>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${p.body?`<p class="btxt">${esc(p.body)}</p>`:""}${p.zoom||p.link?`<div class="blinks">${p.zoom?`<a class="blbtn zoom" href="${esc(safeUrl(p.zoom))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:""}${p.link?`<a class="blbtn" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.link}詳しく・申し込み</a>`:""}</div>`:""}</div>`;
 return `<article class="bmsg">${bAv(p.memberId,p.name)}<div class="bmb"><div class="bmh"><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time>${mineP||ADMIN?`<button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div>${em}
 <div class="brxrow">${BD.me?bRxHtml(p):B_RSVP.concat(B_EMO).filter(k=>p.rx[k]).map(k=>`<span class="brx zero">${k} <b>${p.rx[k]}</b></span>`).join("")}<button type="button" class="btbtn" data-bt="${esc(p.id)}" aria-expanded="${open}">${BI.chat}${p.c.length?`コメント ${p.c.length}件`:"質問・コメント"}</button></div>
 ${open?`<div class="bthread">${p.c.map(c=>`<div class="btm"><b>${esc(c.name)}</b><span>${esc(c.body)}</span><small>${bWhen(c.created)}</small>${(BD.me&&BD.me.id===c.memberId)||ADMIN?`<button type="button" class="bdel" data-bcdel="${esc(c.id)}" aria-label="コメントを削除">${BI.trash}</button>`:""}</div>`).join("")}${BD.me?`<div class="btf"><input id="bti-${esc(p.id)}" maxlength="300" placeholder="質問がある場合などに書いてください" aria-label="質問・コメント"><button type="button" data-bsend="${esc(p.id)}">送る</button></div>`:`<p class="bnologin">名簿に登録すると、コメントできます。</p>`}</div>`:""}</div></article>`;
@@ -2097,7 +2097,7 @@ h=(BD.me&&!j?`<div class="bjban">${BI.bell}<p><b>このチャンネルに参加�
 (L.length?L.map(bMsg).join(""):`<p class="bempty">まだ投稿はありません。</p>`);}
 const f=$("bFeed"),st=f.scrollTop;f.innerHTML=h;f.scrollTop=scroll?f.scrollHeight:st;
 const comp=$("bComp");comp.hidden=rules;
-if(!rules){$("bCompTx").textContent=BD.me?`#${c.name} にお知らせを投稿`:"名簿に登録すると投稿できます";$("bCompBtn").disabled=!BD.me;$("bCnote").textContent=BD.me?`投稿はリーダー（${c.leader||"運営"}）の許可をもらってからお願いします。`:"";}
+if(!rules){$("bCompTx").textContent=BD.me?`#${c.name} に投稿する`:"名簿に登録すると投稿できます";$("bCompBtn").disabled=!BD.me;$("bCnote").textContent=BD.me?"許可はいりません。自由にトピックを立てて投稿してください。":"";}
 }
 function bOpen(id){BCUR=id;bOpenT.clear();$("board").classList.add("inch");document.body.classList.add("bin");
 if(BD&&BD.joined&&id in BD.joined&&BD.joined[id]){BD.joined[id]=0;api("boardSeen",device(),id).catch(()=>{});}
@@ -2134,6 +2134,7 @@ try{await api("boardComment",device(),id,v);toast("コメントしました");bO
 $("bLb").addEventListener("click",()=>$("bLb").close());
 /* 投稿 */
 const BF={
+free:[["title","タイトル","例：はじめまして！／モニター募集のお知らせ",60],["body","内容","自由に書いてください",1000,"area"],["link","URL（任意）","https:\/\/",300,"url"],["photo","画像（任意）","",0,"file"]],
 meet:[["title","タイトル","例：長野メンバー交流会",60],["date","日時","例：11月20日（金）20:00〜21:00",60],["place","場所","例：Zoom／安曇野市内のカフェ",80],["zoom","Zoomリンク（任意）","https:\/\/zoom.us/j/...",300,"url"],["body","内容（任意）","どんな会か、ひとことで",1000,"area"],["photo","画像（任意）","",0,"file"]],
 event:[["title","イベント名","例：親子パン教室 in 安曇野",60],["date","日時","例：11月29日（日）10:00〜12:00",60],["place","場所","例：安曇野市内の公民館",80],["link","詳しく・申し込みのURL（任意）","https:\/\/",300,"url"],["body","内容（任意）","どんなイベントか、ひとことで",1000,"area"],["photo","画像（任意）","",0,"file"]]
 };
@@ -2150,20 +2151,20 @@ for(let k=0;k<8;k++){const s=Math.min(1,max/Math.max(w,h));const c=document.crea
 const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);
 if(out.length<=260000)return res(out);if(q>.55)q-=.1;else max=Math.round(max*.8);}
 res(out.length<=260000?out:"");};im.src=r.result;};r.readAsDataURL(file);});}
-function bOpenPost(){const c=bCh(BCUR);if(!c||!BD.me)return;bType="meet";bPhoto="";$("bPTitle").textContent=`#${c.name} に投稿`;
+function bOpenPost(){const c=bCh(BCUR);if(!c||!BD.me)return;bType="free";bPhoto="";$("bPTitle").textContent=`#${c.name} に投稿`;
 $("bPNote").textContent=`リーダー（${c.leader||"運営"}）の許可をもらってから投稿してください。投稿の種類を選んでください。`;
-$("bTsel").innerHTML=["meet","event"].map(k=>`<button type="button" data-bty="${k}"><b>${B_TYPES[k].label}</b><small>${B_TYPES[k].hint}</small></button>`).join("");
+$("bTsel").innerHTML=["free","meet","event"].map(k=>`<button type="button" data-bty="${k}"><b>${B_TYPES[k].label}</b><small>${B_TYPES[k].hint}</small></button>`).join("");
 $("bPErr").textContent="";bDrawFields();$("bPostDlg").showModal();}
 $("bTsel").addEventListener("click",e=>{const b=e.target.closest("[data-bty]");if(b){bType=b.dataset.bty;bDrawFields();}});
 $("bPCancel").addEventListener("click",()=>$("bPostDlg").close());
 $("bPOk").addEventListener("click",async()=>{
 const v={type:bType};BF[bType].forEach(([k,,,,kind])=>{if(kind!=="file")v[k]=$("bf_"+k).value.trim();});
-const miss=["title","date","place"].filter(k=>!v[k]);if(miss.length){$("bPErr").textContent=`${miss.map(k=>BF[bType].find(f=>f[0]===k)[1]).join("・")}を入力してください`;return;}
+const miss=(bType==="free"?["title","body"]:["title","date","place"]).filter(k=>!v[k]);if(miss.length){$("bPErr").textContent=`${miss.map(k=>BF[bType].find(f=>f[0]===k)[1]).join("・")}を入力してください`;return;}
 for(const k of ["zoom","link"])if(v[k]&&!/^https?:\/\/\S+\.\S+$/.test(v[k])){$("bPErr").textContent="URLは https:\/\/ から入力してください";return;}
 if(bPhoto)v.img=bPhoto;
 const ok=$("bPOk");ok.disabled=true;ok.textContent="送っています…";
 try{await api("boardPost",device(),BCUR,v);$("bPostDlg").close();toast("投稿しました");await loadBoard(true);}
-catch(err){const m=String(err&&err.message||err);$("bPErr").textContent=/IMG/.test(m)?"画像が大きすぎます。別の画像を選んでください":/URL/.test(m)?"URLは https:\/\/ から入力してください":/INPUT/.test(m)?"タイトル・日時・場所を入力してください":"うまく送れませんでした。もう一度お試しください";if(!/IMG|URL|INPUT/.test(m))console.error(err);}
+catch(err){const m=String(err&&err.message||err);$("bPErr").textContent=/IMG/.test(m)?"画像が大きすぎます。別の画像を選んでください":/URL/.test(m)?"URLは https:\/\/ から入力してください":/INPUT/.test(m)?(bType==="free"?"タイトルと内容を入力してください":"タイトル・日時・場所を入力してください"):"うまく送れませんでした。もう一度お試しください";if(!/IMG|URL|INPUT/.test(m))console.error(err);}
 finally{ok.disabled=false;ok.textContent="投稿する";}});
 /* チャンネルの追加・リーダーの変更（運営だけ） */
 function bOpenAdd(){$("bATitle").textContent=bAddCat?`${bAddCat}に都道府県を追加`:"地域を追加";$("bANote").textContent=bAddCat?"メンバーがいる都道府県から作ってください。":"新しい地域と、最初の都道府県のチャンネルを作ります。";
