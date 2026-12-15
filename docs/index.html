@@ -2506,7 +2506,7 @@ if(r.ok){
 ls.set(K.session,r.session);ls.set(K.device,r.device);
 await load();
 if(r.kind==="confirm"){toast("登録が完了しました。名簿に公開されています");if(meFull){openProf(meFull.id);prof.showModal();setNav("me");}}
-else if(meFull){openEdit(meFull.id);toast("この端末を90日間覚えました");}
+else if(meFull){openEdit(meFull.id);toast("この端末を1年間覚えました");}
 return;
 }
 toast(r.message);
