@@ -1049,6 +1049,8 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 #home .bmeta{margin-top:12px;font-size:14px}
 #home .bmeta b{font-size:20px;color:var(--navy)}
 #home .bjoin{margin-top:16px}
+.codebox{display:grid;gap:10px;padding:14px;border-radius:14px;background:var(--surface-2,#f3f6fa)}
+#codeIn{font-size:24px;letter-spacing:.3em;text-align:center}
 .blogin{flex-basis:100%;font-size:13px;color:#3f5568}
 .blogin .linkbtn{font-weight:700;margin-left:4px}
 .obwin{background:linear-gradient(120deg,#dff0fb 0%,#e0f3ef 55%,#ebf5de 100%);border:1px solid #d3e6ee;color:var(--fg);padding:20px 18px 18px}
@@ -1245,7 +1247,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <dialog id="linkDlg" aria-labelledby="linkTitle">
 <form class="mbody" id="linkForm" novalidate>
 <h2 id="linkTitle">編集用のリンクを送ります</h2>
-<p>登録したメールアドレスを入れてください。あなた専用の編集リンクをお送りします。リンクは24時間有効です。</p>
+<p>登録したメールアドレスを入れてください。ログイン用の6ケタの番号をメールでお送りします。番号は24時間有効です。</p>
 <label class="field">メールアドレス<input id="linkEmail" type="email" autocomplete="email" placeholder="example@gmail.com" required></label>
 <p class="ferr" id="linkErr" role="alert"></p>
 <div class="mact"><button type="button" class="btn sub" id="linkCancel">やめる</button><button type="submit" class="btn" id="linkSend">リンクを送る</button></div>
@@ -1253,7 +1255,8 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <div class="mbody" id="linkDone" hidden>
 <div class="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6" stroke-linejoin="round"/></svg><strong id="linkDoneTitle">メールを確認してください</strong></div>
 <p id="linkDoneMsg"></p>
-<div class="mact"><button type="button" class="btn" id="linkClose">閉じる</button></div>
+<form class="codebox" id="codeForm" novalidate><label class="field">メールに書いてある6ケタの番号<input id="codeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label><p class="ferr" id="codeErr" role="alert"></p><button type="submit" class="btn" id="codeBtn">この画面でログインする</button></form>
+<div class="mact"><button type="button" class="btn sub" id="linkClose">閉じる</button></div>
 </div>
 </dialog>
 <dialog id="guideDlg" class="guide" aria-label="SOARiA スタートガイド">
@@ -2016,7 +2019,7 @@ return;
 }
 if(isNew){
 const email=payload.email;closeEdit();
-showMailDone("確認のメールを送りました",`${email} に確認のメールを送りました。メールのボタンを押すと登録が完了し、名簿に公開されます。届かないときは迷惑メールフォルダも確認してください。`);
+codeEmail=email;showMailDone("確認のメールを送りました",`${email} に確認のメールを送りました。メールに書いてある6ケタの番号を下に入れると登録が完了します（メールのボタンからでもOK）。届かないときは迷惑メールフォルダも確認してください。`);
 }else{
 closeEdit();render();toast("保存しました");
 }
@@ -2193,10 +2196,21 @@ $("linkForm").hidden=false;$("linkDone").hidden=true;$("linkErr").textContent=""
 $("linkEmail").value=email||"";
 linkDlg.showModal();setNav("edit");
 }
+let codeEmail="";
 function showMailDone(title,msg){
+$("codeIn").value="";$("codeErr").textContent="";$("codeForm").hidden=!codeEmail;
 $("linkForm").hidden=true;$("linkDone").hidden=false;$("linkDoneTitle").textContent=title;$("linkDoneMsg").textContent=msg;
 if(!linkDlg.open)linkDlg.showModal();
 }
+$("codeForm").addEventListener("submit",async e=>{ e.preventDefault();
+const c=$("codeIn").value.replace(/[０-９]/g,x=>String.fromCharCode(x.charCodeAt(0)-65248)).replace(/[^0-9]/g,"");
+if(c.length!==6){$("codeErr").textContent="6ケタの数字を入れてください。";return;}
+const btn=$("codeBtn");btn.disabled=true;btn.textContent="確認しています…";
+try{ const r=await api("redeemCode",codeEmail,c); if(!r.ok){$("codeErr").textContent=r.message;return;}
+ls.set(K.session,r.session);ls.set(K.device,r.device);linkDlg.close();await load();
+if(r.kind==="confirm"){toast("登録が完了しました。名簿に公開されています");if(meFull){openProf(meFull.id);prof.showModal();setNav("me");}}else{toast("ログインしました");}
+}catch(err){$("codeErr").textContent="うまくいきませんでした。通信状況を確認して、もう一度お試しください。";}
+finally{btn.disabled=false;btn.textContent="この画面でログインする";} });
 $("linkForm").addEventListener("submit",async e=>{
 e.preventDefault();const v=$("linkEmail").value.trim();
 if(!EMAIL_RE.test(v)){$("linkErr").textContent="メールアドレスの形になっているか確認してください。";$("linkEmail").setAttribute("aria-invalid","true");return;}
@@ -2204,7 +2218,7 @@ const btn=$("linkSend");btn.disabled=true;btn.textContent="送っています…
 try{
 const r=await api("requestLink",v);
 if(!r.ok){$("linkErr").textContent=r.message;return;}
-showMailDone("メールを確認してください",`${v} で登録があれば、編集用のリンクを送りました。メールのリンクから編集ページを開いてください。届かないときは迷惑メールフォルダも確認してください。`);
+codeEmail=v;showMailDone("メールを確認してください",`${v} で登録があれば、メールを送りました。メールに書いてある6ケタの番号を下に入れると、この画面でログインできます。届かないときは迷惑メールフォルダも確認してください。`);
 }catch(err){$("linkErr").textContent="送れませんでした。通信状況を確認して、もう一度お試しください。";}
 finally{btn.disabled=false;btn.textContent="リンクを送る";}
 });
