@@ -2019,7 +2019,7 @@ return;
 }
 if(isNew){
 const email=payload.email;closeEdit();
-codeEmail=email;showMailDone("確認のメールを送りました",`${email} に確認のメールを送りました。メールに書いてある6ケタの番号を下に入れると登録が完了します（メールのボタンからでもOK）。届かないときは迷惑メールフォルダも確認してください。`);
+setCodeEmail(email);showMailDone("確認のメールを送りました",`${email} に確認のメールを送りました。メールに書いてある6ケタの番号を下に入れると登録が完了します（メールのボタンからでもOK）。届かないときは迷惑メールフォルダも確認してください。`);
 }else{
 closeEdit();render();toast("保存しました");
 }
@@ -2197,6 +2197,8 @@ $("linkEmail").value=email||"";
 linkDlg.showModal();setNav("edit");
 }
 let codeEmail="";
+function setCodeEmail(e){codeEmail=e;try{localStorage.setItem("soaria-code",JSON.stringify({e:e,t:Date.now()}));}catch(x){}}
+setTimeout(()=>{try{const c=JSON.parse(localStorage.getItem("soaria-code")||"null");if(c&&Date.now()-c.t<3600e3&&!device()&&!QS.get("t")&&!linkDlg.open){codeEmail=c.e;showMailDone("メールの番号を入れてください",`${c.e} に送ったメールに書いてある6ケタの番号を入れると、この画面でログインできます。`);}}catch(x){}},1500);
 function showMailDone(title,msg){
 $("codeIn").value="";$("codeErr").textContent="";$("codeForm").hidden=!codeEmail;
 $("linkForm").hidden=true;$("linkDone").hidden=false;$("linkDoneTitle").textContent=title;$("linkDoneMsg").textContent=msg;
@@ -2207,7 +2209,7 @@ const c=$("codeIn").value.replace(/[０-９]/g,x=>String.fromCharCode(x.charCode
 if(c.length!==6){$("codeErr").textContent="6ケタの数字を入れてください。";return;}
 const btn=$("codeBtn");btn.disabled=true;btn.textContent="確認しています…";
 try{ const r=await api("redeemCode",codeEmail,c); if(!r.ok){$("codeErr").textContent=r.message;return;}
-ls.set(K.session,r.session);ls.set(K.device,r.device);linkDlg.close();await load();
+ls.set(K.session,r.session);ls.set(K.device,r.device);try{localStorage.removeItem("soaria-code");}catch(x){}linkDlg.close();await load();
 if(r.kind==="confirm"){toast("登録が完了しました。名簿に公開されています");if(meFull){openProf(meFull.id);prof.showModal();setNav("me");}}else{toast("ログインしました");}
 }catch(err){$("codeErr").textContent="うまくいきませんでした。通信状況を確認して、もう一度お試しください。";}
 finally{btn.disabled=false;btn.textContent="この画面でログインする";} });
@@ -2218,7 +2220,7 @@ const btn=$("linkSend");btn.disabled=true;btn.textContent="送っています…
 try{
 const r=await api("requestLink",v);
 if(!r.ok){$("linkErr").textContent=r.message;return;}
-codeEmail=v;showMailDone("メールを確認してください",`${v} で登録があれば、メールを送りました。メールに書いてある6ケタの番号を下に入れると、この画面でログインできます。届かないときは迷惑メールフォルダも確認してください。`);
+setCodeEmail(v);showMailDone("メールを確認してください",`${v} で登録があれば、メールを送りました。メールに書いてある6ケタの番号を下に入れると、この画面でログインできます。届かないときは迷惑メールフォルダも確認してください。`);
 }catch(err){$("linkErr").textContent="送れませんでした。通信状況を確認して、もう一度お試しください。";}
 finally{btn.disabled=false;btn.textContent="リンクを送る";}
 });
