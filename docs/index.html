@@ -1049,6 +1049,8 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 #home .bmeta{margin-top:12px;font-size:14px}
 #home .bmeta b{font-size:20px;color:var(--navy)}
 #home .bjoin{margin-top:16px}
+.blogin{flex-basis:100%;font-size:13px;color:#3f5568}
+.blogin .linkbtn{font-weight:700;margin-left:4px}
 .obwin{background:linear-gradient(120deg,#dff0fb 0%,#e0f3ef 55%,#ebf5de 100%);border:1px solid #d3e6ee;color:var(--fg);padding:20px 18px 18px}
 .obwin:hover{border-color:#b9d6e4}
 .obwin .obey{color:var(--navy)}
@@ -1097,7 +1099,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 
 <h1 id="homeTitle"><span class="bsoaria nw">SOARiA</span> <span class="nw">メンバーサイト</span></h1>
 <p class="bmeta" id="hMeta" hidden>いま <b id="hTotal"></b> 名が名簿に登録しています</p>
-<p class="bjoin" id="hJoin"><span>名簿にまだ載っていない方は</span><button type="button" class="joinbtn" id="joinBtnH">メンバー登録する ›</button></p>
+<p class="bjoin" id="hJoin"><span>名簿にまだ載っていない方は</span><button type="button" class="joinbtn" id="joinBtnH">メンバー登録する ›</button><span class="blogin">登録済みの方は<button type="button" class="linkbtn" data-login>こちらからログイン ›</button></span></p>
 </section>
 <section class="obwel" id="obWel" hidden aria-label="はじめての方へ"></section>
 <section class="admbox pushbox" id="pushBox" hidden aria-labelledby="pushT">
@@ -1171,7 +1173,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <h1 id="brandTitle">メンバー名簿</h1>
 <p class="bmeta">いま <b id="total"></b> 名が登録しています</p>
 <p class="bnote">つながりたい人がいたら、藤田萌理事長までご連絡ください。プロフィールに載っているSNSから、個別につながってもOKです。</p>
-<p class="bjoin" id="bjoin"><span>まだ載っていない方は</span><button type="button" class="joinbtn" id="joinBtn">メンバー登録する ›</button></p>
+<p class="bjoin" id="bjoin"><span>まだ載っていない方は</span><button type="button" class="joinbtn" id="joinBtn">メンバー登録する ›</button><span class="blogin">登録済みの方は<button type="button" class="linkbtn" data-login>こちらからログイン ›</button></span></p>
 </section>
 <div class="sechead mt"><h2>メンバー</h2>
 <label class="spill selpill"><span class="sr">並び順</span><select id="sort" aria-label="並び順"><option value="pref">地域順</option><option value="new">新しい順</option><option value="kana">名前順</option></select></label>
@@ -2182,6 +2184,7 @@ function editEntry(){if(meFull)openEdit(meFull.id);else openLink("");}
 $("joinBtn").addEventListener("click",()=>openEdit(null));
 $("editPrev").addEventListener("click",()=>{if(!meFull)return;openProf(meFull.id);prof.showModal();});
 $("joinBtnH").addEventListener("click",()=>openEdit(null));
+document.querySelectorAll("[data-login]").forEach(b=>b.addEventListener("click",()=>{openLink("");$("linkTitle").textContent="ログイン用のリンクを送ります";}));
 const linkDlg=$("linkDlg");
 function openLink(email){
 if(prof.open)prof.close();
