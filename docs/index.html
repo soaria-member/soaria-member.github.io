@@ -1049,6 +1049,20 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 #home .bmeta{margin-top:12px;font-size:14px}
 #home .bmeta b{font-size:20px;color:var(--navy)}
 #home .bjoin{margin-top:16px}
+.bsns{margin:14px 0 0}
+.snsbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:980px;border:1px solid var(--line);background:var(--surface);color:var(--link);font-weight:700;font-size:15px;cursor:pointer}
+.snsbtn svg{width:20px;height:20px;flex:none}
+.snshd{display:grid;gap:10px}
+.snshd h2{font-size:21px;margin:0}
+.snshd p{margin:0;font-size:13px;color:var(--muted)}
+.snscount{margin:0;font-size:13px;color:var(--muted)}
+#snsList{display:grid;gap:4px}
+.snsrow{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.snsname{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;color:var(--fg);cursor:pointer;font:inherit;min-width:0}
+.snsname>span{display:grid;gap:2px;min-width:0}
+.snsname small{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snslinks{display:flex;flex-wrap:wrap;gap:8px}
+.snslinks .lbtn{min-height:40px;padding:8px 14px;font-size:14px}
 .codebox{display:grid;gap:10px;padding:14px;border-radius:14px;background:var(--surface-2,#f3f6fa)}
 #codeIn{font-size:24px;letter-spacing:.3em;text-align:center}
 .blogin{flex-basis:100%;font-size:13px;color:#3f5568}
@@ -1175,6 +1189,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <h1 id="brandTitle">メンバー名簿</h1>
 <p class="bmeta">いま <b id="total"></b> 名が登録しています</p>
 <p class="bnote">つながりたい人がいたら、藤田萌理事長までご連絡ください。プロフィールに載っているSNSから、個別につながってもOKです。</p>
+<p class="bsns"><button type="button" class="snsbtn" id="snsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r="1" fill="currentColor" stroke="none"/></svg>みんなのSNS一覧 ›</button></p>
 <p class="bjoin" id="bjoin"><span>まだ載っていない方は</span><button type="button" class="joinbtn" id="joinBtn">メンバー登録する ›</button><span class="blogin">登録済みの方は<button type="button" class="linkbtn" data-login>こちらからログイン ›</button></span></p>
 </section>
 <div class="sechead mt"><h2>メンバー</h2>
@@ -1244,6 +1259,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <div class="toast" id="toast" role="status" hidden></div>
 <nav class="tabbar" aria-label="メニュー"><button type="button" id="tbHome" class="on" data-nav="home" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5H9v5H5.5A1.5 1.5 0 0 1 4 19z" stroke-linejoin="round"/></svg><span>ホーム</span></button><button type="button" id="tbMembers" data-nav="members" aria-label="メンバー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.9-3.2 3.2-4.9 6-4.9s5.1 1.7 6 4.9" stroke-linecap="round"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M17.5 14.9c1.7.6 2.9 2.1 3.5 4.6" stroke-linecap="round"/></svg><span>メンバー</span></button><button type="button" id="tbBoard" data-board data-nav="board" aria-label="地域別 交流掲示板"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg><span>交流掲示板</span></button><button type="button" id="tbArch" data-nav="archive" aria-label="アーカイブ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z" stroke-linejoin="round"/></svg><span>アーカイブ</span></button><button type="button" id="tbMe" data-nav="edit" aria-label="わたし"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.8 4.2-5.6 7.5-5.6s6.2 1.8 7.5 5.6" stroke-linecap="round"/></svg><span>わたし</span></button></nav>
 <dialog id="prof" class="prof" aria-label="メンバーのプロフィール"><div class="pwrap" id="profBody"></div></dialog>
+<dialog id="snsDlg" class="prof" aria-labelledby="snsTitle"><div class="pwrap"><button type="button" class="pclose" id="snsClose" aria-label="閉じる">×</button><div class="pscroll"><div class="snshd"><h2 id="snsTitle">みんなのSNS一覧</h2><p>名簿のプロフィールに載っているSNSです。名前を押すとプロフィールが開きます。</p><div class="tabs" role="group" aria-label="表示するSNS"><button type="button" class="tab" data-sns="ig" aria-pressed="true">Instagram</button><button type="button" class="tab" data-sns="all" aria-pressed="false">すべてのSNS</button></div></div><div id="snsList"></div></div></div></dialog>
 <dialog id="linkDlg" aria-labelledby="linkTitle">
 <form class="mbody" id="linkForm" novalidate>
 <h2 id="linkTitle">編集用のリンクを送ります</h2>
@@ -1746,6 +1762,21 @@ $("fType").addEventListener("change",setPH);
 const prof=$("prof");
 let cur=null;
 const openProf=id=>{cur=M.find(x=>x.id===id);if(cur)$("profBody").innerHTML=profile(cur);};
+const cityTrim=s=>{s=String(s||"").trim().replace(/^(東京都|北海道|京都府|大阪府|.{2,3}県)/,"");const ex=s.match(/^(四日市|廿日市|野々市)市/);if(ex)return ex[0];const m=s.match(/^(.+?市.+?区)/)||s.match(/^(.+?市)/)||s.match(/^(.+?区)/)||s.match(/^(.+?郡.+?[町村])/)||s.match(/^(.+?[町村])/);return m?m[1]:s;};
+document.addEventListener("change",e=>{const t=e.target;if(!t||t.id!=="e_city")return;const v=cityTrim(t.value);if(v!==t.value){t.value=v;t.dispatchEvent(new Event("input",{bubbles:true}));toast("市区町村までにしました");}});
+let snsMode="ig";
+const igh=u=>{const m=String(u||"").match(/instagram\.com\/([A-Za-z0-9._]+)/i);return m&&!/^(p|reel|reels|stories|explore)$/i.test(m[1])?"@"+m[1]:"";};
+function renderSns(){
+const rows=M.map(m=>({m,ls:m.links.filter(l=>/^https?:/i.test(l.url||"")&&(snsMode==="all"||/instagram\.com/i.test(l.url)))})).filter(x=>x.ls.length)
+.sort((a,b)=>String(a.m.kana||a.m.name).localeCompare(String(b.m.kana||b.m.name),"ja"));
+$("snsList").innerHTML=rows.length?`<p class="snscount">${rows.length}人</p>`+rows.map(({m,ls})=>`<div class="snsrow"><button type="button" class="snsname" data-sopen="${m.id}">${av(m)}<span><b>${esc(m.name)}</b>${(m.biz||m.catch)?`<small>${esc(m.biz||m.catch)}</small>`:""}</span></button><div class="snslinks">${ls.map(l=>{const k=linkKind(l.url);const lab=snsMode==="ig"?(igh(l.url)||l.label||k.label):(l.label||k.label);return `<a class="lbtn" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${LICON[k.icon]}<span>${esc(lab)}</span>${LOUT}</a>`;}).join("")}</div></div>`).join(""):`<div class="empty">${snsMode==="ig"?"まだInstagramを載せている人がいません":"まだSNSを載せている人がいません"}</div>`;
+}
+const snsDlg=$("snsDlg");
+$("snsBtn").addEventListener("click",()=>{renderSns();snsDlg.showModal();});
+$("snsClose").addEventListener("click",()=>snsDlg.close());
+snsDlg.addEventListener("click",e=>{if(e.target===snsDlg){snsDlg.close();return;}
+const t=e.target.closest("[data-sns]");if(t){snsMode=t.dataset.sns;snsDlg.querySelectorAll("[data-sns]").forEach(b=>b.setAttribute("aria-pressed",String(b===t)));renderSns();return;}
+const o=e.target.closest("[data-sopen]");if(o){snsDlg.close();openProf(Number(o.dataset.sopen));prof.showModal();}});
 $("grid").addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(!o)return;
 openProf(Number(o.dataset.open));prof.showModal();$("profBody").querySelector(".pscroll").scrollTop=0;});
 prof.addEventListener("click",e=>{if(e.target===prof||e.target.closest("[data-x]"))prof.close();});
@@ -1838,7 +1869,7 @@ ${fld("catch","ひとことキャッチ",{req:true,hint:"カードのいちば�
 <div class="frow"><div class="two">
 <div style="display:grid;gap:6px"><label for="e_pref">都道府県<span class="req">必須</span></label><select id="e_pref" data-f="pref">${ALLPREFS.map(p=>`<option ${d.pref===p?"selected":""}>${p}</option>`).join("")}</select></div>
 <div style="display:grid;gap:6px"><label for="e_city">市区町村</label><input id="e_city" type="text" data-f="city" value="${esc(d.city)}" placeholder="例：世田谷区"></div>
-</div><p class="hint">番地までは書かないでください。</p></div>
+</div><p class="hint">市区町村までにしてください（町名・番地は自動で消えます）。</p></div>
 ${fld("about","どんな人？",{req:true,rows:4,hint:"いまの毎日、これまでのこと、SOARiAに入ったきっかけなど。"})}
 </div>
 <h2 class="ghead">つながるための情報</h2>
