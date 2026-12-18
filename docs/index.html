@@ -2193,7 +2193,7 @@ const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x
 if(out.length<=260000)return res(out);if(q>.55)q-=.1;else max=Math.round(max*.8);}
 res(out.length<=260000?out:"");};im.src=r.result;};r.readAsDataURL(file);});}
 function bOpenPost(){const c=bCh(BCUR);if(!c||!BD.me)return;bType="free";bPhoto="";$("bPTitle").textContent=`#${c.name} に投稿`;
-$("bPNote").textContent=`リーダー（${c.leader||"運営"}）の許可をもらってから投稿してください。投稿の種類を選んでください。`;
+$("bPNote").textContent=`許可はいりません。投稿の種類を選んでください。`;
 $("bTsel").innerHTML=["free","meet","event"].map(k=>`<button type="button" data-bty="${k}"><b>${B_TYPES[k].label}</b><small>${B_TYPES[k].hint}</small></button>`).join("");
 $("bPErr").textContent="";bDrawFields();$("bPostDlg").showModal();}
 $("bTsel").addEventListener("click",e=>{const b=e.target.closest("[data-bty]");if(b){bType=b.dataset.bty;bDrawFields();}});
