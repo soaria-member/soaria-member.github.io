@@ -1092,6 +1092,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 .itile.hl b{font-size:17px;color:var(--fg)}
 .itile.hl::after{content:"›";margin-left:auto;font-size:22px;color:var(--navy)}
 .itile.hl:hover{box-shadow:0 0 0 1px #b9d6e4}
+@media (min-width:761px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -1137,7 +1138,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <a class="itile" id="schedBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke-linecap="round"/><circle cx="8.5" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/></svg><span><b>スケジュール</b><small>TimeTreeで見る・参加</small></span></a>
 <button class="itile" type="button" data-go="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.9-3.2 3.2-4.9 6-4.9s5.1 1.7 6 4.9" stroke-linecap="round"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M17.5 14.9c1.7.6 2.9 2.1 3.5 4.6" stroke-linecap="round"/></svg><span><b>メンバー名簿</b><small><span id="tMembers"></span></small></span></button>
 <button class="itile" type="button" data-board><svg data-x viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg><span><b>地域別 交流掲示板</b><small>交流会・イベントの告知</small></span></button>
-<button class="itile" type="button" data-go="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z" stroke-linejoin="round"/></svg><span><b>アーカイブ</b><small><span id="tArchive"></span></small></span></button>
+<button class="itile" type="button" data-go="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z" stroke-linejoin="round"/></svg><span><b>アーカイブ</b><small><span id="tArchive"></span></small></span></button> <button class="itile" type="button" id="howtoBtn" data-yt="XPkUGeXl-OI" data-ytt="SOARiAメンバーサイトの使い方"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8v6.4l5-3.2z" stroke-linejoin="round" fill="currentColor"/></svg><span><b>使い方動画</b><small>サイトの使い方を動画で</small></span></button>
 </div>
 <section class="nmbox" aria-labelledby="nmTitle">
 <div class="nmhd"><div><h2 id="nmTitle">新しく加わったメンバー</h2><p class="nmsub" id="nmSub"></p></div><button type="button" class="linkbtn" data-go="app">名簿を見る ›</button></div>
