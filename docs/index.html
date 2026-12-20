@@ -1442,7 +1442,7 @@ const sent=new Set();
 const photos={};
 const st={work:"all",q:"",cats:new Set(),prefs:new Set(),flags:new Set(),sort:"pref",me:0};
 let loaded=false;
-function norm(m){
+function norm(m){ m.status=m.cat?(m.status==="pause"?"pause":"open"):"";
 m.hob=m.hob||[];m.skills=m.skills||[];m.items=m.items||[];m.links=m.links||[];m.hide=m.hide||[];
 m.monitor=m.items.some(i=>i.t==="モニター募集");
 if(photos[m.id])m.photo=photos[m.id];
@@ -1474,7 +1474,7 @@ finally{btn.disabled=false;}
 });
  
 const catList=()=>[...CATS,...[...new Set(M.map(m=>m.cat).filter(c=>c&&!CATS.includes(c)))]];
-const OPTS={cats:[],prefs:[],flags:[["open","お仕事受付中"],["talk","おしゃべり歓迎"],["f2f","対面OK"],["monitor","モニター募集中"]]};
+const OPTS={cats:[],prefs:[],flags:[["open","お仕事受付中"],["f2f","対面OK"],["monitor","モニター募集中"]]};
 const BOX={cats:"chips",prefs:"prefs",flags:"flags"};
 const ALLPREFS=["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県","茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県","新潟県","富山県","石川県","福井県","山梨県","長野県","岐阜県","静岡県","愛知県","三重県","滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県","鳥取県","島根県","岡山県","広島県","山口県","徳島県","香川県","愛媛県","高知県","福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県","海外"];
 function refreshOpts(){
@@ -1502,9 +1502,9 @@ const av=(m,lg)=>`<div class="avw"><div class="av${lg?" lg":""}${m.photo?" photo
 const badges=m=>`<div class="badges">${m.cat?`<span class="cat">${esc(m.cat)}</span>`:`<span class="cat none">これから・模索中</span>`}${m.f2f?`<span class="f2f">対面OK</span>`:""}${m.monitor?`<span class="mon">モニター募集中</span>`:""}</div>`;
 function card(m){
 const mine=m.id===st.me;
-const STC={open:["cs-open","受付中"],talk:["cs-talk","おしゃべり歓迎"],pause:["cs-pause","受付停止中"]}[m.status]||["cs-talk","おしゃべり歓迎"];
+const STC={open:["cs-open","受付中"],talk:["cs-talk","おしゃべり歓迎"],pause:["cs-pause","受付停止中"]}[m.status]||null;
 return `<button type="button" class="card${mine?" mine":""}" data-open="${m.id}">
-<div class="chiprow"><span class="chip2"><span class="ci"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5V3.5a1 1 0 0 1 1-1h5l5 5-6 6z" stroke-linejoin="round"/><circle cx="5.5" cy="5.5" r="1" fill="currentColor"/></svg></span>${esc(m.cat||"これから・模索中")}</span><span class="cstate ${STC[0]}">${STC[1]}</span></div>
+<div class="chiprow"><span class="chip2"><span class="ci"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5V3.5a1 1 0 0 1 1-1h5l5 5-6 6z" stroke-linejoin="round"/><circle cx="5.5" cy="5.5" r="1" fill="currentColor"/></svg></span>${esc(m.cat||"これから・模索中")}</span>${STC?`<span class="cstate ${STC[0]}">${STC[1]}</span>`:""}</div>
 <div class="cwho">${av(m)}<div><b>${esc(m.name)}${mine?"（わたし）":""}</b>${m.biz?`<small>${esc(m.biz)}</small>`:""}</div></div>
 <p class="ctitle">${esc(m.catch)}</p>
 <div class="cmeta"><span style="--dot:var(--sky)">${esc(m.pref)}${(mine||shown(m,"area"))&&m.city?" "+esc(m.city):""}</span>${m.items.length?`<span style="--dot:var(--teal)">商品・サービス ${m.items.length}</span>`:""}${m.f2f?`<span style="--dot:var(--leaf)">対面OK</span>`:""}${m.monitor?`<span style="--dot:#e98a3c">モニター募集中</span>`:""}</div>
@@ -1844,7 +1844,7 @@ draft={name:me.name,kana:me.kana,catch:me.catch,pref:me.pref,city:me.city||"",ab
 fam:me.fam||"",hob:[...me.hob],hobOther:"",talk:me.talk||"",want:me.want||"",connect:me.connect||"",f2f:!!me.f2f,
 showArea:!me.hide.includes("area"),showFam:!me.hide.includes("fam"),showHob:!me.hide.includes("hob"),
 work:!!(me.cat||me.skills.length||me.items.length),biz:me.biz||"",cat:me.cat||"",skillsText:me.skills.join("、"),
-status:me.status==="pause"?"pause":me.status==="talk"?"talk":"open",links:me.links.map(l=>({...l})),
+status:me.status==="pause"?"pause":"open",links:me.links.map(l=>({...l})),
 items:me.items.map(i=>({t:i.t,n:i.n,p:i.p,d:i.d||""})),photo:me.photo||"",email:me.email||"",agree1:editId!=null,agree2:editId!=null};
 const isNew=editId==null;$("editTitle").textContent=isNew?"メンバー登録":"プロフィールを編集";
 $("editLead").textContent=isNew?"登録すると、名簿に載ります。あとから何度でも自分で直せます。":"名簿に表示される内容を、いつでも自分で直せます。";
@@ -1864,7 +1864,7 @@ return `<div class="frow"><label for="e_${f}">${label}${req?'<span class="req">�
 function sw(f,title,sub=""){return `<label class="swrow"><span><span class="t">${title}</span>${sub?`<span class="s">${sub}</span>`:""}</span><input type="checkbox" class="switch" data-f="${f}" ${draft[f]?"checked":""}></label>`;}
 function drawEdit(){
 const d=draft,me=editId==null?{...BLANK,id:M.length+1}:meFull;
-const pv={...me,name:d.name||me.name,photo:d.photo,status:d.work?d.status:"talk"};
+const pv={...me,name:d.name||me.name,photo:d.photo,status:d.work?d.status:""};
 const hobOpts=[...new Set([...HOBBY_OPTS,...d.hob])];
 const catOpts=`<option value="">選んでください</option>`+catList().map(c=>`<option ${d.cat===c?"selected":""}>${esc(c)}</option>`).join("")+(d.cat&&d.cat!=="__other"&&!catList().includes(d.cat)?`<option selected>${esc(d.cat)}</option>`:"")+`<option value="__other" ${d.cat==="__other"?"selected":""}>その他（自由記入）</option>`;
 let h=`
@@ -1912,7 +1912,7 @@ if(d.work){
 h+=`
 <div class="group" style="margin-top:12px">
 <div class="frow"><span class="lab">いまの受付状態</span>
-<div class="seg" role="group" aria-label="受付状態">${[["open","お仕事受付中"],["talk","おしゃべり歓迎"],["pause","受付停止中"]].map(([v,l])=>`<button type="button" data-status="${v}" aria-pressed="${d.status===v}">${l}</button>`).join("")}</div>
+<div class="seg" role="group" aria-label="受付状態">${[["open","お仕事受付中"],["pause","受付停止中"]].map(([v,l])=>`<button type="button" data-status="${v}" aria-pressed="${d.status===v}">${l}</button>`).join("")}</div>
 <p class="hint">写真の下にラベルで表示されます。</p></div>
 ${fld("biz","屋号・お店の名前",{ph:"なければ空欄で大丈夫です"})}
 <div class="frow"><label for="e_cat">いちばん近い業種<span class="req">必須</span></label><select id="e_cat" data-f="cat"${editErrs.cat?' aria-invalid="true"':""}>${catOpts}</select>${editErrs.cat?`<p class="ferr">${esc(editErrs.cat)}</p>`:""}
