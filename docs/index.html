@@ -1093,6 +1093,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 .itile.hl::after{content:"›";margin-left:auto;font-size:22px;color:var(--navy)}
 .itile.hl:hover{box-shadow:0 0 0 1px #b9d6e4}
 @media (min-width:761px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.edit .switch,.edit .switch:focus,.edit .switch:active{background:var(--fill);border:0;outline:none}.edit .switch:checked,.edit .switch:checked:focus,.edit .switch:checked:active{background:var(--navy)}.edit .switch:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -1898,13 +1899,13 @@ ${fld("fam","家族",{ph:"例：夫・娘（3歳）"})}
 <input type="text" data-f="hobOther" value="${esc(d.hobOther)}" placeholder="ほかにあれば「、」で区切って入力" aria-label="ほかの趣味"></div>
 ${sw("f2f","対面で会うのもOK","オフでお茶したり、対面でお仕事を受けられる人。「対面OK」と表示されます。")}
 </div>
-<h2 class="ghead">名簿に載せる項目</h2>
+${editId!=null?`<h2 class="ghead">名簿に載せる項目</h2>
 <div class="group">
 ${sw("showArea","市区町村を載せる")}
 ${sw("showFam","家族を載せる")}
 ${sw("showHob","趣味を載せる")}
 </div>
-<p class="gnote">オフにした項目は、ほかのメンバーには表示されず、共通点にも使われません。</p>
+<p class="gnote">オフにした項目は、ほかのメンバーには表示されず、共通点にも使われません。</p>`:`<p class="gnote">書かなかった項目は、名簿には載りません。</p>`}
 <h2 class="ghead">お仕事・商品</h2>
 <div class="group">${sw("work","お仕事・商品・講座を紹介する","オフにすると「これから・模索中」として載ります。")}</div>`;
 if(d.work){
