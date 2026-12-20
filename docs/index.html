@@ -1130,7 +1130,7 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 </section>
 <section class="admbox" id="admBox" hidden aria-labelledby="admBoxT">
 <div class="abhd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b id="admBoxT">運営メニュー</b><small>運営の人にだけ表示されています</small></div></div>
-<div class="abacts"><a class="btn" id="opsLink" target="_blank" rel="noopener" hidden>運営ノート（Notion）を開く</a><button type="button" class="btn sub" id="admNews">＋ お知らせ</button><button type="button" class="btn sub" id="admArch">＋ アーカイブ</button><a class="btn sub" id="intakeLink" target="_blank" rel="noopener" hidden>アーカイブ受付シート</a><button type="button" class="btn sub" id="admRec" hidden>受け取り記録</button><button type="button" class="btn sub" id="admOb" hidden>はじめての方への進み具合</button></div>
+<div class="abacts"><a class="btn" id="opsLink" target="_blank" rel="noopener" hidden>運営ノート（Notion）を開く</a><button type="button" class="btn sub" id="admNews">＋ お知らせ</button><button type="button" class="btn sub" id="admArch">＋ アーカイブ</button><button type="button" class="btn sub" id="admSched">スケジュールのリンクを変更</button><a class="btn sub" id="intakeLink" target="_blank" rel="noopener" hidden>アーカイブ受付シート</a><button type="button" class="btn sub" id="admRec" hidden>受け取り記録</button><button type="button" class="btn sub" id="admOb" hidden>はじめての方への進み具合</button></div>
 </section>
 <div class="a2hs" id="a2hsBar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 8v6M9 11h6" stroke-linecap="round"/></svg><p><b>ホーム画面に追加しよう</b><span>次からアプリのようにすぐ開けます</span></p><button type="button" class="btn sub" id="a2hsOpen">やり方</button><button type="button" class="a2x" id="a2hsX" aria-label="この案内を閉じる">×</button></div>
 <div class="tiles">
@@ -1280,6 +1280,15 @@ a.linkbtn,button.linkbtn,.linkbtn{font-size:14px}
 <form class="codebox" id="codeForm" novalidate><label class="field">メールに書いてある6ケタの番号<input id="codeIn" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label><p class="ferr" id="codeErr" role="alert"></p><button type="submit" class="btn" id="codeBtn">この画面でログインする</button></form>
 <div class="mact"><button type="button" class="btn sub" id="linkClose">閉じる</button></div>
 </div>
+</dialog>
+<dialog id="schedDlg" aria-labelledby="schedTitle">
+<form class="mbody" id="schedForm" novalidate>
+<h2 id="schedTitle">スケジュールのリンクを変更</h2>
+<p>TimeTreeのアプリで、SOARiAカレンダーの招待リンクをコピーして貼ってください。保存すると、ホームの「スケジュール」ボタンがすぐ新しいリンクになります。</p>
+<label class="field">TimeTreeの招待リンク<input id="schedUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://timetr.ee/s/…" required></label>
+<p class="ferr" id="schedErr" role="alert"></p>
+<div class="mact"><button type="button" class="btn sub" id="schedCancel">やめる</button><button type="submit" class="btn" id="schedSave">保存する</button></div>
+</form>
 </dialog>
 <dialog id="guideDlg" class="guide" aria-label="SOARiA スタートガイド">
 <div class="ghd"><b>SOARiA スタートガイド</b><button type="button" class="pclose" id="guideClose" aria-label="閉じる">×</button></div>
@@ -1624,7 +1633,7 @@ const g=/^https?:[/][/]/.test(INFO.guide),sc=/^https?:[/][/]/.test(INFO.schedule
 $("schedBtn").hidden=!sc;
 if(sc)$("schedBtn").href=INFO.schedule;
 }
-$("guideBtn").addEventListener("click",()=>go("start"));
+$("guideBtn").addEventListener("click",()=>go("start")); $("admSched").addEventListener("click",()=>{$("schedUrl").value=INFO.schedule||"";$("schedErr").textContent="";$("schedDlg").showModal();}); $("schedCancel").addEventListener("click",()=>$("schedDlg").close()); $("schedForm").addEventListener("submit",async e=>{ e.preventDefault(); const b=$("schedSave");b.disabled=true;b.textContent="保存しています…";$("schedErr").textContent=""; try{ const r=await api("adminSetSchedule",device(),$("schedUrl").value.trim()); if(!r||!r.ok){$("schedErr").textContent=(r&&r.message)||"保存できませんでした。";return;} INFO.schedule=r.url;drawInfo(INFO);try{ls.set(ccKey(),JSON.stringify(CONTENT));}catch(_){} $("schedDlg").close();toast("スケジュールのリンクを変更しました"); }catch(err){ if(isSessionErr(err)){failed(err);return;} $("schedErr").textContent="保存できませんでした。時間をおいてもう一度お試しください。"; }finally{b.disabled=false;b.textContent="保存する";} }); 
 function openGuide(){
 const em=canvaEmbed(INFO.guide);
 if(!em){window.open(INFO.guide,"_blank","noopener");return;}
