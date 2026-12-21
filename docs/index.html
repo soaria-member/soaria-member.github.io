@@ -1265,7 +1265,7 @@ h1,h2{color:#2f3b4b}
 <button class="itile" type="button" id="guideBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z" stroke-linejoin="round"/></svg><span><b>はじめての方へ</b><small id="obTileSub">最初の流れ・メンバー特典</small></span></button>
 <a class="itile" id="schedBtn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4" stroke-linecap="round"/><circle cx="8.5" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/></svg><span><b>スケジュール</b><small>TimeTreeで見る・参加</small></span></a>
 <button class="itile" type="button" data-go="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19.5c.9-3.2 3.2-4.9 6-4.9s5.1 1.7 6 4.9" stroke-linecap="round"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6M17.5 14.9c1.7.6 2.9 2.1 3.5 4.6" stroke-linecap="round"/></svg><span><b>メンバー名簿</b><small><span id="tMembers"></span></small></span></button>
-<button class="itile" type="button" data-board><svg data-x viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg><span><b>掲示板</b><small>地域別・ルームで交流</small></span></button>
+<button class="itile" type="button" data-board><svg data-x viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke-linecap="round"/></svg><span><b>掲示板</b><small>地域別・部屋で交流</small></span></button>
 <button class="itile" type="button" data-go="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z" stroke-linejoin="round"/></svg><span><b>アーカイブ</b><small><span id="tArchive"></span></small></span></button> <button class="itile" type="button" id="howtoBtn" data-yt="XPkUGeXl-OI" data-ytt="SOARiAメンバーサイトの使い方"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.8v6.4l5-3.2z" stroke-linejoin="round" fill="currentColor"/></svg><span><b>使い方動画</b><small>サイトの使い方を動画で</small></span></button>
 </div>
 <section class="nmbox" aria-labelledby="nmTitle">
@@ -1306,7 +1306,7 @@ h1,h2{color:#2f3b4b}
 <main class="wrap view" id="board" hidden>
 <div class="bapp">
 <aside class="bside" aria-label="チャンネル">
-<div class="bshead"><h2>掲示板</h2><p>地域別のチャンネルと、いろいろなルームがあります</p><p id="bJnote" hidden><i class="bjd" aria-hidden="true"></i>印のついた所の新着が届きます（各ページでオン・オフできます）</p></div>
+<div class="bshead"><h2>掲示板</h2><p>地域別のチャンネルと、いろいろな部屋があります</p><p id="bJnote" hidden><i class="bjd" aria-hidden="true"></i>印のついた所の新着が届きます（各ページでオン・オフできます）</p></div>
 <nav class="bchl" id="bSide"></nav>
 </aside>
 <section class="bmain" aria-label="チャンネルの投稿">
@@ -1420,15 +1420,15 @@ h1,h2{color:#2f3b4b}
 </dialog>
 <dialog id="bGenDlg" aria-labelledby="bGTitle">
 <form class="mbody" id="bGenForm" novalidate>
-<h2 id="bGTitle">ルームを作る</h2>
+<h2 id="bGTitle">部屋を作る</h2>
 <p id="bGNote">テーマを決めて、だれでも投稿できる場所を作れます。</p>
-<label class="field">ルームの名前<input id="bGName" maxlength="20" placeholder="例：子育て中の方集まれ！" autocomplete="off"></label>
+<label class="field">部屋の名前<input id="bGName" maxlength="20" placeholder="例：子育て中の方集まれ！" autocomplete="off"></label>
 <div class="field">アイコン（選ばないときは名前の1文字目）<div class="gicons" id="bGIcons"></div></div>
 <label class="field">どんなことを投稿する場所？（説明）<textarea id="bGDesc" rows="4" maxlength="300" placeholder="例：子育ての悩みや、おすすめの過ごし方など、気軽に話しましょう。"></textarea></label>
 <label class="field" hidden>投稿タイトルの例（任意）<input id="bGEx" maxlength="40" placeholder="例：【無料】育児カウンセリングのモニター募集します！" autocomplete="off"><small class="gnote" style="display:block;margin-top:4px">投稿する人が、タイトル欄で見本として見る文です。書かないときは、グレーの例文がそのまま使われます。</small></label>
 <p class="ferr" id="bGErr" role="alert"></p>
 <div class="mact"><button type="button" class="btn sub" id="bGCancel">やめる</button><button type="submit" class="btn" id="bGOk">作る</button></div>
-<p style="text-align:center;margin:10px 0 0"><button type="button" class="linkbtn" id="bGDel" hidden>このルームを削除</button></p>
+<p style="text-align:center;margin:10px 0 0"><button type="button" class="linkbtn" id="bGDel" hidden>この部屋を削除</button></p>
 </form>
 </dialog>
 
@@ -1442,8 +1442,8 @@ h1,h2{color:#2f3b4b}
 </dialog>
 <dialog id="bReqDlg" aria-labelledby="bRqTitle">
 <div class="mbody">
-<h2 id="bRqTitle">こんなルームが欲しい</h2>
-<div id="bRqForm"><p class="gnote">あったらうれしいルームを、ひとことで教えてください。名前は残らず、匿名で運営に届きます。</p>
+<h2 id="bRqTitle">こんな部屋が欲しい</h2>
+<div id="bRqForm"><p class="gnote">あったらうれしい部屋を、ひとことで教えてください。名前は残らず、匿名で運営に届きます。</p>
 <label class="field">ひとこと<textarea id="bRqBody" maxlength="200" rows="3" placeholder="例：SNS集客の相談をし合いたい／確定申告・経理の情報を交換したい"></textarea></label></div>
 <div id="bRqList" hidden><p class="gnote">メンバーから届いたリクエストです（匿名）。</p><ul class="rqlist" id="bRqUl"></ul></div>
 <p class="ferr" id="bRqErr" role="alert"></p>
@@ -2262,7 +2262,7 @@ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 };
 const B_RSVP=["参加","不参加","未定"],B_EMO=["👍","❤️","😊","🙏","🎉"];
 const B_TYPES={free:{label:"自由に投稿",icon:"chat",hint:"雑談・自己紹介・商品の宣伝・モニター募集など、なんでもOK"},meet:{label:"交流会のお知らせ",icon:"users",hint:"地域の交流会の日時・場所やZoomリンク"},event:{label:"地域のイベント",icon:"cal",hint:"その地域で行う個人のイベントなどの告知"}};
-const B_RULES=`<ul class="brules"><li>この<b>「掲示板」</b>は、メンバー同士の交流の場です。<b>許可はいりません。だれでも自由にトピックを立てて投稿できます。</b></li><li><b>話題は自由です。</b>自己紹介や日常の話題、交流会やイベントの告知、<b>自分の商品・サービスの宣伝や、モニター募集</b>などもOKです。</li><li>投稿は、<b>地域別（都道府県のチャンネル）</b>か、<b>ルーム</b>からどうぞ。ルームは<b>運営が作ります</b>。欲しいルームがあれば「こんなルームが欲しい」から教えてください。</li><li>ほかの方の投稿には、スタンプやコメントで気軽に反応してくださいね。</li><li>ほかの方が不快になる投稿や、しつこい勧誘はご遠慮ください。運営の判断で削除することがあります。</li><li>都道府県のチャンネルは運営が作ります。ほしい地域があれば運営に伝えてください。</li></ul><p class="brnote">個別につながりたいときは、<b>藤田萌理事長</b>に連絡して、LINEなどでつながってください。メンバー名簿のSNSからつながることもできます。</p>`;
+const B_RULES=`<ul class="brules"><li>この<b>「掲示板」</b>は、メンバー同士の交流の場です。<b>許可はいりません。だれでも自由にトピックを立てて投稿できます。</b></li><li><b>話題は自由です。</b>自己紹介や日常の話題、交流会やイベントの告知、<b>自分の商品・サービスの宣伝や、モニター募集</b>などもOKです。</li><li>投稿は、<b>地域別（都道府県のチャンネル）</b>か、<b>部屋</b>からどうぞ。部屋は<b>運営が作ります</b>。欲しい部屋があれば「こんな部屋が欲しい」から教えてください。</li><li>ほかの方の投稿には、スタンプやチャットで気軽に反応してくださいね。</li><li>ほかの方が不快になる投稿や、しつこい勧誘はご遠慮ください。運営の判断で削除することがあります。</li><li>都道府県のチャンネルは運営が作ります。ほしい地域があれば運営に伝えてください。</li></ul><p class="brnote">個別につながりたいときは、<b>藤田萌理事長</b>に連絡して、LINEなどでつながってください。メンバー名簿のSNSからつながることもできます。</p>`;
 let BD=null,BCUR="rules",bLoading=false,bOpenT=new Set(),bCatClosed=new Set(),bType="free",bPhoto="",bAddCat=null;
 const BIMG={};
 const bWhen=t=>{const d=new Date(t);return isNaN(d)?"":`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`;};
@@ -2302,7 +2302,7 @@ const bSt=k=>{const w=B_WST[k];return w?`<span class="wst" style="background:${w
 function bCrx(c){const rx=c.rx||{},mine=c.mine||[],has=B_CST.filter(k=>rx[k]);
 const chip=k=>`<button type="button" class="ccx${mine.includes(k)?" mine":""}" data-bcrx="${esc(k)}" data-bc="${esc(c.id)}" aria-pressed="${mine.includes(k)}"${BD.me?"":" disabled"}>${bSt(k)}${rx[k]?` <b>${rx[k]}</b>`:""}</button>`;
 const pick=c.showAll&&BD.me?`<div class="ccpick">${B_CST.map(chip).join("")}</div>`:"";
-return has.length||BD.me?`<div class="ccrow">${has.map(chip).join("")}${BD.me?`<button type="button" class="ccadd" data-bcmore="${esc(c.id)}" aria-label="このコメントにスタンプ" aria-expanded="${!!c.showAll}">${c.showAll?"とじる":"☺＋"}</button>`:""}</div>${pick}`:"";}
+return has.length||BD.me?`<div class="ccrow">${has.map(chip).join("")}${BD.me?`<button type="button" class="ccadd" data-bcmore="${esc(c.id)}" aria-label="このメッセージにスタンプ" aria-expanded="${!!c.showAll}">${c.showAll?"とじる":"☺＋"}</button>`:""}</div>${pick}`:"";}
 const bFindC=id=>{for(const p of BD.posts)for(const c of p.c)if(c.id===id)return c;return null;};
 const B_EXS=[[/モニター|講座|体験|レッスン/,"【無料】育児カウンセリングのモニター募集します！"],[/宣伝|商品|サービス|販売|ショップ|お店/,"手作りアクセサリーの新作ができました！"],[/イベント|告知|交流会|オフ会|セミナー/,"1/25（土）オンライン交流会をひらきます"],[/子育て|ママ|育児|子ども|こども|赤ちゃん/,"寝かしつけ、みなさんどうしてますか？"],[/仕事|求人|依頼|外注|お手伝い/,"バナー制作をお願いできる方を探しています"],[/写真|カメラ|撮影/,"家族写真の撮影会をします（2月・東京）"],[/料理|ごはん|レシピ|食/,"10分でできる作り置きレシピ、教えてください"],[/美容|コスメ|メイク|ネイル|ヘア/,"最近買ってよかったコスメを教えて！"],[/本|読書|勉強|学び|資格/,"今月読んでよかった本を紹介します"],[/健康|運動|ヨガ|ダイエット|ストレッチ/,"朝5分のストレッチ、一緒にやりませんか？"],[/SNS|インスタ|発信|ブログ|集客/,"インスタのフォロワーが100人増えた方法"],[/相談|悩み|質問|教えて/,"開業届って、みなさんいつ出しましたか？"],[/雑談|つぶやき|自由|日常|おしゃべり/,"今日ちょっとうれしかったこと"],[/ハンドメイド|手作り|手芸/,"冬のニット小物を作りました"],[/旅行|おでかけ|旅/,"子連れで行きやすかった温泉宿"],[/ペット|犬|猫/,"うちの子の写真を見てください！"]];
 function bEx(c){if(!bIsG(c))return `1月の交流会、${c.name}でひらきます`;const e=B_EXS.find(([r])=>r.test(c.name));return e?e[1]:`${c.name}について、はじめて投稿します`;}
@@ -2329,24 +2329,24 @@ const facts=p.date||p.place?`<div class="bfacts">${p.date?`<div>${BI.clock}<span
 const links=p.zoom||p.link?`<div class="blinks">${p.zoom?`<a class="blbtn zoom" href="${esc(safeUrl(p.zoom))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:""}${p.link?(/zoom\.us/i.test(p.link)?`<a class="blbtn zoom" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:`<a class="blbtn" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.link}詳しく・申し込み</a>`):""}</div>`:"";
 const head=`<div class="cdpost"><div class="cdh">${cdAv(p.memberId,p.name)}<div><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time></div>${mineP||ADMIN?`<button type="button" class="bdel bline" data-bline="${esc(p.id)}"><span>LINE用の文</span></button><button type="button" class="bdel" data-bedit="${esc(p.id)}"><span>編集</span></button><button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div><h4>${esc(p.title||"")}</h4>${facts}${p.body?`<p class="btxt">${bMention(esc(p.body))}</p>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${links}
 <div class="brxrow">${BD.me?bRxHtml(p):B_ALL.filter(x=>p.rx[x]).map(x=>`<span class="brx zero">${bSt(x)} <b>${p.rx[x]}</b></span>`).join("")}</div></div>`;
-const bub=c=>{const mine=me!=null&&me===c.memberId,del=mine||ADMIN?`<button type="button" class="cddel" data-bcdel="${esc(c.id)}" aria-label="コメントを削除">削除</button>`:"",crx=bCrx(c),rb=BD.me&&!c.replyTo?`<button type="button" class="cdrbtn" data-breply="${esc(c.id)}">返信</button>`:"";
+const bub=c=>{const mine=me!=null&&me===c.memberId,del=mine||ADMIN?`<button type="button" class="cddel" data-bcdel="${esc(c.id)}" aria-label="メッセージを削除">削除</button>`:"",crx=bCrx(c),rb=BD.me&&!c.replyTo?`<button type="button" class="cdrbtn" data-breply="${esc(c.id)}">返信</button>`:"";
 return `<div class="cdm${mine?" mine":""}">${cdAv(c.memberId,c.name)}<div><span class="cdn">${esc(c.name)}</span><div class="cdbw"><p class="cdb">${bMention(esc(c.body))}</p><small>${bWhen(c.created)}${del}</small></div>${crx}${rb?`<div class="cdact">${rb}</div>`:""}</div></div>`;};
 const ids=new Set(p.c.map(c=>c.id)),tops=p.c.filter(c=>!c.replyTo||!ids.has(c.replyTo));
 const chat=tops.map(c=>{const rs=p.c.filter(r=>r.replyTo===c.id&&r!==c);return `<div class="cdth">${bub(c)}${rs.length?`<div class="cdrep">${rs.map(bub).join("")}</div>`:""}</div>`;}).join("");
 const rt=BREPLY&&p.c.find(c=>c.id===BREPLY);
-return head+`<div class="cdchat"><p class="cdsep">コメント ${p.c.length}件</p>${chat||`<p class="cdnone">まだコメントはありません。気軽に話しかけてみましょう。</p>`}</div>`+
-(BD.me?`<div class="cdbar">${rt?`<div class="cdrbar"><span>↩ <b>${esc(rt.name)}</b> さんへ返信<i>${esc(rt.body)}</i></span><button type="button" data-brcancel aria-label="返信をやめる">×</button></div>`:""}<div class="btf"><button type="button" class="mnbtn" data-mnadd aria-label="名前を入れて知らせる（メンション）">@</button><textarea id="bti-${esc(p.id)}" rows="1" maxlength="300" placeholder="${rt?"返信を入力":"メッセージを入力"}" aria-label="コメント"></textarea><button type="button" data-bsend="${esc(p.id)}">送る</button></div></div>`:`<p class="cdbar cdno">名簿に登録すると、スタンプやコメントができます。</p>`);}
+return head+`<div class="cdchat"><p class="cdsep">チャット ${p.c.length}件</p>${chat||`<p class="cdnone">まだチャットはありません。気軽に話しかけてみましょう。</p>`}</div>`+
+(BD.me?`<div class="cdbar">${rt?`<div class="cdrbar"><span>↩ <b>${esc(rt.name)}</b> さんへ返信<i>${esc(rt.body)}</i></span><button type="button" data-brcancel aria-label="返信をやめる">×</button></div>`:""}<div class="btf"><button type="button" class="mnbtn" data-mnadd aria-label="名前を入れて知らせる（メンション）">@</button><textarea id="bti-${esc(p.id)}" rows="1" maxlength="2000" placeholder="${rt?"返信を入力":"メッセージを入力"}" aria-label="チャット"></textarea><button type="button" data-bsend="${esc(p.id)}">送る</button></div></div>`:`<p class="cdbar cdno">名簿に登録すると、スタンプやチャットができます。</p>`);}
 function bApplySrch(){const q=BQ.trim().toLowerCase(),rows=document.querySelectorAll(".b1list .b1");let n=0;rows.forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.hidden=!ok;if(ok)n++;});const no=$("bSrchNo");if(no)no.hidden=n>0;}
 function bGenreHtml(c,j){
-const rg=!bIsG(c),can=!!BD.me&&(ADMIN||(!rg&&BD.me.id===c.by)),canEd=!rg&&can,W=rg?"チャンネル":"ルーム";
+const rg=!bIsG(c),can=!!BD.me&&(ADMIN||(!rg&&BD.me.id===c.by)),canEd=!rg&&can,W=rg?"チャンネル":"部屋";
 if(BPOST){const p=BD.posts.find(x=>x.id===BPOST&&x.channel===c.id);if(p){bOpenT.add(p.id);return `<div class="bdback"><button type="button" class="linkbtn" id="bPBack">‹ ${esc(c.name)}の一覧にもどる</button>${can?`<button type="button" class="linkbtn" data-bpin="${esc(p.id)}">${p.pinned?"固定をはずす":"いちばん上に固定する"}</button>`:""}</div>${bDetail(p)}`;}BPOST=null;}
 const [bg,fg]=rg?["#E1F5EE","#085041"]:gCol(c.id),L=BD.posts.filter(p=>p.channel===c.id);
 const sorted=L.filter(p=>p.pinned).reverse().concat(L.filter(p=>!p.pinned).reverse());
-return `<div class="bgban" style="background:${bg};--gfg:${fg}"><div class="bgbt"><span class="bgi${c.icon?" emo":""}${rg?" reg":""}" style="background:#fff;color:${fg}">${rg?BI.pin:gIc(c)}</span><h3>${esc(c.name)}</h3></div><p class="bgdesc">${rg?`${esc(c.name)}の交流会のお知らせや、メンバーのイベント告知などをどうぞ。`:c.desc?esc(c.desc):"このルームの説明はまだありません。"}</p><p class="bgmeta">投稿 ${L.length}件 ・ ${rg?`地域別｜${esc(c.cat)}`:`作った人 ${esc(c.byName||"メンバー")}`}${canEd?` ・ <button type="button" class="linkbtn" id="bGEdit">説明を編集</button>`:""}${BD.me?` ・ <button type="button" class="linkbtn" data-bjoin="${j?0:1}">${j?"🔔 通知をオフにする":"🔕 新着の通知を受け取る"}</button>`:""}</p></div>`+
-(BD.me?`<button type="button" class="bnewpost" id="bCompBtn2">${BI.plus}この${W}に投稿する</button>`:`<p class="bnologin" style="margin:10px 16px 0">名簿に登録すると、投稿できます。</p>`)+
-(sorted.length?`${sorted.length>=3?`<label class="bsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="bSrch" placeholder="この${W}の投稿をさがす" value="${esc(BQ)}" autocomplete="off"></label><p class="bempty" id="bSrchNo" hidden>見つかりませんでした。</p>`:""}<p class="bghint">投稿を押すと、くわしく読んだり、スタンプやコメントができます。</p><div class="b1list">${sorted.map(bRow1).join("")}</div>`:`<p class="bempty">まだ投稿はありません。最初の投稿をしてみましょう。</p>`);}
+return `<div class="bgban" style="background:${bg};--gfg:${fg}"><div class="bgbt"><span class="bgi${c.icon?" emo":""}${rg?" reg":""}" style="background:#fff;color:${fg}">${rg?BI.pin:gIc(c)}</span><h3>${esc(c.name)}</h3></div><p class="bgdesc">${rg?`${esc(c.name)}の交流会のお知らせや、メンバーのイベント告知などをどうぞ。`:c.desc?esc(c.desc):"この部屋の説明はまだありません。"}</p><p class="bgmeta">投稿 ${L.length}件 ・ ${rg?`地域別｜${esc(c.cat)}`:`作った人 ${esc(c.byName||"メンバー")}`}${canEd?` ・ <button type="button" class="linkbtn" id="bGEdit">説明を編集</button>`:""}${BD.me?` ・ <button type="button" class="linkbtn" data-bjoin="${j?0:1}">${j?"🔔 通知をオフにする":"🔕 新着の通知を受け取る"}</button>`:""}</p></div>`+
+(BD.me?`<button type="button" class="bnewpost" id="bCompBtn2">${BI.plus}新規スレッドを立てる</button>`:`<p class="bnologin" style="margin:10px 16px 0">名簿に登録すると、投稿できます。</p>`)+
+(sorted.length?`${sorted.length>=3?`<label class="bsrch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="bSrch" placeholder="この${W}の投稿をさがす" value="${esc(BQ)}" autocomplete="off"></label><p class="bempty" id="bSrchNo" hidden>見つかりませんでした。</p>`:""}<p class="bghint">投稿を押すと、くわしく読んだり、スタンプやチャットができます。</p><div class="b1list">${sorted.map(bRow1).join("")}</div>`:`<p class="bempty">まだ投稿はありません。最初の投稿をしてみましょう。</p>`);}
 function bDrawIcons(){$("bGIcons").innerHTML=`<button type="button" class="gnone" data-gic="" aria-pressed="${!bGIcon}">なし</button>`+GICONS.map(k=>`<button type="button" data-gic="${k}" aria-pressed="${bGIcon===k}" aria-label="アイコン">${gSvg(k)}</button>`).join("");}
-function bOpenGenre(){const e=bGEdit;$("bGTitle").textContent=e?"ルームを編集":"ルームを作る";$("bGNote").textContent=e?"名前と説明を直せます。":"テーマを決めて、だれでも投稿できる場所を作れます。";$("bGName").value=e?e.name:"";bGIcon=e?(e.icon||""):"";bDrawIcons();$("bGDesc").value=e?(e.desc||""):"";$("bGEx").value=e?(e.ex||""):"";bExPh();$("bGErr").textContent="";$("bGOk").textContent=e?"保存する":"作る";const d=$("bGDel");d.hidden=!e;delete d.dataset.armed;d.textContent="このルームを削除";$("bGenDlg").showModal();}
+function bOpenGenre(){const e=bGEdit;$("bGTitle").textContent=e?"部屋を編集":"部屋を作る";$("bGNote").textContent=e?"名前と説明を直せます。":"テーマを決めて、だれでも投稿できる場所を作れます。";$("bGName").value=e?e.name:"";bGIcon=e?(e.icon||""):"";bDrawIcons();$("bGDesc").value=e?(e.desc||""):"";$("bGEx").value=e?(e.ex||""):"";bExPh();$("bGErr").textContent="";$("bGOk").textContent=e?"保存する":"作る";const d=$("bGDel");d.hidden=!e;delete d.dataset.armed;d.textContent="この部屋を削除";$("bGenDlg").showModal();}
 function renderBoard(scroll){if(!BD){$("bSide").innerHTML=`<p class="bwait">読み込み中…</p>`;return;}renderBSide();renderBMain(scroll);}
 function renderBSide(){
 const regs=BD.channels.filter(c=>c.cat!==GENRE),gens=BD.channels.filter(c=>c.cat===GENRE);
@@ -2354,8 +2354,8 @@ const cats=[];regs.forEach(c=>{let g=cats.find(x=>x.name===c.cat);if(!g)cats.pus
 const row=(id,name,icon,j,u)=>`<button type="button" class="bch${u?" unread":""}${j?"":" off"}" data-bch="${esc(id)}" aria-current="${id===BCUR}">${icon}<span>${esc(name)}</span>${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j&&id!=="rules"?`<i class="bjd" aria-label="参加中"></i>`:""}</button>`;
 const regU=regs.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0),ro=bRegionOpen||regs.some(c=>c.id===BCUR);
 let h=row("rules","ルール",BI.info,true,0);
-h+=`<div class="bghd"><span>ルーム</span>${ADMIN?`<button type="button" class="bgadd" id="bGAdd">${BI.plus}ルームを作る</button>`:""}</div>`;
-if(BD.me)h+=ADMIN?`<button type="button" class="bgreq" id="bGReqList"><span aria-hidden="true">💡</span>届いたルームのリクエスト<b>${BD.reqs||0}件</b></button>`:`<button type="button" class="bgreq" id="bGReq"><span aria-hidden="true">💡</span>こんなルームが欲しい<small>匿名で運営に届きます</small></button>`;
+h+=`<div class="bghd"><span>部屋</span>${ADMIN?`<button type="button" class="bgadd" id="bGAdd">${BI.plus}部屋を作る</button>`:""}</div>`;
+if(BD.me)h+=ADMIN?`<button type="button" class="bgreq" id="bGReqList"><span aria-hidden="true">💡</span>届いた部屋のリクエスト<b>${BD.reqs||0}件</b></button>`:`<button type="button" class="bgreq" id="bGReq"><span aria-hidden="true">💡</span>こんな部屋が欲しい<small>匿名で運営に届きます</small></button>`;
 h+=`<button type="button" class="bgrp${ro?" open":""}" data-bregion aria-expanded="${ro}"><span class="bgi reg">${BI.pin}</span><span class="bgt"><b>地域別</b></span>${regU?`<em class="bbd" aria-label="新着${regU}件">${regU}</em>`:""}<span class="bgch">${BI.down}</span></button>`;
 if(ro){h+=`<div class="bregs">`;
 cats.forEach(g=>{const closed=!bCatOpen.has(g.name),gu=g.ch.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0);
@@ -2365,7 +2365,7 @@ if(ADMIN)h+=`<button type="button" class="baddarea" id="bAddArea">${BI.plus}地�
 h+=`</div>`;}
 const gs=gens.map(c=>({c,l:bLast(c.id)})).sort((a,b)=>(b.l.at||b.c.created||"").localeCompare(a.l.at||a.c.created||""));
 h+=gs.length?gs.map(({c,l})=>{const j=bJoined(c.id),u=j?(BD.joined[c.id]||0):0,[bg,fg]=gCol(c.id);
-return `<button type="button" class="bgrow${u?" unread":""}" data-bch="${esc(c.id)}" aria-current="${c.id===BCUR}"><span class="bgi${c.icon?" emo":""}" style="background:${bg};color:${fg}">${gIc(c)}</span><span class="bgt"><b>${esc(c.name)}</b></span><span class="bgr">${l.at?`<time>${bAgo(l.at)}</time>`:""}${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j?`<i class="bjd" aria-label="参加中"></i>`:""}</span></button>`;}).join(""):`<p class="bgnone">まだルームはありません。</p>`;
+return `<button type="button" class="bgrow${u?" unread":""}" data-bch="${esc(c.id)}" aria-current="${c.id===BCUR}"><span class="bgi${c.icon?" emo":""}" style="background:${bg};color:${fg}">${gIc(c)}</span><span class="bgt"><b>${esc(c.name)}</b></span><span class="bgr">${l.at?`<time>${bAgo(l.at)}</time>`:""}${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j?`<i class="bjd" aria-label="参加中"></i>`:""}</span></button>`;}).join(""):`<p class="bgnone">まだ部屋はありません。</p>`;
 $("bSide").innerHTML=h;
 $("bJnote").hidden=!BD.me;
 }
@@ -2375,15 +2375,15 @@ function bMsg(p){
 const T=B_TYPES[p.type]||B_TYPES.meet,mineP=BD.me&&BD.me.id===p.memberId,open=bOpenT.has(p.id);
 const em=`<div class="bem ${p.type==="event"?"event":"meet"}"><span class="btype">${BI[T.icon]}${T.label}</span><h4>${esc(p.title)}</h4>${p.date||p.place?`<div class="bfacts">${p.date?`<div>${BI.clock}<span>${esc(p.date)}</span></div>`:""}${p.place?`<div>${BI.pin}<span>${esc(p.place)}</span></div>`:""}</div>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${p.body?`<p class="btxt">${esc(p.body)}</p>`:""}${p.zoom||p.link?`<div class="blinks">${p.zoom?`<a class="blbtn zoom" href="${esc(safeUrl(p.zoom))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:""}${p.link?`<a class="blbtn" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.link}詳しく・申し込み</a>`:""}</div>`:""}</div>`;
 return `<article class="bmsg">${bAv(p.memberId,p.name)}<div class="bmb"><div class="bmh"><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time>${mineP||ADMIN?`<button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div>${em}
-<div class="brxrow">${BD.me?bRxHtml(p):B_ALL.filter(k=>p.rx[k]).map(k=>`<span class="brx zero">${k} <b>${p.rx[k]}</b></span>`).join("")+`<span class="bnologin" style="margin:0">名簿に登録すると、スタンプを押せます</span>`}<button type="button" class="btbtn" data-bt="${esc(p.id)}" aria-expanded="${open}">${BI.chat}${p.c.length?`コメント ${p.c.length}件`:"質問・コメント"}</button></div>
-${open?`<div class="bthread">${p.c.map(c=>`<div class="btm"><b>${esc(c.name)}</b><span>${esc(c.body)}</span><small>${bWhen(c.created)}</small>${(BD.me&&BD.me.id===c.memberId)||ADMIN?`<button type="button" class="bdel" data-bcdel="${esc(c.id)}" aria-label="コメントを削除">${BI.trash}</button>`:""}</div>`).join("")}${BD.me?`<div class="btf"><input id="bti-${esc(p.id)}" maxlength="300" placeholder="質問がある場合などに書いてください" aria-label="質問・コメント"><button type="button" data-bsend="${esc(p.id)}">送る</button></div>`:`<p class="bnologin">名簿に登録すると、コメントできます。</p>`}</div>`:""}</div></article>`;
+<div class="brxrow">${BD.me?bRxHtml(p):B_ALL.filter(k=>p.rx[k]).map(k=>`<span class="brx zero">${k} <b>${p.rx[k]}</b></span>`).join("")+`<span class="bnologin" style="margin:0">名簿に登録すると、スタンプを押せます</span>`}<button type="button" class="btbtn" data-bt="${esc(p.id)}" aria-expanded="${open}">${BI.chat}${p.c.length?`チャット ${p.c.length}件`:"チャット"}</button></div>
+${open?`<div class="bthread">${p.c.map(c=>`<div class="btm"><b>${esc(c.name)}</b><span>${esc(c.body)}</span><small>${bWhen(c.created)}</small>${(BD.me&&BD.me.id===c.memberId)||ADMIN?`<button type="button" class="bdel" data-bcdel="${esc(c.id)}" aria-label="メッセージを削除">${BI.trash}</button>`:""}</div>`).join("")}${BD.me?`<div class="btf"><input id="bti-${esc(p.id)}" maxlength="300" placeholder="質問がある場合などに書いてください" aria-label="質問・コメント"><button type="button" data-bsend="${esc(p.id)}">送る</button></div>`:`<p class="bnologin">名簿に登録すると、チャットできます。</p>`}</div>`:""}</div></article>`;
 }
 function renderBMain(scroll){
 const rules=BCUR==="rules",c=bCh(BCUR),g=bIsG(c);
 $("board").classList.toggle("bgen",!rules);
 $("bName").textContent=rules?"ルール":c.name;
 const j=!rules&&bJoined(BCUR);
-$("bTopic").innerHTML=rules?"はじめに読んでください":(j?`<span class="bjin">${BI.check}参加中</span>`:"")+esc(g?`ルーム｜作った人：${c.byName||"メンバー"}`:`地域別｜${c.cat}`);
+$("bTopic").innerHTML=rules?"はじめに読んでください":(j?`<span class="bjin">${BI.check}参加中</span>`:"")+esc(g?`部屋｜作った人：${c.byName||"メンバー"}`:`地域別｜${c.cat}`);
 const jb=$("bJoin");jb.hidden=true;
 if(!jb.hidden){jb.className="bjbtn"+(j?" on":"");jb.innerHTML=j?`${BI.out}退出する`:`${BI.plus}参加する`;jb.setAttribute("aria-label",j?`${c.name} から退出する`:`${c.name} に参加する`);}
 let h;
@@ -2438,14 +2438,14 @@ const bt=t.closest("[data-bt]");if(bt){const id=bt.dataset.bt;bOpenT.has(id)?bOp
 const sd=t.closest("[data-bsend]");if(sd){bSendC(sd.dataset.bsend);return;}
 const dl=t.closest("[data-bdel]");if(dl){if(!dl.dataset.armed){dl.dataset.armed="1";dl.querySelector("span").textContent="もう一度押すと削除";return;}
 try{await api("boardDelete",device(),dl.dataset.bdel);toast("削除しました");loadBoard();}catch(err){bErr(err);}return;}
-const cd=t.closest("[data-bcdel]");if(cd){try{await api("boardDelComment",device(),cd.dataset.bcdel);toast("コメントを削除しました");loadBoard();}catch(err){bErr(err);}return;}
+const cd=t.closest("[data-bcdel]");if(cd){try{await api("boardDelComment",device(),cd.dataset.bcdel);toast("メッセージを削除しました");loadBoard();}catch(err){bErr(err);}return;}
 const im=t.closest("img[data-bimg]");if(im&&!im.classList.contains("ld")){$("bLbImg").src=im.src;$("bLb").showModal();return;}
 if(t.closest("#bAddArea")){bAddCat=null;bOpenAdd();return;}
 const ap=t.closest("[data-baddpref]");if(ap){bAddCat=ap.dataset.baddpref;bOpenAdd();return;}
 if(t.closest("#bLeadEdit")){const c=bCh(BCUR);$("bLeadIn").value=c.leader||"";$("bLeadDlg").showModal();return;}
 if(t.closest("#bCompBtn")){bOpenPost();return;}
 });
-async function bSendC(id){const i=$("bti-"+id),v=i.value.trim();if(!v){toast("コメントを入力してください");return;}
+async function bSendC(id){const i=$("bti-"+id),v=i.value.trim();if(!v){toast("メッセージを入力してください");return;}
 const p=BD.posts.find(x=>x.id===id),rt=BREPLY||"",tmp={id:"tmp"+Date.now(),created:new Date().toISOString(),memberId:String(BD.me.id),name:String(BD.me.name||""),body:v,replyTo:rt,rx:{},mine:[],sending:true};
 if(p)p.c.push(tmp);BREPLY=null;bOpenT.add(id);renderBMain();{const f=$("bFeed");if(f)f.scrollTop=f.scrollHeight;}
 try{await api("boardComment",device(),id,v,rt);tmp.sending=false;loadBoard();}catch(err){if(p)p.c=p.c.filter(c=>c!==tmp);renderBMain();const n=$("bti-"+id);if(n)n.value=v;bErr(err);}}
@@ -2469,7 +2469,7 @@ for(let k=0;k<8;k++){const s=Math.min(1,max/Math.max(w,h));const c=document.crea
 const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);
 if(out.length<=260000)return out;if(q>.55)q-=.1;else max=Math.round(max*.8);}
 return out.length<=260000?out:"";}
-function bOpenPost(){const c=bCh(BCUR);if(!c||!BD.me)return;bPEdit=null;bType="free";bPhoto="";$("bPTitle").textContent="新しく投稿する";
+function bOpenPost(){const c=bCh(BCUR);if(!c||!BD.me)return;bPEdit=null;bType="free";bPhoto="";$("bPTitle").textContent="新しいスレッドを立てる";
 $("bPNote").textContent=bIsG(c)?"":"投稿の種類を選んでください。";$("bPNote").hidden=bIsG(c);
 $("bTsel").innerHTML=["free","meet","event"].map(k=>`<button type="button" data-bty="${k}"><b>${B_TYPES[k].label}</b><small>${B_TYPES[k].hint}</small></button>`).join("");$("bTsel").hidden=bIsG(c);
 $("bPErr").textContent="";bDrawFields();if(bIsG(c)){const t=$("bf_title");if(t)t.placeholder="例："+(c.ex||bEx(c));}$("bPostDlg").showModal();}
@@ -2500,13 +2500,13 @@ $("bRqOk").addEventListener("click",async()=>{const v=$("bRqBody").value.trim();
 $("bFeed").addEventListener("input",e=>{if(e.target.id==="bSrch"){BQ=e.target.value;bApplySrch();}});
 $("bGIcons").addEventListener("click",e=>{const b=e.target.closest("[data-gic]");if(!b)return;bGIcon=b.dataset.gic;bDrawIcons();});
 $("bGDel").addEventListener("click",async()=>{const b=$("bGDel");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="もう一度押すと削除します（投稿も見られなくなります）";return;}
-try{await api("boardGenreEdit",device(),bGEdit.id,{remove:true});$("bGenDlg").close();toast("ルームを削除しました");BCUR="rules";BPOST=null;$("board").classList.remove("inch");document.body.classList.remove("bin");await loadBoard();}catch(err){$("bGErr").textContent="削除できませんでした";}});
+try{await api("boardGenreEdit",device(),bGEdit.id,{remove:true});$("bGenDlg").close();toast("部屋を削除しました");BCUR="rules";BPOST=null;$("board").classList.remove("inch");document.body.classList.remove("bin");await loadBoard();}catch(err){$("bGErr").textContent="削除できませんでした";}});
 $("bGenForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("bGName").value.trim(),desc=$("bGDesc").value.trim(),ex=$("bGEx").value.trim();
-if(!name){$("bGErr").textContent="ルームの名前を入力してください";return;}
+if(!name){$("bGErr").textContent="部屋の名前を入力してください";return;}
 const ok=$("bGOk");ok.disabled=true;
 try{if(bGEdit){await api("boardGenreEdit",device(),bGEdit.id,{name,desc,icon:bGIcon,ex});$("bGenDlg").close();toast("保存しました");await loadBoard();}
 else{const r=await api("boardGenre",device(),{name,desc,icon:bGIcon,ex});$("bGenDlg").close();toast(`「${name}」を作りました`);await loadBoard();bOpen(r.id);}}
-catch(err){const m=String(err&&err.message||err);$("bGErr").textContent=/DUP/.test(m)?"同じ名前のルームやチャンネルがあります":/LOGIN/.test(m)?"名簿に登録した端末から操作してください":"うまくいきませんでした。もう一度お試しください";}
+catch(err){const m=String(err&&err.message||err);$("bGErr").textContent=/DUP/.test(m)?"同じ名前の部屋やチャンネルがあります":/LOGIN/.test(m)?"名簿に登録した端末から操作してください":"うまくいきませんでした。もう一度お試しください";}
 finally{ok.disabled=false;}});
 $("bLeadCancel").addEventListener("click",()=>$("bLeadDlg").close());
 $("bLeadOk").addEventListener("click",async()=>{try{await api("boardLeader",device(),BCUR,$("bLeadIn").value.trim());$("bLeadDlg").close();toast("リーダーを変更しました");loadBoard();}catch(err){bErr(err);}});
@@ -2924,7 +2924,7 @@ if(!PUSH_OK){st=IS_IOS&&!STANDALONE?"ios":"none";}
 else{try{sub=swReg&&await swReg.pushManager.getSubscription();}catch(e){}st=sub?"on":Notification.permission==="denied"?"denied":"off";}
 if(st==="on"&&!ADMIN){box.hidden=true;return;}    
 const msg={
-off:`<p>お知らせや、参加中のチャンネルへの投稿、自分の投稿へのコメントがあったときに、スマホに通知が届きます。アイコンに新着の数も出ます。</p><button type="button" class="btn" id="pushOn">通知を受け取る</button>`,
+off:`<p>お知らせや、参加中のチャンネルへの投稿、自分の投稿にチャットがあったときに、スマホに通知が届きます。アイコンに新着の数も出ます。</p><button type="button" class="btn" id="pushOn">通知を受け取る</button>`,
 on:`<p>この端末で通知を受け取っています。</p><div class="pbtns"><button type="button" class="btn sub" id="pushOff">通知を止める</button>${ADMIN?'<button type="button" class="btn sub" id="pushTest">テスト通知を送る</button>':""}</div>`,
 denied:`<p>この端末では通知がブロックされています。スマホの「設定」で、このサイト（またはSOARiAのアイコン）の通知を許可してください。</p>`,
 ios:`<p>iPhoneは、<b>ホーム画面に追加したSOARiAのアイコンから開く</b>と、通知をオンにできます。</p><button type="button" class="btn sub" id="pushA2hs">ホーム画面に追加する方法</button>`,
