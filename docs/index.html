@@ -1191,7 +1191,7 @@ h1,h2{color:#2f3b4b}
 .bcat .bbd{margin-right:6px}
 .bgaddw{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:3px}.bgaddw small{font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}.bghd>span:first-child,.bgadd{white-space:nowrap}
 .bgreq{display:flex;align-items:center;gap:6px;width:calc(100% - 12px);margin:2px 6px 8px;padding:8px 10px;border:1px dashed #b9c6d8;border-radius:10px;background:#f7f9fc;color:var(--blue);font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-align:left}
-.bgreq small{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}.bgreq b{margin-left:auto;font-weight:500;color:var(--muted);font-size:12px}
+.bgreq{flex-wrap:wrap;row-gap:0}.bgreq small{flex-basis:100%;margin-left:22px;font-size:11px;font-weight:400;color:var(--muted)}.bgreq b{margin-left:auto;font-weight:500;color:var(--muted);font-size:12px}
 .rqlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
 .rqlist li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;white-space:pre-wrap}.rqlist time{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
 .cdn{display:block;font-size:12px;color:var(--muted);margin:0 0 3px 2px}
@@ -1201,7 +1201,7 @@ h1,h2{color:#2f3b4b}
 .cdbw small{font-size:11px;color:var(--muted);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px}
 .cddel{border:0;background:none;color:var(--muted);font:inherit;font-size:11px;text-decoration:underline;cursor:pointer;padding:0}
 .cdbar{position:sticky;bottom:0;margin:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
-.cdbar .btf input{padding:10px 16px}.cdbar .btf button{padding:10px 18px;font-size:14px}
+.cdbar .btf{align-items:flex-end}.cdbar .btf textarea{flex:1 1 auto;min-width:0;width:100%;resize:none;border:1px solid var(--line);border-radius:20px;padding:9px 16px;font:inherit;font-size:16px;line-height:1.5;background:#fff;max-height:140px;overflow-y:auto;box-sizing:border-box}.cdbar .btf input{padding:10px 16px}.cdbar .btf button{padding:10px 18px;font-size:14px}
 .cdrbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:6px 10px;background:#eef4fb;border-left:3px solid var(--blue);border-radius:8px;font-size:12.5px;color:#334}
 .cdrbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cdrbar i{font-style:normal;color:var(--muted);margin-left:8px}
 .cdrbar button{border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:0 4px}
@@ -2308,7 +2308,7 @@ const host=inp.closest("dialog")||document.body;let d=document.getElementById("m
 MNI=inp;d.innerHTML=`<p>メンションする人を選んでください</p>`+L.map(x=>`<button type="button" data-mn="${esc(mnKey(x.name))}">${cdAv(x.id,x.name)}<span>${esc(x.name)}</span></button>`).join("");
 const r=inp.getBoundingClientRect();d.style.left=Math.max(8,r.left)+"px";d.style.width=Math.min(320,Math.max(220,r.width))+"px";const h=d.offsetHeight;d.style.top=(r.top-h-6>8?r.top-h-6:r.bottom+6)+"px";}
 function mnPick(k){const inp=MNI;if(!inp)return;const pos=inp.selectionStart||0,before=inp.value.slice(0,pos).replace(/@([^\s@]*)$/,"@"+k+" ");inp.value=before+inp.value.slice(pos);inp.focus();inp.setSelectionRange(before.length,before.length);mnClose();}
-document.addEventListener("input",e=>{const t=e.target;if(t&&t.matches&&(t.matches("[id^=bti-]")||t.id==="bf_body"))mnOpen(t);});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.matches&&t.matches("textarea[id^=bti-]")){t.style.height="auto";t.style.height=Math.min(t.scrollHeight+2,140)+"px";}if(t&&t.matches&&(t.matches("[id^=bti-]")||t.id==="bf_body"))mnOpen(t);});
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-mn]");if(b&&MNI){e.preventDefault();mnPick(b.dataset.mn);return;}if(!(e.target.closest&&e.target.closest("#mnPop")))mnClose();},true);
 window.addEventListener("keydown",e=>{const d=document.getElementById("mnPop");if(!d||!MNI)return;if(e.key==="Enter"&&!e.isComposing){const b=d.querySelector("[data-mn]");if(b){e.preventDefault();e.stopImmediatePropagation();mnPick(b.dataset.mn);}}else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();mnClose();}},true);
 function bExPh(){const n=$("bGName").value.trim();$("bGEx").placeholder="例："+(n?bEx({cat:GENRE,name:n}):"【無料】育児カウンセリングのモニター募集します！");}
@@ -2324,7 +2324,7 @@ const ids=new Set(p.c.map(c=>c.id)),tops=p.c.filter(c=>!c.replyTo||!ids.has(c.re
 const chat=tops.map(c=>{const rs=p.c.filter(r=>r.replyTo===c.id&&r!==c);return `<div class="cdth">${bub(c)}${rs.length?`<div class="cdrep">${rs.map(bub).join("")}</div>`:""}</div>`;}).join("");
 const rt=BREPLY&&p.c.find(c=>c.id===BREPLY);
 return head+`<div class="cdchat"><p class="cdsep">コメント ${p.c.length}件</p>${chat||`<p class="cdnone">まだコメントはありません。気軽に話しかけてみましょう。</p>`}</div>`+
-(BD.me?`<div class="cdbar">${rt?`<div class="cdrbar"><span>↩ <b>${esc(rt.name)}</b> さんへ返信<i>${esc(rt.body)}</i></span><button type="button" data-brcancel aria-label="返信をやめる">×</button></div>`:""}<div class="btf"><button type="button" class="mnbtn" data-mnadd aria-label="名前を入れて知らせる（メンション）">@</button><input id="bti-${esc(p.id)}" maxlength="300" placeholder="${rt?"返信を入力":"メッセージを入力"}" aria-label="コメント"><button type="button" data-bsend="${esc(p.id)}">送る</button></div></div>`:`<p class="cdbar cdno">名簿に登録すると、スタンプやコメントができます。</p>`);}
+(BD.me?`<div class="cdbar">${rt?`<div class="cdrbar"><span>↩ <b>${esc(rt.name)}</b> さんへ返信<i>${esc(rt.body)}</i></span><button type="button" data-brcancel aria-label="返信をやめる">×</button></div>`:""}<div class="btf"><button type="button" class="mnbtn" data-mnadd aria-label="名前を入れて知らせる（メンション）">@</button><textarea id="bti-${esc(p.id)}" rows="1" maxlength="300" placeholder="${rt?"返信を入力":"メッセージを入力"}" aria-label="コメント"></textarea><button type="button" data-bsend="${esc(p.id)}">送る</button></div></div>`:`<p class="cdbar cdno">名簿に登録すると、スタンプやコメントができます。</p>`);}
 function bApplySrch(){const q=BQ.trim().toLowerCase(),rows=document.querySelectorAll(".b1list .b1");let n=0;rows.forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.hidden=!ok;if(ok)n++;});const no=$("bSrchNo");if(no)no.hidden=n>0;}
 function bGenreHtml(c,j){
 const rg=!bIsG(c),can=!!BD.me&&(ADMIN||(!rg&&BD.me.id===c.by)),canEd=!rg&&can,W=rg?"チャンネル":"ジャンル";
@@ -2433,7 +2433,6 @@ const ap=t.closest("[data-baddpref]");if(ap){bAddCat=ap.dataset.baddpref;bOpenAd
 if(t.closest("#bLeadEdit")){const c=bCh(BCUR);$("bLeadIn").value=c.leader||"";$("bLeadDlg").showModal();return;}
 if(t.closest("#bCompBtn")){bOpenPost();return;}
 });
-document.addEventListener("keydown",e=>{const m=/^bti-(.+)$/.exec(e.target.id||"");if(m&&e.key==="Enter"&&!e.isComposing){e.preventDefault();bSendC(m[1]);}});
 async function bSendC(id){const i=$("bti-"+id),v=i.value.trim();if(!v){toast("コメントを入力してください");return;}i.disabled=true;
 try{await api("boardComment",device(),id,v,BREPLY||"");toast(BREPLY?"返信しました":"コメントしました");BREPLY=null;bOpenT.add(id);await loadBoard();}catch(err){bErr(err);i.disabled=false;}}
 $("bLb").addEventListener("click",()=>$("bLb").close());
