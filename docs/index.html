@@ -1197,6 +1197,7 @@ h1,h2{color:#2f3b4b}
 #board .bdel.bline{color:#06A04A}
 .cdnew{display:flex;align-items:center;gap:8px;margin:4px 0;color:#c0392b;font-size:12px;font-weight:500}.cdnew::before,.cdnew::after{content:"";flex:1;height:1px;background:#f0b5ae}
 .bwho{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 2px;margin-top:4px}.bwho.sm{font-size:11px;margin:0}
+.whol li.on{border-color:var(--blue);background:#f2f6fc}
 .whol li{display:flex;gap:10px;align-items:center;white-space:normal}.bwk{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:18px}.bwk b{font-size:12px;color:var(--muted)}
 .cdn{display:block;font-size:12px;color:var(--muted);margin:0 0 3px 2px}
 .cdbw{display:flex;align-items:flex-end;gap:6px}
@@ -1439,6 +1440,7 @@ h1,h2{color:#2f3b4b}
 <div class="mbody">
 <h2 id="bWhoTitle">スタンプを押した人</h2>
 <ul class="rqlist whol" id="bWhoUl"></ul>
+<p class="gnote" style="margin-top:10px">スタンプを押す・取り消すときは「☺＋」から選んでください。</p>
 <div class="mact"><button type="button" class="btn" id="bWhoClose">閉じる</button></div>
 </div>
 </dialog>
@@ -2310,9 +2312,9 @@ const B_CST=B_WORDS.concat(B_EMO);
 const B_WST={"ありがとうございます":["ありがとう","ございます","#FBEAF0","#993556"],"了解":["了解","","#E1F5EE","#0F6E56"],"お願いします":["お願い","します","#E6F1FB","#185FA5"]};
 const bSt=k=>{const w=B_WST[k];return w?`<span class="wst" style="background:${w[2]};color:${w[3]};border-color:${w[3]}" role="img" aria-label="${k}">${w[1]?`<span>${w[0]}</span><span>${w[1]}</span>`:`<span class="one">${w[0]}</span>`}</span>`:k;};
 function bCrx(c){const rx=c.rx||{},mine=c.mine||[],has=B_CST.filter(k=>rx[k]);
-const chip=k=>`<button type="button" class="ccx${mine.includes(k)?" mine":""}" data-bcrx="${esc(k)}" data-bc="${esc(c.id)}" aria-pressed="${mine.includes(k)}"${BD.me?"":" disabled"}>${bSt(k)}${rx[k]?` <b>${rx[k]}</b>`:""}</button>`;
+const chip=k=>`<button type="button" class="ccx${mine.includes(k)?" mine":""}" data-bcrx="${esc(k)}" data-bc="${esc(c.id)}" aria-pressed="${mine.includes(k)}">${bSt(k)}${rx[k]?` <b>${rx[k]}</b>`:""}</button>`;
 const pick=c.showAll&&BD.me?`<div class="ccpick">${B_CST.map(chip).join("")}</div>`:"";
-return has.length||BD.me?`<div class="ccrow">${has.map(chip).join("")}${c.rxBy&&Object.keys(c.rxBy).length?`<button type="button" class="bwho sm" data-bwho="c:${esc(c.id)}">だれ？</button>`:""}${BD.me?`<button type="button" class="ccadd" data-bcmore="${esc(c.id)}" aria-label="このメッセージにスタンプ" aria-expanded="${!!c.showAll}">${c.showAll?"とじる":"☺＋"}</button>`:""}</div>${pick}`:"";}
+return has.length||BD.me?`<div class="ccrow">${has.map(chip).join("")}${BD.me?`<button type="button" class="ccadd" data-bcmore="${esc(c.id)}" aria-label="このメッセージにスタンプ" aria-expanded="${!!c.showAll}">${c.showAll?"とじる":"☺＋"}</button>`:""}</div>${pick}`:"";}
 const bFindC=id=>{for(const p of BD.posts)for(const c of p.c)if(c.id===id)return c;return null;};
 const B_EXS=[[/モニター|講座|体験|レッスン/,"【無料】育児カウンセリングのモニター募集します！"],[/宣伝|商品|サービス|販売|ショップ|お店/,"手作りアクセサリーの新作ができました！"],[/イベント|告知|交流会|オフ会|セミナー/,"1/25（土）オンライン交流会をひらきます"],[/子育て|ママ|育児|子ども|こども|赤ちゃん/,"寝かしつけ、みなさんどうしてますか？"],[/仕事|求人|依頼|外注|お手伝い/,"バナー制作をお願いできる方を探しています"],[/写真|カメラ|撮影/,"家族写真の撮影会をします（2月・東京）"],[/料理|ごはん|レシピ|食/,"10分でできる作り置きレシピ、教えてください"],[/美容|コスメ|メイク|ネイル|ヘア/,"最近買ってよかったコスメを教えて！"],[/本|読書|勉強|学び|資格/,"今月読んでよかった本を紹介します"],[/健康|運動|ヨガ|ダイエット|ストレッチ/,"朝5分のストレッチ、一緒にやりませんか？"],[/SNS|インスタ|発信|ブログ|集客/,"インスタのフォロワーが100人増えた方法"],[/相談|悩み|質問|教えて/,"開業届って、みなさんいつ出しましたか？"],[/雑談|つぶやき|自由|日常|おしゃべり/,"今日ちょっとうれしかったこと"],[/ハンドメイド|手作り|手芸/,"冬のニット小物を作りました"],[/旅行|おでかけ|旅/,"子連れで行きやすかった温泉宿"],[/ペット|犬|猫/,"うちの子の写真を見てください！"]];
 function bEx(c){if(!bIsG(c))return `1月の交流会、${c.name}でひらきます`;const e=B_EXS.find(([r])=>r.test(c.name));return e?e[1]:`${c.name}について、はじめて投稿します`;}
@@ -2339,12 +2341,15 @@ function bSeenGet(id){return bSeenAll()[id]||"";}
 function bAfterDetail(){const p=BD.posts.find(x=>x.id===BPOST);if(!p)return;
 if(bScrollUnread){bScrollUnread=false;const u=document.getElementById("bUnread");if(u)setTimeout(()=>u.scrollIntoView({block:"start",behavior:"auto"}),30);}
 const last=p.c.reduce((m,c)=>String(c.created)>m?String(c.created):m,"");if(last){try{const s=bSeenAll();if(!s[p.id]||s[p.id]<last){s[p.id]=last;localStorage.setItem("soaria-bseen",JSON.stringify(s));}}catch(e){}}}
+function bWho(o,k0){const by=(o&&o.rxBy)||{};
+$("bWhoUl").innerHTML=B_ALL.filter(k=>by[k]&&by[k].length).map(k=>`<li${k===k0?' class="on"':""}><span class="bwk">${bSt(k)}<b>${by[k].length}</b></span><span>${by[k].map(esc).join("、")}</span></li>`).join("")||"<li>まだスタンプはありません。</li>";$("bWhoDlg").showModal();}
+function bRxBy(o,k,add){const n=String((BD.me&&BD.me.name)||"");o.rxBy=o.rxBy||{};const L=(o.rxBy[k]||[]).slice();if(add)L.push(n);else{const i=L.indexOf(n);if(i>=0)L.splice(i,1);}if(L.length)o.rxBy[k]=L;else delete o.rxBy[k];}
 function bDetail(p){
 const mineP=BD.me&&BD.me.id===p.memberId,me=BD.me?BD.me.id:null;
 const facts=p.date||p.place?`<div class="bfacts">${p.date?`<div>${BI.clock}<span>${esc(p.date)}</span></div>`:""}${p.place?`<div>${BI.pin}<span>${esc(p.place)}</span></div>`:""}</div>`:"";
 const links=p.zoom||p.link?`<div class="blinks">${p.zoom?`<a class="blbtn zoom" href="${esc(safeUrl(p.zoom))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:""}${p.link?(/zoom\.us/i.test(p.link)?`<a class="blbtn zoom" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:`<a class="blbtn" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.link}詳しく・申し込み</a>`):""}</div>`:"";
 const head=`<div class="cdpost"><div class="cdh">${cdAv(p.memberId,p.name)}<div><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time></div>${mineP||ADMIN?`<button type="button" class="bdel bline" data-bline="${esc(p.id)}"><span>LINE用の文</span></button><button type="button" class="bdel" data-bedit="${esc(p.id)}"><span>編集</span></button><button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div><h4>${esc(p.title||"")}</h4>${facts}${p.body?`<p class="btxt">${bMention(esc(p.body))}</p>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${links}
-<div class="brxrow">${BD.me?bRxHtml(p):B_ALL.filter(x=>p.rx[x]).map(x=>`<span class="brx zero">${bSt(x)} <b>${p.rx[x]}</b></span>`).join("")}</div>${p.rxBy&&Object.keys(p.rxBy).length?`<button type="button" class="bwho" data-bwho="p:${esc(p.id)}">だれが押した？</button>`:""}</div>`;
+<div class="brxrow">${BD.me?bRxHtml(p):B_ALL.filter(x=>p.rx[x]).map(x=>`<span class="brx zero">${bSt(x)} <b>${p.rx[x]}</b></span>`).join("")}</div></div>`;
 const meId=me!=null?String(me):"",fu=bOpenSeen!==null?p.c.filter(c=>String(c.created)>bOpenSeen&&String(c.memberId)!==meId).sort((a,b)=>String(a.created).localeCompare(String(b.created)))[0]:null,fuId=fu&&p.c.length>3&&fu!==p.c[0]?fu.id:null;
 const bub=c=>(c.id===fuId?`<p class="cdnew" id="bUnread"><span>ここから未読</span></p>`:"")+(()=>{const mine=me!=null&&me===c.memberId,del=mine||ADMIN?`<button type="button" class="cddel" data-bcdel="${esc(c.id)}" aria-label="メッセージを削除">削除</button>`:"",crx=bCrx(c),rb=BD.me&&!c.replyTo?`<button type="button" class="cdrbtn" data-breply="${esc(c.id)}">返信</button>`:"";
 return `<div class="cdm${mine?" mine":""}">${cdAv(c.memberId,c.name)}<div><span class="cdn">${esc(c.name)}</span><div class="cdbw"><p class="cdb">${bMention(esc(c.body))}</p><small>${bWhen(c.created)}${del}</small></div>${crx}${rb?`<div class="cdact">${rb}</div>`:""}</div></div>`;})();
@@ -2422,8 +2427,6 @@ $("board").addEventListener("click",async e=>{
 const t=e.target;
 if(t.closest("[data-bregion]")){bRegionOpen=!bRegionOpen;renderBSide();return;}
 if(t.closest("#bCompBtn2")){bOpenPost();return;}
-const bwh=t.closest("[data-bwho]");if(bwh){const [kind,id]=bwh.dataset.bwho.split(/:(.*)/s);const o=kind==="p"?BD.posts.find(x=>x.id===id):bFindC(id);const by=(o&&o.rxBy)||{};
-$("bWhoUl").innerHTML=B_ALL.filter(k=>by[k]&&by[k].length).map(k=>`<li><span class="bwk">${bSt(k)}<b>${by[k].length}</b></span><span>${by[k].map(esc).join("、")}</span></li>`).join("")||"<li>まだスタンプはありません。</li>";$("bWhoDlg").showModal();return;}
 const bln=t.closest("[data-bline]");if(bln){const p=BD.posts.find(x=>x.id===bln.dataset.bline);if(p)bLineOpen(p);return;}
 const bed=t.closest("[data-bedit]");if(bed){const p=BD.posts.find(x=>x.id===bed.dataset.bedit);if(!p)return;bOpenPost();bPEdit=p.id;bType=p.type||"free";$("bTsel").hidden=true;$("bPNote").hidden=true;$("bPTitle").textContent="投稿を編集する";bDrawFields();BF[bType].forEach(([k,,,,kind])=>{const e=$("bf_"+k);if(!e)return;if(kind==="file"){const f=e.closest(".field")||e.parentNode;if(f)f.hidden=true;}else e.value=p[k]||"";});$("bPOk").textContent="保存する";return;}
 if(t.closest("#bGReq")){$("bRqForm").hidden=false;$("bRqList").hidden=true;$("bRqOk").hidden=false;$("bRqCancel").textContent="やめる";$("bRqBody").value="";$("bRqErr").textContent="";$("bReqDlg").showModal();return;}
@@ -2437,8 +2440,8 @@ if(t.closest("[data-mnadd]")){const i=document.querySelector("[id^=bti-]");if(i)
 const brp=t.closest("[data-breply]");if(brp){const old=document.querySelector("[id^=bti-]"),v=old?old.value:"";BREPLY=brp.dataset.breply;renderBMain();const i=document.querySelector("[id^=bti-]");if(i){i.value=v;i.focus();}return;}
 if(t.closest("[data-brcancel]")){const old=document.querySelector("[id^=bti-]"),v=old?old.value:"";BREPLY=null;renderBMain();const i=document.querySelector("[id^=bti-]");if(i)i.value=v;return;}
 const ccm=t.closest("[data-bcmore]");if(ccm){const c=bFindC(ccm.dataset.bcmore);if(c){c.showAll=!c.showAll;renderBMain();}return;}
-const ccx=t.closest("[data-bcrx]");if(ccx){const c=bFindC(ccx.dataset.bc),k=ccx.dataset.bcrx;if(!c||!BD.me)return;c.rx=c.rx||{};c.mine=c.mine||[];const had=c.mine.includes(k);
-if(had){c.mine=c.mine.filter(y=>y!==k);c.rx[k]=Math.max(0,(c.rx[k]||1)-1);if(!c.rx[k])delete c.rx[k];}else{c.mine.push(k);c.rx[k]=(c.rx[k]||0)+1;}c.showAll=false;renderBMain();
+const ccx=t.closest("[data-bcrx]");if(ccx){const c=bFindC(ccx.dataset.bc),k=ccx.dataset.bcrx;if(!c)return;if(!ccx.closest(".ccpick")){bWho(c,k);return;}if(!BD.me)return;c.rx=c.rx||{};c.mine=c.mine||[];const had=c.mine.includes(k);
+if(had){c.mine=c.mine.filter(y=>y!==k);c.rx[k]=Math.max(0,(c.rx[k]||1)-1);if(!c.rx[k])delete c.rx[k];}else{c.mine.push(k);c.rx[k]=(c.rx[k]||0)+1;}bRxBy(c,k,!had);c.showAll=false;renderBMain();
 try{await api("boardReact",device(),c.id,k);}catch(err){bErr(err);loadBoard();}return;}
 const bpn=t.closest("[data-bpin]");if(bpn){const p=BD.posts.find(x=>x.id===bpn.dataset.bpin);p.pinned=!p.pinned;renderBMain();toast(p.pinned?"いちばん上に固定しました":"固定をはずしました");try{await api("boardPin",device(),p.id,p.pinned);}catch(err){bErr(err);loadBoard();}return;}
 const ch=t.closest("[data-bch]");if(ch){bOpen(ch.dataset.bch);return;}
@@ -2447,10 +2450,10 @@ if(t.closest("#bBack")){$("board").classList.remove("inch");document.body.classL
 if(t.closest("[data-bjoin],#bJoin")){const id=BCUR,on=!bJoined(id),c=bCh(id);
 if(on)BD.joined[id]=0;else delete BD.joined[id];renderBoard();toast(on?`「${c.name}」の新着の通知を受け取ります`:`「${c.name}」の通知をオフにしました`);
 try{await api("boardJoin",device(),id,on);}catch(err){bErr(err);loadBoard();}return;}
-const rx=t.closest("[data-brx]");if(rx){const p=BD.posts.find(x=>x.id===rx.dataset.bp),k=rx.dataset.brx;const had=p.mine.includes(k);
+const rx=t.closest("[data-brx]");if(rx){const p=BD.posts.find(x=>x.id===rx.dataset.bp),k=rx.dataset.brx;if(!p)return;if(!p.showAll){bWho(p,k);return;}const had=p.mine.includes(k);
 const drop=had?[k]:B_RSVP.includes(k)?p.mine.filter(x=>B_RSVP.includes(x)):[];
 drop.forEach(x=>{p.mine=p.mine.filter(y=>y!==x);p.rx[x]=Math.max(0,(p.rx[x]||1)-1);if(!p.rx[x])delete p.rx[x];});
-if(!had){p.mine.push(k);p.rx[k]=(p.rx[k]||0)+1;}p.showAll=false;renderBMain();
+drop.forEach(x=>bRxBy(p,x,false));if(!had){p.mine.push(k);p.rx[k]=(p.rx[k]||0)+1;bRxBy(p,k,true);}p.showAll=false;renderBMain();
 try{await api("boardReact",device(),p.id,k);}catch(err){bErr(err);loadBoard();}return;}
 const mo=t.closest("[data-bmore]");if(mo){const p=BD.posts.find(x=>x.id===mo.dataset.bmore);p.showAll=!p.showAll;renderBMain();return;}
 const bt=t.closest("[data-bt]");if(bt){const id=bt.dataset.bt;bOpenT.has(id)?bOpenT.delete(id):bOpenT.add(id);renderBMain();const i=$("bti-"+id);if(i)i.focus();return;}
