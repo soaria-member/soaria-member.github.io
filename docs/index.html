@@ -2332,7 +2332,7 @@ let h=row("rules","ルール",BI.info,true,0);
 h+=`<div class="bghd"><span>ジャンル</span>${BD.me?`<span class="bgaddw"><small>だれでも作れます</small><button type="button" class="bgadd" id="bGAdd">${BI.plus}ジャンルを作る</button></span>`:""}</div>`;
 h+=`<button type="button" class="bgrp${ro?" open":""}" data-bregion aria-expanded="${ro}"><span class="bgi reg">${BI.pin}</span><span class="bgt"><b>地域別</b><small>都道府県ごとのチャンネル</small></span>${regU?`<em class="bbd" aria-label="新着${regU}件">${regU}</em>`:""}<span class="bgch">${BI.down}</span></button>`;
 if(ro){h+=`<div class="bregs">`;
-cats.forEach(g=>{const closed=!bCatOpen.has(g.name)&&!g.ch.some(c=>c.id===BCUR),gu=g.ch.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0);
+cats.forEach(g=>{const closed=!bCatOpen.has(g.name),gu=g.ch.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0);
 h+=`<div class="bcat"><button type="button" class="bct" data-bcat="${esc(g.name)}" aria-expanded="${!closed}">${BI.down}${esc(g.name)}</button>${gu?`<em class="bbd" aria-label="新着${gu}件">${gu}</em>`:""}${ADMIN?`<button type="button" class="bcadd" data-baddpref="${esc(g.name)}" aria-label="${esc(g.name)}に都道府県を追加">${BI.plus}</button>`:""}</div>`;
 g.ch.filter(c=>!closed||c.id===BCUR).forEach(c=>{const j=bJoined(c.id);h+=row(c.id,c.name,BI.hash,j,j?BD.joined[c.id]:0);});});
 if(ADMIN)h+=`<button type="button" class="baddarea" id="bAddArea">${BI.plus}地域を追加</button>`;
@@ -2371,7 +2371,7 @@ const f=$("bFeed"),st=f.scrollTop;f.innerHTML=h;f.scrollTop=scroll?0:st;if(!rule
 const comp=$("bComp");comp.hidden=rules||!!BPOST;
 if(!comp.hidden){$("bCompTx").textContent=BD.me?(g?`${c.name} に投稿する`:`#${c.name} に投稿する`):"名簿に登録すると投稿できます";$("bCompBtn").disabled=!BD.me;$("bCnote").textContent=BD.me?"許可はいりません。自由にトピックを立てて投稿してください。":"";}
 }
-function bOpen(id){BCUR=id;BPOST=null;BREPLY=null;BQ="";bOpenT.clear();$("board").classList.add("inch");document.body.classList.add("bin");
+function bOpen(id){BCUR=id;BPOST=null;BREPLY=null;BQ="";{const _c=bCh(id);if(_c&&!bIsG(_c))bCatOpen.add(_c.cat);}bOpenT.clear();$("board").classList.add("inch");document.body.classList.add("bin");
 if(BD&&BD.joined&&id in BD.joined&&BD.joined[id]){BD.joined[id]=0;api("boardSeen",device(),id).catch(()=>{});}
 renderBoard(true);loadBoardImgs();}
 function bErr(e){const m=String(e&&e.message||e);if(/LOGIN/.test(m))toast("名簿に登録した端末から操作してください");else if(/ADMIN/.test(m))toast("運営だけができる操作です");else if(/DUP/.test(m))toast("同じ名前のチャンネルがあります");else failed(e);}
