@@ -1190,6 +1190,10 @@ h1,h2{color:#2f3b4b}
 
 .bcat .bbd{margin-right:6px}
 .bgaddw{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:3px}.bgaddw small{font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}.bghd>span:first-child,.bgadd{white-space:nowrap}
+.bgreq{display:flex;align-items:center;gap:6px;width:calc(100% - 12px);margin:2px 6px 8px;padding:8px 10px;border:1px dashed #b9c6d8;border-radius:10px;background:#f7f9fc;color:var(--blue);font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-align:left}
+.bgreq small{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}.bgreq b{margin-left:auto;font-weight:500;color:var(--muted);font-size:12px}
+.rqlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
+.rqlist li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;white-space:pre-wrap}.rqlist time{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
 .cdn{display:block;font-size:12px;color:var(--muted);margin:0 0 3px 2px}
 .cdbw{display:flex;align-items:flex-end;gap:6px}
 .cdb{margin:0;background:#f0f2f5;border-radius:4px 18px 18px 18px;padding:9px 13px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-width:68vw}
@@ -1426,7 +1430,17 @@ h1,h2{color:#2f3b4b}
 <p style="text-align:center;margin:10px 0 0"><button type="button" class="linkbtn" id="bGDel" hidden>このジャンルを削除</button></p>
 </form>
 </dialog>
-<dialog id="guideDlg" class="guide" aria-label="SOARiA スタートガイド">
+
+<dialog id="bReqDlg" aria-labelledby="bRqTitle">
+<div class="dlg-card">
+<h2 id="bRqTitle">こんなジャンルが欲しい</h2>
+<div id="bRqForm"><p class="gnote">あったらうれしいジャンルを、ひとことで教えてください。名前は残らず、匿名で運営に届きます。</p>
+<label class="field">ひとこと<textarea id="bRqBody" maxlength="200" rows="3" placeholder="例：ダイエット仲間がほしい／おすすめの本を紹介し合いたい"></textarea></label></div>
+<div id="bRqList" hidden><p class="gnote">メンバーから届いたリクエストです（匿名）。</p><ul class="rqlist" id="bRqUl"></ul></div>
+<p class="err" id="bRqErr" role="alert"></p>
+<div class="dlg-btns"><button type="button" class="btn ghost" id="bRqCancel">やめる</button><button type="button" class="btn" id="bRqOk">送る</button></div>
+</div>
+</dialog><dialog id="guideDlg" class="guide" aria-label="SOARiA スタートガイド">
 <div class="ghd"><b>SOARiA スタートガイド</b><button type="button" class="pclose" id="guideClose" aria-label="閉じる">×</button></div>
 <div class="gframe"><iframe id="guideFrame" title="SOARiA スタートガイド" allowfullscreen allow="fullscreen"></iframe></div>
 <p class="gfoot">左右の矢印でページをめくれます。<a id="guideOpen" target="_blank" rel="noopener">Canvaで大きく見る</a></p>
@@ -2264,7 +2278,7 @@ const BGC=[["#FBEAF0","#72243E"],["#FAEEDA","#633806"],["#EEEDFE","#3C3489"],["#
 const GICONS=["mega", "bag", "cal", "baby", "book", "idea", "palette", "cut", "cook", "camera", "spark", "home", "pc", "leaf", "cafe", "music", "plane", "paw", "fit", "heart", "chat", "users", "star", "flower"];
 const GSVG={"mega": "<path d=\"M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z\"/><path d=\"M15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12\"/>", "bag": "<path d=\"M5 8h14l-1 12H6L5 8z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "cal": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"2\"/><path d=\"M4 10h16M8 3v4M16 3v4\"/>", "baby": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M9 14.5s1 1.3 3 1.3 3-1.3 3-1.3M9.5 10.5h.01M14.5 10.5h.01M12 4c1.2.8 1.2 2.2 0 3\"/>", "book": "<path d=\"M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M8 7h7\"/>", "idea": "<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z\"/>", "palette": "<path d=\"M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-2 2-2H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z\"/><path d=\"M7.5 11h.01M10 7.5h.01M14.5 7.5h.01\"/>", "cut": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.2 8.2 20 20M8.2 15.8 20 4\"/>", "cook": "<path d=\"M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M2 10h20M9 6.5c0-1 1-1 1-2.5M14 6.5c0-1 1-1 1-2.5\"/>", "camera": "<path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "spark": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M18.5 16.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z\"/>", "home": "<path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10M10 20v-6h4v6\"/>", "pc": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"11\" rx=\"1.5\"/><path d=\"M2 19h20\"/>", "leaf": "<path d=\"M5 19C5 10 11 5 20 5c0 9-5 15-14 15\"/><path d=\"M5 19l7-7\"/>", "cafe": "<path d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M17 10.5h1.5a2 2 0 0 1 0 4H17M8 3.5v2.5M12 3.5v2.5\"/>", "music": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "plane": "<path d=\"M3 11.5 21 4l-7.5 18-2.5-7.5z\"/><path d=\"M11 14.5 21 4\"/>", "paw": "<circle cx=\"6\" cy=\"10\" r=\"1.8\"/><circle cx=\"10\" cy=\"6\" r=\"1.8\"/><circle cx=\"14\" cy=\"6\" r=\"1.8\"/><circle cx=\"18\" cy=\"10\" r=\"1.8\"/><path d=\"M12 12.5c-3 0-5 3-5 5 0 1.5 1.3 2 2.3 2s1.7-.5 2.7-.5 1.7.5 2.7.5 2.3-.5 2.3-2c0-2-2-5-5-5z\"/>", "fit": "<path d=\"M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z\"/>", "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9.5h8M8 12.5h5\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3 3 0 0 1 0 6M17.5 14.7c2 .6 3.5 2.6 3.5 5.3\"/>", "star": "<path d=\"M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z\"/>", "flower": "<circle cx=\"12\" cy=\"12\" r=\"2.3\"/><circle cx=\"12\" cy=\"6.5\" r=\"3\"/><circle cx=\"17.5\" cy=\"12\" r=\"3\"/><circle cx=\"12\" cy=\"17.5\" r=\"3\"/><circle cx=\"6.5\" cy=\"12\" r=\"3\"/>"};
 const gSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GSVG[k]||""}</svg>`;
-let BREPLY=null,BQ="",BPOST=null,bRegionOpen=false,bGEdit=null,bGIcon="";const bCatOpen=new Set();
+let bPEdit=null,BREPLY=null,BQ="",BPOST=null,bRegionOpen=false,bGEdit=null,bGIcon="";const bCatOpen=new Set();
 const bIsG=c=>!!c&&c.cat===GENRE;
 function gCol(id){const gs=BD?BD.channels.filter(c=>c.cat===GENRE).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.created).localeCompare(String(b.created))):[];const i=gs.findIndex(c=>c.id===id);if(i>=0)return BGC[i%BGC.length];let h=0;for(const ch of String(id))h=(h*31+ch.charCodeAt(0))%9973;return BGC[h%BGC.length];}
 const gIc=c=>GSVG[c.icon]?gSvg(c.icon):esc([...c.name][0]||"？");
@@ -2302,7 +2316,7 @@ function bDetail(p){
 const mineP=BD.me&&BD.me.id===p.memberId,me=BD.me?BD.me.id:null;
 const facts=p.date||p.place?`<div class="bfacts">${p.date?`<div>${BI.clock}<span>${esc(p.date)}</span></div>`:""}${p.place?`<div>${BI.pin}<span>${esc(p.place)}</span></div>`:""}</div>`:"";
 const links=p.zoom||p.link?`<div class="blinks">${p.zoom?`<a class="blbtn zoom" href="${esc(safeUrl(p.zoom))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:""}${p.link?(/zoom\.us/i.test(p.link)?`<a class="blbtn zoom" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:`<a class="blbtn" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.link}詳しく・申し込み</a>`):""}</div>`:"";
-const head=`<div class="cdpost"><div class="cdh">${cdAv(p.memberId,p.name)}<div><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time></div>${mineP||ADMIN?`<button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div><h4>${esc(p.title||"")}</h4>${facts}${p.body?`<p class="btxt">${bMention(esc(p.body))}</p>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${links}
+const head=`<div class="cdpost"><div class="cdh">${cdAv(p.memberId,p.name)}<div><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time></div>${mineP||ADMIN?`<button type="button" class="bdel" data-bedit="${esc(p.id)}"><span>編集</span></button><button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div><h4>${esc(p.title||"")}</h4>${facts}${p.body?`<p class="btxt">${bMention(esc(p.body))}</p>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${links}
 <div class="brxrow">${BD.me?bRxHtml(p):B_ALL.filter(x=>p.rx[x]).map(x=>`<span class="brx zero">${bSt(x)} <b>${p.rx[x]}</b></span>`).join("")}</div></div>`;
 const bub=c=>{const mine=me!=null&&me===c.memberId,del=mine||ADMIN?`<button type="button" class="cddel" data-bcdel="${esc(c.id)}" aria-label="コメントを削除">削除</button>`:"",crx=bCrx(c),rb=BD.me&&!c.replyTo?`<button type="button" class="cdrbtn" data-breply="${esc(c.id)}">返信</button>`:"";
 return `<div class="cdm${mine?" mine":""}">${cdAv(c.memberId,c.name)}<div><span class="cdn">${esc(c.name)}</span><div class="cdbw"><p class="cdb">${bMention(esc(c.body))}</p><small>${bWhen(c.created)}${del}</small></div>${crx}${rb?`<div class="cdact">${rb}</div>`:""}</div></div>`;};
@@ -2329,8 +2343,9 @@ const cats=[];regs.forEach(c=>{let g=cats.find(x=>x.name===c.cat);if(!g)cats.pus
 const row=(id,name,icon,j,u)=>`<button type="button" class="bch${u?" unread":""}${j?"":" off"}" data-bch="${esc(id)}" aria-current="${id===BCUR}">${icon}<span>${esc(name)}</span>${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j&&id!=="rules"?`<i class="bjd" aria-label="参加中"></i>`:""}</button>`;
 const regU=regs.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0),ro=bRegionOpen||regs.some(c=>c.id===BCUR);
 let h=row("rules","ルール",BI.info,true,0);
-h+=`<div class="bghd"><span>ジャンル</span>${BD.me?`<span class="bgaddw"><small>だれでも作れます</small><button type="button" class="bgadd" id="bGAdd">${BI.plus}ジャンルを作る</button></span>`:""}</div>`;
-h+=`<button type="button" class="bgrp${ro?" open":""}" data-bregion aria-expanded="${ro}"><span class="bgi reg">${BI.pin}</span><span class="bgt"><b>地域別</b><small>都道府県ごとのチャンネル</small></span>${regU?`<em class="bbd" aria-label="新着${regU}件">${regU}</em>`:""}<span class="bgch">${BI.down}</span></button>`;
+h+=`<div class="bghd"><span>ジャンル</span>${ADMIN?`<button type="button" class="bgadd" id="bGAdd">${BI.plus}ジャンルを作る</button>`:""}</div>`;
+if(BD.me)h+=ADMIN?`<button type="button" class="bgreq" id="bGReqList"><span aria-hidden="true">💡</span>届いたジャンルのリクエスト<b>${BD.reqs||0}件</b></button>`:`<button type="button" class="bgreq" id="bGReq"><span aria-hidden="true">💡</span>こんなジャンルが欲しい<small>匿名で運営に届きます</small></button>`;
+h+=`<button type="button" class="bgrp${ro?" open":""}" data-bregion aria-expanded="${ro}"><span class="bgi reg">${BI.pin}</span><span class="bgt"><b>地域別</b></span>${regU?`<em class="bbd" aria-label="新着${regU}件">${regU}</em>`:""}<span class="bgch">${BI.down}</span></button>`;
 if(ro){h+=`<div class="bregs">`;
 cats.forEach(g=>{const closed=!bCatOpen.has(g.name),gu=g.ch.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0);
 h+=`<div class="bcat"><button type="button" class="bct" data-bcat="${esc(g.name)}" aria-expanded="${!closed}">${BI.down}${esc(g.name)}</button>${gu?`<em class="bbd" aria-label="新着${gu}件">${gu}</em>`:""}${ADMIN?`<button type="button" class="bcadd" data-baddpref="${esc(g.name)}" aria-label="${esc(g.name)}に都道府県を追加">${BI.plus}</button>`:""}</div>`;
@@ -2339,7 +2354,7 @@ if(ADMIN)h+=`<button type="button" class="baddarea" id="bAddArea">${BI.plus}地�
 h+=`</div>`;}
 const gs=gens.map(c=>({c,l:bLast(c.id)})).sort((a,b)=>(b.l.at||b.c.created||"").localeCompare(a.l.at||a.c.created||""));
 h+=gs.length?gs.map(({c,l})=>{const j=bJoined(c.id),u=j?(BD.joined[c.id]||0):0,[bg,fg]=gCol(c.id);
-return `<button type="button" class="bgrow${u?" unread":""}" data-bch="${esc(c.id)}" aria-current="${c.id===BCUR}"><span class="bgi${c.icon?" emo":""}" style="background:${bg};color:${fg}">${gIc(c)}</span><span class="bgt"><b>${esc(c.name)}</b><small>${l.p?esc(l.p.name+"："+(l.p.title||l.p.body||"")):esc(c.desc||"まだ投稿はありません")}</small></span><span class="bgr">${l.at?`<time>${bAgo(l.at)}</time>`:""}${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j?`<i class="bjd" aria-label="参加中"></i>`:""}</span></button>`;}).join(""):`<p class="bgnone">まだジャンルはありません。</p>`;
+return `<button type="button" class="bgrow${u?" unread":""}" data-bch="${esc(c.id)}" aria-current="${c.id===BCUR}"><span class="bgi${c.icon?" emo":""}" style="background:${bg};color:${fg}">${gIc(c)}</span><span class="bgt"><b>${esc(c.name)}</b></span><span class="bgr">${l.at?`<time>${bAgo(l.at)}</time>`:""}${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j?`<i class="bjd" aria-label="参加中"></i>`:""}</span></button>`;}).join(""):`<p class="bgnone">まだジャンルはありません。</p>`;
 $("bSide").innerHTML=h;
 $("bJnote").hidden=!BD.me;
 }
@@ -2379,6 +2394,10 @@ $("board").addEventListener("click",async e=>{
 const t=e.target;
 if(t.closest("[data-bregion]")){bRegionOpen=!bRegionOpen;renderBSide();return;}
 if(t.closest("#bCompBtn2")){bOpenPost();return;}
+const bed=t.closest("[data-bedit]");if(bed){const p=BD.posts.find(x=>x.id===bed.dataset.bedit);if(!p)return;bOpenPost();bPEdit=p.id;bType=p.type||"free";$("bTsel").hidden=true;$("bPNote").hidden=true;$("bPTitle").textContent="投稿を編集する";bDrawFields();BF[bType].forEach(([k,,,,kind])=>{const e=$("bf_"+k);if(!e)return;if(kind==="file"){const f=e.closest(".field")||e.parentNode;if(f)f.hidden=true;}else e.value=p[k]||"";});$("bPOk").textContent="保存する";return;}
+if(t.closest("#bGReq")){$("bRqForm").hidden=false;$("bRqList").hidden=true;$("bRqOk").hidden=false;$("bRqCancel").textContent="やめる";$("bRqBody").value="";$("bRqErr").textContent="";$("bReqDlg").showModal();return;}
+if(t.closest("#bGReqList")){$("bRqForm").hidden=true;$("bRqList").hidden=false;$("bRqOk").hidden=true;$("bRqCancel").textContent="とじる";$("bRqErr").textContent="";$("bRqUl").innerHTML="<li>読み込み中…</li>";$("bReqDlg").showModal();
+try{const L=await api("boardGenreReqs",device());$("bRqUl").innerHTML=L.length?L.map(r=>`<li><time>${esc(String(r.created).slice(0,10).replace(/-/g,"/"))}</time>${esc(r.body)}</li>`).join(""):"<li>まだリクエストはありません。</li>";}catch(err){$("bRqUl").innerHTML="";$("bRqErr").textContent="読み込めませんでした。";}return;}
 if(t.closest("#bGAdd,#bGAdd2")){bGEdit=null;bOpenGenre();return;}
 if(t.closest("#bGEdit")){bGEdit=bCh(BCUR);bOpenGenre();return;}
 const bpo=t.closest("[data-bpost]");if(bpo){BPOST=bpo.dataset.bpost;BREPLY=null;renderBMain(true);loadBoardImgs();return;}
@@ -2437,7 +2456,7 @@ for(let k=0;k<8;k++){const s=Math.min(1,max/Math.max(w,h));const c=document.crea
 const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);
 if(out.length<=260000)return out;if(q>.55)q-=.1;else max=Math.round(max*.8);}
 return out.length<=260000?out:"";}
-function bOpenPost(){const c=bCh(BCUR);if(!c||!BD.me)return;bType="free";bPhoto="";$("bPTitle").textContent="新しく投稿する";
+function bOpenPost(){const c=bCh(BCUR);if(!c||!BD.me)return;bPEdit=null;bType="free";bPhoto="";$("bPTitle").textContent="新しく投稿する";
 $("bPNote").textContent=bIsG(c)?"":"投稿の種類を選んでください。";$("bPNote").hidden=bIsG(c);
 $("bTsel").innerHTML=["free","meet","event"].map(k=>`<button type="button" data-bty="${k}"><b>${B_TYPES[k].label}</b><small>${B_TYPES[k].hint}</small></button>`).join("");$("bTsel").hidden=bIsG(c);
 $("bPErr").textContent="";bDrawFields();if(bIsG(c)){const t=$("bf_title");if(t)t.placeholder="例："+(c.ex||bEx(c));}$("bPostDlg").showModal();}
@@ -2449,7 +2468,7 @@ const miss=(bType==="free"?["title","body"]:["title","date","place"]).filter(k=>
 for(const k of ["zoom","link"])if(v[k]&&!/^https?:\/\/\S+\.\S+$/.test(v[k])){$("bPErr").textContent="URLは https:\/\/ から入力してください";return;}
 if(bPhoto)v.img=bPhoto;
 const ok=$("bPOk");ok.disabled=true;ok.textContent="送っています…";
-try{await api("boardPost",device(),BCUR,v);$("bPostDlg").close();toast("投稿しました");await loadBoard(true);}
+try{if(bPEdit){await api("boardPostEdit",device(),bPEdit,v);$("bPostDlg").close();toast("直しました");bPEdit=null;await loadBoard();}else{await api("boardPost",device(),BCUR,v);$("bPostDlg").close();toast("投稿しました");await loadBoard(true);}}
 catch(err){const m=String(err&&err.message||err);$("bPErr").textContent=/IMG/.test(m)?"画像が大きすぎます。別の画像を選んでください":/URL/.test(m)?"URLは https:\/\/ から入力してください":/INPUT/.test(m)?(bType==="free"?"タイトルと内容を入力してください":"タイトル・日時・場所を入力してください"):"うまく送れませんでした。もう一度お試しください";if(!/IMG|URL|INPUT/.test(m))console.error(err);}
 finally{ok.disabled=false;ok.textContent="投稿する";}});
  
@@ -2460,6 +2479,8 @@ $("bAOk").addEventListener("click",async()=>{const cat=bAddCat||$("bACat").value
 if(!cat){$("bAErr").textContent="地域名を入力してください";return;}if(!name){$("bAErr").textContent="都道府県を入力してください";return;}
 try{const r=await api("boardChannel",device(),{cat,name,leader:$("bALead").value.trim()});$("bAddDlg").close();toast(`#${name} を追加しました`);await loadBoard();bOpen(r.id);}catch(err){$("bAErr").textContent=/DUP/.test(String(err&&err.message||err))?"同じ名前のチャンネルがあります":"追加できませんでした";}});
 $("bGCancel").addEventListener("click",()=>$("bGenDlg").close());
+$("bRqCancel").addEventListener("click",()=>$("bReqDlg").close());
+$("bRqOk").addEventListener("click",async()=>{const v=$("bRqBody").value.trim();if(!v){$("bRqErr").textContent="ひとこと書いてください。";return;}const b=$("bRqOk");b.disabled=true;try{await api("boardGenreReq",device(),v);$("bReqDlg").close();toast("リクエストを送りました。ありがとうございます！");}catch(err){$("bRqErr").textContent="送れませんでした。時間をおいて、もう一度お試しください。";}b.disabled=false;});
 
 $("bFeed").addEventListener("input",e=>{if(e.target.id==="bSrch"){BQ=e.target.value;bApplySrch();}});
 $("bGIcons").addEventListener("click",e=>{const b=e.target.closest("[data-gic]");if(!b)return;bGIcon=b.dataset.gic;bDrawIcons();});
