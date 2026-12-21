@@ -1190,7 +1190,8 @@ h1,h2{color:#2f3b4b}
 
 .bcat .bbd{margin-right:6px}
 .bgaddw{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:3px}.bgaddw small{font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}.bghd>span:first-child,.bgadd{white-space:nowrap}
-.bgreq{display:flex;align-items:center;gap:6px;width:calc(100% - 12px);margin:2px 6px 8px;padding:8px 10px;border:1px dashed #b9c6d8;border-radius:10px;background:#f7f9fc;color:var(--blue);font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-align:left}
+.bgreq{display:flex;align-items:center;gap:6px;width:calc(100% - 12px);margin:2px 6px 8px;padding:9px 30px 9px 12px;position:relative;border:1.5px solid var(--blue);border-radius:12px;background:#fff;box-shadow:0 2px 6px rgba(29,74,156,.12);color:var(--blue);font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-align:left}
+.bgreq::after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:20px;line-height:1;color:var(--blue)}.bgreq:hover{background:#eef4fc}.bgreq:active{transform:scale(.99)}
 .bgreq{flex-wrap:wrap;row-gap:0}.bgreq small{flex-basis:100%;margin-left:22px;font-size:11px;font-weight:400;color:var(--muted)}.bgreq b{margin-left:auto;font-weight:500;color:var(--muted);font-size:12px}
 .rqlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
 .rqlist li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;white-space:pre-wrap}.rqlist time{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
@@ -2272,8 +2273,8 @@ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0" stroke-linejoin="round"/></svg>'
 };
-const B_RSVP=["参加","不参加","未定"],B_EMO=["👍","❤️","😊","🙏","🎉"];
-const B_TYPES={free:{label:"自由に投稿",icon:"chat",hint:"雑談・自己紹介・商品の宣伝・モニター募集など、なんでもOK"},meet:{label:"交流会のお知らせ",icon:"users",hint:"地域の交流会の日時・場所やZoomリンク"},event:{label:"地域のイベント",icon:"cal",hint:"その地域で行う個人のイベントなどの告知"}};
+const B_RSVP=["参加","不参加","未定"],B_EMO=["👍","❤️","😊","😂","😢","😍","🙏","👏","🎉","✨","💪","🍺"];
+const B_TYPES={free:{label:"自由に投稿",icon:"chat",hint:"雑談・自己紹介・ちょっとした相談など、気軽にどうぞ"},meet:{label:"交流会のお知らせ",icon:"users",hint:"地域の交流会の日時・場所やZoomリンク"},event:{label:"地域のイベント",icon:"cal",hint:"その地域で行う個人のイベントなどの告知"}};
 const B_RULES=`<ul class="brules"><li>この<b>「掲示板」</b>は、メンバー同士の交流の場です。<b>許可はいりません。だれでも自由にトピックを立てて投稿できます。</b></li><li><b>話題は自由です。</b>自己紹介や日常の話題、交流会やイベントの告知、<b>自分の商品・サービスの宣伝や、モニター募集</b>などもOKです。</li><li>投稿は、<b>地域別（都道府県のチャンネル）</b>か、<b>部屋</b>からどうぞ。部屋は<b>運営が作ります</b>。欲しい部屋があれば「こんな部屋が欲しい」から教えてください。</li><li>ほかの方の投稿には、スタンプやチャットで気軽に反応してくださいね。</li><li>ほかの方が不快になる投稿や、しつこい勧誘はご遠慮ください。運営の判断で削除することがあります。</li><li>都道府県のチャンネルは運営が作ります。ほしい地域があれば運営に伝えてください。</li></ul><p class="brnote">個別につながりたいときは、<b>藤田萌理事長</b>に連絡して、LINEなどでつながってください。メンバー名簿のSNSからつながることもできます。</p>`;
 let BD=null,BCUR="rules",bLoading=false,bOpenT=new Set(),bCatClosed=new Set(),bType="free",bPhoto="",bAddCat=null;
 const BIMG={};
