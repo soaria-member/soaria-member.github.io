@@ -2445,8 +2445,10 @@ const ap=t.closest("[data-baddpref]");if(ap){bAddCat=ap.dataset.baddpref;bOpenAd
 if(t.closest("#bLeadEdit")){const c=bCh(BCUR);$("bLeadIn").value=c.leader||"";$("bLeadDlg").showModal();return;}
 if(t.closest("#bCompBtn")){bOpenPost();return;}
 });
-async function bSendC(id){const i=$("bti-"+id),v=i.value.trim();if(!v){toast("コメントを入力してください");return;}i.disabled=true;
-try{await api("boardComment",device(),id,v,BREPLY||"");toast(BREPLY?"返信しました":"コメントしました");BREPLY=null;bOpenT.add(id);await loadBoard();}catch(err){bErr(err);i.disabled=false;}}
+async function bSendC(id){const i=$("bti-"+id),v=i.value.trim();if(!v){toast("コメントを入力してください");return;}
+const p=BD.posts.find(x=>x.id===id),rt=BREPLY||"",tmp={id:"tmp"+Date.now(),created:new Date().toISOString(),memberId:String(BD.me.id),name:String(BD.me.name||""),body:v,replyTo:rt,rx:{},mine:[],sending:true};
+if(p)p.c.push(tmp);BREPLY=null;bOpenT.add(id);renderBMain();{const f=$("bFeed");if(f)f.scrollTop=f.scrollHeight;}
+try{await api("boardComment",device(),id,v,rt);tmp.sending=false;loadBoard();}catch(err){if(p)p.c=p.c.filter(c=>c!==tmp);renderBMain();const n=$("bti-"+id);if(n)n.value=v;bErr(err);}}
 $("bLb").addEventListener("click",()=>$("bLb").close());
  
 const BF={
