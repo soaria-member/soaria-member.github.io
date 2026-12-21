@@ -759,6 +759,10 @@ span.brx{cursor:default}
 .obn{flex:none;display:grid;place-items:center;height:34px;padding:0 16px;border-radius:999px;background:var(--navy);color:#fff;font-size:17px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .obh2{flex-wrap:wrap;row-gap:10px}
 .obsub{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.obwel{display:block;width:100%;margin:14px 0 4px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--surface,#fff);box-shadow:0 4px 16px rgba(20,40,70,.12);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.obwelimg{position:relative;display:block;aspect-ratio:16/9;background:#000}.obwelimg img{width:100%;height:100%;object-fit:cover;display:block}
+.obwelimg i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff}.obwelimg i svg{width:28px;height:28px}
+.obweltx{display:block;padding:12px 16px 14px}.obweltx small{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;background:linear-gradient(90deg,#e7a83b,#e2687a);border-radius:999px;padding:3px 10px}.obweltx b{display:block;margin-top:6px;font-size:16px;font-weight:600;line-height:1.5}
 .obherotx p{margin:10px 0 0;line-height:1.85}
 .obsec>.oblist,.obsec>.obgrp,.obsec>.obsteps{margin-top:12px}
 .obtx p{margin:6px 0 0;font-size:14px;line-height:1.8}
@@ -1850,9 +1854,10 @@ close();return h?`<div class="obtx${cls?" "+cls:""}">${h}</div>`:"";
 const obThumb=id=>(window.OB_THUMB&&OB_THUMB[id])||("https:"+SL+"i.ytimg.com/vi/"+id+"/mqdefault.jpg");
 function obVidRow(l){const id=ytId(l.url);return `<button type="button" class="obrow obvr" data-yt="${id}" data-ytt="${esc(l.label)}"><span class="obth"><img src="${obThumb(id)}" alt="" loading="lazy"><i>${OBI.play}</i></span><span class="obrt">${esc(l.label)}</span>${OBI.chev}</button>`;}
 function obLinkRow(l){const line=/(line\.me|lin\.ee)[/]/.test(l.url),yt=/youtube\.com[/](playlist|watch|live)/.test(l.url),arc=!line&&(yt||/動画|アーカイブ|notion\.site/.test(l.label+" "+l.url));return `<a class="obrow obln${line?" line":arc?" arc":""}" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="obli">${line?OBI.line:arc?OBI.yt:OBI.link}</span><span class="obrt">${esc(l.label)}</span>${OBI.ext}</a>`;}
-function obMedia(s){const ls=obLinks(s),isSm=l=>/^[+＋]/.test(l.label),rest=ls.filter(l=>!isSm(l)),sm=ls.filter(isSm);
+function obMedia(s){const ls=obLinks(s),isSm=l=>/^[+＋]/.test(l.label),isW=l=>/^[★☆]/.test(l.label)&&!!ytId(l.url),wel=ls.filter(isW),rest=ls.filter(l=>!isSm(l)&&!isW(l)),sm=ls.filter(isSm);
 const rows=rest.map(l=>ytId(l.url)?obVidRow(l):obLinkRow(l)).join("");
-return (rows?`<div class="oblist">${rows}</div>`:"")+sm.map(l=>`<a class="obsmall" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label.replace(/^[+＋]\s*/,""))}</a>`).join("");}
+const wh=wel.map(l=>{const id=ytId(l.url),t=l.label.replace(/^[★☆]\s*/,"");return `<button type="button" class="obwel" data-yt="${id}" data-ytt="${esc(t)}"><span class="obwelimg"><img src="${"https:"+SL+"i.ytimg.com/vi/"+id+"/hqdefault.jpg"}" alt="" loading="lazy"><i>${OBI.play}</i></span><span class="obweltx"><small>WELCOME動画</small><b>${esc(t)}</b></span></button>`;}).join("");
+return wh+(rows?`<div class="oblist">${rows}</div>`:"")+sm.map(l=>`<a class="obsmall" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label.replace(/^[+＋]\s*/,""))}</a>`).join("");}
 const obReg=()=>!!(device()&&meFull);
 const OB_AUTO=[];
 function obState(){const o=(CONTENT&&CONTENT.onboard)||{items:[],done:[],joined:"",days:30};const steps=o.items.filter(i=>i.section==="step");const isDone=s=>OB_AUTO.includes(s.id)||o.done.includes(s.id);const done=steps.filter(isDone).length;return {o,steps,done,isDone};}
