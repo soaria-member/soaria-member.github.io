@@ -1189,6 +1189,7 @@ h1,h2{color:#2f3b4b}
 #board .b1x{color:#7a828c}
 
 .bcat .bbd{margin-right:6px}
+.bgaddw{display:flex;align-items:center;gap:6px}.bgaddw small{font-size:11px;font-weight:400;color:var(--muted)}
 .cdn{display:block;font-size:12px;color:var(--muted);margin:0 0 3px 2px}
 .cdbw{display:flex;align-items:flex-end;gap:6px}
 .cdb{margin:0;background:#f0f2f5;border-radius:4px 18px 18px 18px;padding:9px 13px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-width:68vw}
@@ -2328,7 +2329,7 @@ const cats=[];regs.forEach(c=>{let g=cats.find(x=>x.name===c.cat);if(!g)cats.pus
 const row=(id,name,icon,j,u)=>`<button type="button" class="bch${u?" unread":""}${j?"":" off"}" data-bch="${esc(id)}" aria-current="${id===BCUR}">${icon}<span>${esc(name)}</span>${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j&&id!=="rules"?`<i class="bjd" aria-label="参加中"></i>`:""}</button>`;
 const regU=regs.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0),ro=bRegionOpen||regs.some(c=>c.id===BCUR);
 let h=row("rules","ルール",BI.info,true,0);
-h+=`<div class="bghd"><span>ジャンル</span>${BD.me?`<button type="button" class="bgadd" id="bGAdd">${BI.plus}ジャンルを作る</button>`:""}</div>`;
+h+=`<div class="bghd"><span>ジャンル</span>${BD.me?`<span class="bgaddw"><small>だれでも作れます</small><button type="button" class="bgadd" id="bGAdd">${BI.plus}ジャンルを作る</button></span>`:""}</div>`;
 h+=`<button type="button" class="bgrp${ro?" open":""}" data-bregion aria-expanded="${ro}"><span class="bgi reg">${BI.pin}</span><span class="bgt"><b>地域別</b><small>都道府県ごとのチャンネル</small></span>${regU?`<em class="bbd" aria-label="新着${regU}件">${regU}</em>`:""}<span class="bgch">${BI.down}</span></button>`;
 if(ro){h+=`<div class="bregs">`;
 cats.forEach(g=>{const closed=!bCatOpen.has(g.name)&&!g.ch.some(c=>c.id===BCUR),gu=g.ch.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0);
@@ -2339,7 +2340,6 @@ h+=`</div>`;}
 const gs=gens.map(c=>({c,l:bLast(c.id)})).sort((a,b)=>(b.l.at||b.c.created||"").localeCompare(a.l.at||a.c.created||""));
 h+=gs.length?gs.map(({c,l})=>{const j=bJoined(c.id),u=j?(BD.joined[c.id]||0):0,[bg,fg]=gCol(c.id);
 return `<button type="button" class="bgrow${u?" unread":""}" data-bch="${esc(c.id)}" aria-current="${c.id===BCUR}"><span class="bgi${c.icon?" emo":""}" style="background:${bg};color:${fg}">${gIc(c)}</span><span class="bgt"><b>${esc(c.name)}</b><small>${l.p?esc(l.p.name+"："+(l.p.title||l.p.body||"")):esc(c.desc||"まだ投稿はありません")}</small></span><span class="bgr">${l.at?`<time>${bAgo(l.at)}</time>`:""}${u?`<em class="bbd" aria-label="新着${u}件">${u}</em>`:j?`<i class="bjd" aria-label="参加中"></i>`:""}</span></button>`;}).join(""):`<p class="bgnone">まだジャンルはありません。</p>`;
-if(BD.me)h+=`<button type="button" class="bgnew" id="bGAdd2"><span>${BI.plus}</span>新しいジャンルを作る<small>だれでも作れます</small></button>`;
 $("bSide").innerHTML=h;
 $("bJnote").hidden=!BD.me;
 }
