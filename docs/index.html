@@ -1194,6 +1194,7 @@ h1,h2{color:#2f3b4b}
 .bgreq{flex-wrap:wrap;row-gap:0}.bgreq small{flex-basis:100%;margin-left:22px;font-size:11px;font-weight:400;color:var(--muted)}.bgreq b{margin-left:auto;font-weight:500;color:var(--muted);font-size:12px}
 .rqlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow:auto}
 .rqlist li{padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;white-space:pre-wrap}.rqlist time{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+#board .bdel.bline{color:#06A04A}
 .cdn{display:block;font-size:12px;color:var(--muted);margin:0 0 3px 2px}
 .cdbw{display:flex;align-items:flex-end;gap:6px}
 .cdb{margin:0;background:#f0f2f5;border-radius:4px 18px 18px 18px;padding:9px 13px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-width:68vw}
@@ -1431,14 +1432,22 @@ h1,h2{color:#2f3b4b}
 </form>
 </dialog>
 
+<dialog id="bLineDlg" aria-labelledby="bLnTitle">
+<div class="mbody">
+<h2 id="bLnTitle">LINEでも知らせますか？</h2>
+<p class="gnote">お知らせやイベントの投稿は、LINEのオープンチャットでも一言伝えると見てもらいやすくなります。下の文をコピーして、オープンチャットに貼り付けてください（文は直してから使えます）。</p>
+<label class="field">LINEに貼る文<textarea id="bLineTx" rows="7"></textarea></label>
+<div class="mact"><button type="button" class="btn sub" id="bLineClose">閉じる</button><button type="button" class="btn" id="bLineCopy">コピーする</button></div>
+</div>
+</dialog>
 <dialog id="bReqDlg" aria-labelledby="bRqTitle">
-<div class="dlg-card">
+<div class="mbody">
 <h2 id="bRqTitle">こんなジャンルが欲しい</h2>
 <div id="bRqForm"><p class="gnote">あったらうれしいジャンルを、ひとことで教えてください。名前は残らず、匿名で運営に届きます。</p>
-<label class="field">ひとこと<textarea id="bRqBody" maxlength="200" rows="3" placeholder="例：ダイエット仲間がほしい／おすすめの本を紹介し合いたい"></textarea></label></div>
+<label class="field">ひとこと<textarea id="bRqBody" maxlength="200" rows="3" placeholder="例：SNS集客の相談をし合いたい／確定申告・経理の情報を交換したい"></textarea></label></div>
 <div id="bRqList" hidden><p class="gnote">メンバーから届いたリクエストです（匿名）。</p><ul class="rqlist" id="bRqUl"></ul></div>
-<p class="err" id="bRqErr" role="alert"></p>
-<div class="dlg-btns"><button type="button" class="btn ghost" id="bRqCancel">やめる</button><button type="button" class="btn" id="bRqOk">送る</button></div>
+<p class="ferr" id="bRqErr" role="alert"></p>
+<div class="mact"><button type="button" class="btn sub" id="bRqCancel">やめる</button><button type="button" class="btn" id="bRqOk">送る</button></div>
 </div>
 </dialog><dialog id="guideDlg" class="guide" aria-label="SOARiA スタートガイド">
 <div class="ghd"><b>SOARiA スタートガイド</b><button type="button" class="pclose" id="guideClose" aria-label="閉じる">×</button></div>
@@ -2312,11 +2321,13 @@ document.addEventListener("input",e=>{const t=e.target;if(t&&t.matches&&t.matche
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-mn]");if(b&&MNI){e.preventDefault();mnPick(b.dataset.mn);return;}if(!(e.target.closest&&e.target.closest("#mnPop")))mnClose();},true);
 window.addEventListener("keydown",e=>{const d=document.getElementById("mnPop");if(!d||!MNI)return;if(e.key==="Enter"&&!e.isComposing){const b=d.querySelector("[data-mn]");if(b){e.preventDefault();e.stopImmediatePropagation();mnPick(b.dataset.mn);}}else if(e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();mnClose();}},true);
 function bExPh(){const n=$("bGName").value.trim();$("bGEx").placeholder="例："+(n?bEx({cat:GENRE,name:n}):"【無料】育児カウンセリングのモニター募集します！");}
+function bLineText(p){const c=bCh(p.channel)||{name:""},g=bIsG(c)?c.name:`地域別「${c.name}」`;return `「${p.title||""}」についてのお知らせがあります。\n詳しくは、メンバーサイトの掲示板「${g}」をご確認ください。\n\n▼メンバーサイト\n${location.origin+location.pathname}#board-${c.id}`;}
+function bLineOpen(p){$("bLineTx").value=bLineText(p);$("bLineDlg").showModal();}
 function bDetail(p){
 const mineP=BD.me&&BD.me.id===p.memberId,me=BD.me?BD.me.id:null;
 const facts=p.date||p.place?`<div class="bfacts">${p.date?`<div>${BI.clock}<span>${esc(p.date)}</span></div>`:""}${p.place?`<div>${BI.pin}<span>${esc(p.place)}</span></div>`:""}</div>`:"";
 const links=p.zoom||p.link?`<div class="blinks">${p.zoom?`<a class="blbtn zoom" href="${esc(safeUrl(p.zoom))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:""}${p.link?(/zoom\.us/i.test(p.link)?`<a class="blbtn zoom" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.video}Zoomに参加する</a>`:`<a class="blbtn" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">${BI.link}詳しく・申し込み</a>`):""}</div>`:"";
-const head=`<div class="cdpost"><div class="cdh">${cdAv(p.memberId,p.name)}<div><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time></div>${mineP||ADMIN?`<button type="button" class="bdel" data-bedit="${esc(p.id)}"><span>編集</span></button><button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div><h4>${esc(p.title||"")}</h4>${facts}${p.body?`<p class="btxt">${bMention(esc(p.body))}</p>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${links}
+const head=`<div class="cdpost"><div class="cdh">${cdAv(p.memberId,p.name)}<div><b>${esc(p.name)}</b>${p.admin?`<span class="brole">運営</span>`:""}<time>${bWhen(p.created)}</time></div>${mineP||ADMIN?`<button type="button" class="bdel bline" data-bline="${esc(p.id)}"><span>LINE用の文</span></button><button type="button" class="bdel" data-bedit="${esc(p.id)}"><span>編集</span></button><button type="button" class="bdel" data-bdel="${esc(p.id)}">${BI.trash}<span>削除</span></button>`:""}</div><h4>${esc(p.title||"")}</h4>${facts}${p.body?`<p class="btxt">${bMention(esc(p.body))}</p>`:""}${p.img?`<img class="bphoto${BIMG[p.id]?"":" ld"}" data-bimg="${esc(p.id)}" src="${BIMG[p.id]||"data:image/gif;base64,R0lGODlhAQABAAAAACw="}" alt="投稿された画像">`:""}${links}
 <div class="brxrow">${BD.me?bRxHtml(p):B_ALL.filter(x=>p.rx[x]).map(x=>`<span class="brx zero">${bSt(x)} <b>${p.rx[x]}</b></span>`).join("")}</div></div>`;
 const bub=c=>{const mine=me!=null&&me===c.memberId,del=mine||ADMIN?`<button type="button" class="cddel" data-bcdel="${esc(c.id)}" aria-label="コメントを削除">削除</button>`:"",crx=bCrx(c),rb=BD.me&&!c.replyTo?`<button type="button" class="cdrbtn" data-breply="${esc(c.id)}">返信</button>`:"";
 return `<div class="cdm${mine?" mine":""}">${cdAv(c.memberId,c.name)}<div><span class="cdn">${esc(c.name)}</span><div class="cdbw"><p class="cdb">${bMention(esc(c.body))}</p><small>${bWhen(c.created)}${del}</small></div>${crx}${rb?`<div class="cdact">${rb}</div>`:""}</div></div>`;};
@@ -2394,6 +2405,7 @@ $("board").addEventListener("click",async e=>{
 const t=e.target;
 if(t.closest("[data-bregion]")){bRegionOpen=!bRegionOpen;renderBSide();return;}
 if(t.closest("#bCompBtn2")){bOpenPost();return;}
+const bln=t.closest("[data-bline]");if(bln){const p=BD.posts.find(x=>x.id===bln.dataset.bline);if(p)bLineOpen(p);return;}
 const bed=t.closest("[data-bedit]");if(bed){const p=BD.posts.find(x=>x.id===bed.dataset.bedit);if(!p)return;bOpenPost();bPEdit=p.id;bType=p.type||"free";$("bTsel").hidden=true;$("bPNote").hidden=true;$("bPTitle").textContent="投稿を編集する";bDrawFields();BF[bType].forEach(([k,,,,kind])=>{const e=$("bf_"+k);if(!e)return;if(kind==="file"){const f=e.closest(".field")||e.parentNode;if(f)f.hidden=true;}else e.value=p[k]||"";});$("bPOk").textContent="保存する";return;}
 if(t.closest("#bGReq")){$("bRqForm").hidden=false;$("bRqList").hidden=true;$("bRqOk").hidden=false;$("bRqCancel").textContent="やめる";$("bRqBody").value="";$("bRqErr").textContent="";$("bReqDlg").showModal();return;}
 if(t.closest("#bGReqList")){$("bRqForm").hidden=true;$("bRqList").hidden=false;$("bRqOk").hidden=true;$("bRqCancel").textContent="とじる";$("bRqErr").textContent="";$("bRqUl").innerHTML="<li>読み込み中…</li>";$("bReqDlg").showModal();
@@ -2467,7 +2479,7 @@ const miss=(bType==="free"?["title","body"]:["title","date","place"]).filter(k=>
 for(const k of ["zoom","link"])if(v[k]&&!/^https?:\/\/\S+\.\S+$/.test(v[k])){$("bPErr").textContent="URLは https:\/\/ から入力してください";return;}
 if(bPhoto)v.img=bPhoto;
 const ok=$("bPOk");ok.disabled=true;ok.textContent="送っています…";
-try{if(bPEdit){await api("boardPostEdit",device(),bPEdit,v);$("bPostDlg").close();toast("直しました");bPEdit=null;await loadBoard();}else{await api("boardPost",device(),BCUR,v);$("bPostDlg").close();toast("投稿しました");await loadBoard(true);}}
+try{if(bPEdit){await api("boardPostEdit",device(),bPEdit,v);$("bPostDlg").close();toast("直しました");bPEdit=null;await loadBoard();}else{const r=await api("boardPost",device(),BCUR,v);$("bPostDlg").close();toast("投稿しました");await loadBoard(true);const np=BD.posts.find(x=>x.id===(r&&r.id));if(np)bLineOpen(np);}}
 catch(err){const m=String(err&&err.message||err);$("bPErr").textContent=/IMG/.test(m)?"画像が大きすぎます。別の画像を選んでください":/URL/.test(m)?"URLは https:\/\/ から入力してください":/INPUT/.test(m)?(bType==="free"?"タイトルと内容を入力してください":"タイトル・日時・場所を入力してください"):"うまく送れませんでした。もう一度お試しください";if(!/IMG|URL|INPUT/.test(m))console.error(err);}
 finally{ok.disabled=false;ok.textContent="投稿する";}});
  
@@ -2479,6 +2491,8 @@ if(!cat){$("bAErr").textContent="地域名を入力してください";return;}i
 try{const r=await api("boardChannel",device(),{cat,name,leader:$("bALead").value.trim()});$("bAddDlg").close();toast(`#${name} を追加しました`);await loadBoard();bOpen(r.id);}catch(err){$("bAErr").textContent=/DUP/.test(String(err&&err.message||err))?"同じ名前のチャンネルがあります":"追加できませんでした";}});
 $("bGCancel").addEventListener("click",()=>$("bGenDlg").close());
 $("bRqCancel").addEventListener("click",()=>$("bReqDlg").close());
+$("bLineClose").addEventListener("click",()=>$("bLineDlg").close());
+$("bLineCopy").addEventListener("click",async()=>{const ta=$("bLineTx");let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true;}catch(e){}if(!ok){ta.select();try{ok=document.execCommand("copy");}catch(e){}}toast(ok?"コピーしました。LINEのオープンチャットに貼り付けてください":"コピーできませんでした。文を長押しして選んでください");if(ok)$("bLineDlg").close();});
 $("bRqOk").addEventListener("click",async()=>{const v=$("bRqBody").value.trim();if(!v){$("bRqErr").textContent="ひとこと書いてください。";return;}const b=$("bRqOk");b.disabled=true;try{await api("boardGenreReq",device(),v);$("bReqDlg").close();toast("リクエストを送りました。ありがとうございます！");}catch(err){$("bRqErr").textContent="送れませんでした。時間をおいて、もう一度お試しください。";}b.disabled=false;});
 
 $("bFeed").addEventListener("input",e=>{if(e.target.id==="bSrch"){BQ=e.target.value;bApplySrch();}});
