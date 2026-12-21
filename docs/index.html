@@ -2382,7 +2382,7 @@ h+=`<button type="button" class="bgrp${ro?" open":""}" data-bregion aria-expande
 if(ro){h+=`<div class="bregs">`;
 cats.forEach(g=>{const closed=!bCatOpen.has(g.name),gu=g.ch.reduce((a,c)=>a+(bJoined(c.id)?(BD.joined[c.id]||0):0),0);
 h+=`<div class="bcat"><button type="button" class="bct" data-bcat="${esc(g.name)}" aria-expanded="${!closed}">${BI.down}${esc(g.name)}</button>${gu?`<em class="bbd" aria-label="新着${gu}件">${gu}</em>`:""}${ADMIN?`<button type="button" class="bcadd" data-baddpref="${esc(g.name)}" aria-label="${esc(g.name)}に都道府県を追加">${BI.plus}</button>`:""}</div>`;
-g.ch.filter(c=>!closed||c.id===BCUR).forEach(c=>{const j=bJoined(c.id);h+=row(c.id,c.name,BI.hash,j,j?BD.joined[c.id]:0);});});
+g.ch.filter(c=>!closed).forEach(c=>{const j=bJoined(c.id);h+=row(c.id,c.name,BI.hash,j,j?BD.joined[c.id]:0);});});
 if(ADMIN)h+=`<button type="button" class="baddarea" id="bAddArea">${BI.plus}地域を追加</button>`;
 h+=`</div>`;}
 const gs=gens.map(c=>({c,l:bLast(c.id)})).sort((a,b)=>(b.l.at||b.c.created||"").localeCompare(a.l.at||a.c.created||""));
