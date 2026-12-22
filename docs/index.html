@@ -493,6 +493,14 @@ dialog.guide{width:min(960px,calc(100% - 24px));border-radius:22px;overflow:hidd
 .agcard.reg>svg{background:#e3f4f1;color:#2a7f75}
 .agcard.reg .agn{color:#2a7f75}
 .nlink{margin-top:10px;font-size:14px;padding:9px 16px}
+.nvback{margin-top:20px}
+.nmonth{margin:0 0 12px}
+.nmonth>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;padding:13px 18px;background:var(--surface);border-radius:14px;font-weight:600;font-size:15px;box-shadow:var(--card-sh,0 1px 2px rgba(20,40,70,.06))}
+.nmonth>summary::-webkit-details-marker{display:none}
+.nmonth>summary em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted);font-weight:500}
+.nmonth>summary::after{content:"›";display:inline-block;transform:rotate(90deg);color:var(--muted);font-size:18px;line-height:1;transition:transform .2s}
+.nmonth[open]>summary::after{transform:rotate(-90deg)}
+.nmonth>.news{margin-top:10px}
 .newsmore{display:block;width:100%;margin-top:4px;font-size:14px}
 .recdlg{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 40px);padding:20px 20px 16px;display:none;flex-direction:column;gap:10px}
 .recdlg[open]{display:flex}
@@ -1291,6 +1299,11 @@ h1,h2{color:#2f3b4b}
 <p class="foot"><button type="button" class="linkbtn" id="a2hsLink">ホーム画面にSOARiAを追加する方法</button><button type="button" class="linkbtn" id="pushLink" hidden>スマホに通知を届ける</button></p>
 </main>
 <main class="wrap view" id="start" hidden><div id="obRoot"></div></main>
+<main class="wrap view" id="newsv" hidden>
+<button type="button" class="aback nvback" data-go="home">‹ ホーム</button>
+<div class="sechead"><h2>お知らせ</h2></div>
+<div id="newsPage"></div>
+</main>
 <main class="wrap view" id="archive" hidden>
 <div class="sechead first"><h2>アーカイブ</h2><button type="button" class="addsm" id="archAdd" hidden>＋ アーカイブを追加</button></div>
 <div id="aTop">
@@ -2590,8 +2603,8 @@ $("editCancel").addEventListener("click",closeEdit);
 $("editSave").addEventListener("click",saveEdit);
  
  
-const VIEWS=["home","app","archive","board","edit","start"];
-const NAVKEY={start:"home",home:"home",app:"members",archive:"archive",board:"board",edit:"edit"};
+const VIEWS=["home","app","archive","board","edit","start","newsv"];
+const NAVKEY={newsv:"home",start:"home",home:"home",app:"members",archive:"archive",board:"board",edit:"edit"};
 let view="home",lastView="home";
 function go(v){
 if(v!=="edit"&&!$("edit").hidden&&draft)draft=null;
@@ -2602,6 +2615,7 @@ $("savebar").hidden=v!=="edit";
 window.scrollTo(0,0);setNav(NAVKEY[v]);
 if(v==="archive"){AG="";$("aq").value="";renderArchive();}
 if(v==="start")renderStart();
+if(v==="newsv")renderNewsPage();
 if(v!=="board"){$("board").classList.remove("inch");document.body.classList.remove("bin");}
 if(v==="board"){if(matchMedia("(min-width:761px)").matches)$("board").classList.add("inch");renderBoard(true);loadBoard(true);}
 }
@@ -2681,6 +2695,16 @@ ${A_TITLE[n.link]?`<button type="button" class="btn sub nlink" data-arch="${esc(
 </article>`;
 }
 var newsAll=false;
+function renderNewsPage(){
+const el=$("newsPage");if(!el)return;
+if(!contentLoaded){el.innerHTML=`<div class="empty2">読み込んでいます…</div>`;return;}
+const nl=CONTENT.news||[];
+if(!nl.length){el.innerHTML=`<div class="empty2">いまはお知らせはありません。</div>`;return;}
+const g=new Map();
+nl.forEach(n=>{const k=String(n.date||"").slice(0,7)||"日付なし";if(!g.has(k))g.set(k,[]);g.get(k).push(n);});
+let idx=0,first=true;
+el.innerHTML=[...g].map(([k,items])=>{const m=/^(\d{4})-(\d{2})$/.exec(k);const lab=m?`${m[1]}年${+m[2]}月`:k;const h=`<details class="nmonth"${first?" open":""}><summary><span>${esc(lab)}</span><em>${items.length}件</em></summary><div class="news">${items.map(n=>newsItem(n,"p"+(idx++))).join("")}</div></details>`;first=false;return h;}).join("");
+}
  
 function renderHomeBoard(){const L=(CONTENT.boardNew||[]);$("homeBoard").innerHTML=L.length?L.map(b=>`<button type="button" class="bpost ${b.type==="event"?"event":"meet"}" data-board data-bopen="${esc(b.channel)}"><span class="bch2">#${esc(b.ch)}</span><b>${esc(b.title)}</b><small><em>${b.type==="event"?"イベント":"交流会"}</em>${esc(b.date)}・${esc(b.name)}</small></button>`).join(""):`<div class="empty2">${contentLoaded?"参加中のチャンネルに、まだ投稿はありません。":"読み込み中…"}</div>`;}
 function renderHome(){
@@ -2693,7 +2717,8 @@ const ops=ADMIN&&/^https?:[/][/]/.test(CONTENT.ops||"");
 $("admBox").hidden=!ADMIN;$("hMeta").hidden=!ADMIN;$("opsLink").hidden=!ops;if(ops)$("opsLink").href=CONTENT.ops; const itk=ADMIN&&/^https?:[/][/]/.test(CONTENT.intake||"");$("intakeLink").hidden=!itk;if(itk)$("intakeLink").href=CONTENT.intake;
 if(contentLoaded){
 const nl=CONTENT.news,nRest=nl.length-3;
-$("newsList").innerHTML=nl.length?nl.slice(0,newsAll?nl.length:3).map(newsItem).join("")+(nRest>0?`<button type="button" class="btn sub newsmore" id="newsMore" aria-expanded="${newsAll}">${newsAll?"閉じる":`もっと見る（あと${nRest}件）`}</button>`:""):`<div class="empty2">いまはお知らせはありません。</div>`;
+$("newsList").innerHTML=nl.length?nl.slice(0,3).map(newsItem).join("")+(nRest>0?`<button type="button" class="btn sub newsmore" data-go="newsv">お知らせをすべて見る（全${nl.length}件）</button>`:""):`<div class="empty2">いまはお知らせはありません。</div>`;
+if(!$("newsv").hidden)renderNewsPage();
 const sa=CONTENT.archives.filter(isSoa);
 $("homeArch").innerHTML=sa.length?sa.slice(0,2).map(archCard).join(""):`<div class="empty2">まだ録画はありません。</div>`;
 }else{$("newsList").innerHTML=$("homeArch").innerHTML=`<div class="empty2">読み込んでいます…</div>`;}
